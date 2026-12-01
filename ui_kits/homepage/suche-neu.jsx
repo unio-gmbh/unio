@@ -32,7 +32,9 @@ function sLiesBetrag(t) {
   if (/k|tsd|tausend/.test(s)) return zahl * 1e3;
   return zahl;
 }
-const sUeberschrift = (o) => (o.projekt ? (o.t.length <= 28 ? o.t : "Projekt in " + o.bez) : o.typ + " in " + o.bez);
+/* Projekte: nur ein kurzer Name (RUBAN) ist ein Projektname. Traegt ein Projekt stattdessen eine lange Werbezeile, liest sie sich
+   wie der Titel einer einzelnen Einheit. Dann steht als Ueberschrift die Art und der Bezirk ("Wohnbau in Landstraße"). */
+const sUeberschrift = (o) => (o.projekt ? (o.t.length <= 28 ? o.t : (o.art || "Projekt") + " in " + o.bez) : o.typ + " in " + o.bez);
 const sFakten = (o) => (o.projekt
   ? [o.einheiten ? o.einheiten + " Einheiten" : null, o.frei != null ? o.frei + " frei" : null, o.plz + " Wien"]
   : [sQm(o.qm), o.zi ? String(o.zi).replace(".", ",") + (o.zi === 1 ? " Zimmer" : " Zimmer") : null, o.plz + " Wien"]).filter(Boolean).join(", ");
@@ -57,7 +59,7 @@ const S_SCHNELL = [
   ["familie", "Ab 4 Zimmern", (o) => o.zi >= 4],
   ["kompakt", "Bis 2 Zimmer", (o) => o.zi && o.zi <= 2],
 ];
-const S_ARTEN = ["Wohnung", "Dachgeschoss", "Penthouse", "Erdgeschoss", "Haus", "Projekt", "Anlage", "Stellplatz"];
+const S_ARTEN = ["Wohnung", "Dachgeschoss", "Penthouse", "Erdgeschoss", "Haus", "Projekt", "Gewerbe", "Anlage", "Stellplatz"];
 const sArtVon = (o) => (o.projekt ? ["Projekt"] : [o.kat, o.typ].filter((x, i, a) => a.indexOf(x) === i).concat(o.kat === "Haus" ? [] : []));
 const S_MERKMALE = ["Balkon", "Terrasse", "Loggia", "Garten", "Lift", "Stellplatz", "Kühlung"];
 const S_BAU = [["alt", "Altbau, vor 1945", (o) => o.bj && o.bj < 1945], ["mitte", "1945 bis 2009", (o) => o.bj && o.bj >= 1945 && o.bj < 2010], ["neu", "Neubau, ab 2010", (o) => o.bj && o.bj >= 2010]];
@@ -359,7 +361,7 @@ function SKachel({ o, an, setAn }) {
   /* Preis pro m² wird bewusst nicht gezeigt (Vorgabe Daniel, 01.12.2026) */
   const fakten = (o.projekt
     ? [o.einheiten ? o.einheiten + " Einheiten" : null, o.frei != null ? o.frei + " frei" : null, sVonBis(o.qmVon, o.qmBis, sRund)]
-    : [sQm(o.qm), o.zi ? String(o.zi).replace(".", ",") + " Zimmer" : null, o.bj ? "Baujahr " + o.bj : null]).filter(Boolean);
+    : [sQm(o.qm), o.zi && o.kat !== "Gewerbe" ? String(o.zi).replace(".", ",") + " Zimmer" : null, o.einheit ? o.top : o.bj ? "Baujahr " + o.bj : null]).filter(Boolean);
   const rein = () => { setH(true); if (setAn) setAn(o.id); }, raus = () => { setH(false); if (setAn) setAn(null); };
   return (
     <article data-sflip={o.id} id={"s-" + o.id} onMouseEnter={rein} onMouseLeave={raus}
@@ -370,6 +372,7 @@ function SKachel({ o, an, setAn }) {
           <span style={{ position: "absolute", left: 12, top: 12, display: "flex", gap: 6 }}>
             <span className="u-label" style={sTag("rgba(253,252,250,0.94)", "var(--ink)")}>{o.miete ? "Zur Miete" : "Zum Verkauf"}</span>
             {o.projekt && <span className="u-label" style={sTag("var(--ink)", "var(--paper)")}>Projekt</span>}
+            {o.einheit && <span className="u-label" style={sTag("var(--ink)", "var(--paper)")}>Im Projekt{o.pjName ? " " + o.pjName : ""}</span>}
             {o.neu && <span className="u-label" style={sTag("var(--signal)", "var(--ink)")}>Neu</span>}
           </span>
         </div>
@@ -378,7 +381,7 @@ function SKachel({ o, an, setAn }) {
             <span style={{ font: "500 22px/1.1 " + SG, letterSpacing: "-0.02em", whiteSpace: "nowrap" }}>{sPreis(o)}{o.miete && <span style={{ font: "400 14px " + SG, letterSpacing: 0, color: "var(--text-muted)" }}> pro Monat</span>}</span>
             <span className="u-label" style={{ flex: "none", fontSize: 10, color: "var(--text-muted)" }}>{o.projekt ? o.art || "Projekt" : o.typ}</span>
           </div>
-          <h3 className="s-klemm2" style={{ margin: "10px 0 0", minHeight: "2.6em", font: "500 16.5px/1.3 " + SG, letterSpacing: "-0.01em", color: "var(--ink)" }}>{o.t}</h3>
+          <h3 className="s-klemm2" style={{ margin: "10px 0 0", minHeight: "2.6em", font: "500 16.5px/1.3 " + SG, letterSpacing: "-0.01em", color: "var(--ink)" }}>{o.projekt ? sUeberschrift(o) : o.t}</h3>
           <div style={{ display: "flex", alignItems: "center", gap: 7, marginTop: 10, font: "400 14.5px/1.3 " + SG, color: "var(--text-muted)" }}>
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none" }}>{S_PIN}</svg>
             <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{o.plz} Wien, {o.bez}</span>
@@ -411,7 +414,12 @@ function SKarteWien({ liste, an, setAn, sichtbar = true }) {
     ebenen.current.forEach((x) => x.remove()); ebenen.current = []; pins.current = {};
     if (!m.getSize().x) return; /* ausgeblendete Karte (Handy, Listenansicht): nichts rechnen */
     const gruppen = [];
-    liste.filter((o) => o.ll).forEach((o) => {
+    /* Einheiten haben die Lage ihres Projekts. Steht das Projekt selbst in der Liste, vertritt sein Pin die Einheiten.
+       Sonst (etwa bei einem Zimmerfilter) vertritt die guenstigste passende Einheit das Projekt, mit "ab" vor dem Preis. */
+    const vertreter = {}, anzahl = {};
+    liste.forEach((o) => { if (o.projekt) vertreter[o.slug] = o; });
+    liste.forEach((o) => { if (!o.einheit) return; anzahl[o.pj] = (anzahl[o.pj] || 0) + 1; const v = vertreter[o.pj]; if (!v || (!v.projekt && o.preis < v.preis)) vertreter[o.pj] = o; });
+    liste.filter((o) => o.ll && (!o.einheit || vertreter[o.pj] === o)).forEach((o) => {
       const pt = m.latLngToLayerPoint(o.ll);
       const g = gruppen.find((x) => x.p.distanceTo(pt) < 54);
       if (g) g.items.push(o); else gruppen.push({ p: pt, items: [o] });
@@ -419,7 +427,8 @@ function SKarteWien({ liste, an, setAn, sichtbar = true }) {
     gruppen.forEach((g) => {
       const allein = g.items.length === 1, o = g.items[0];
       const mitte = allein ? o.ll : [g.items.reduce((s2, x) => s2 + x.ll[0], 0) / g.items.length, g.items.reduce((s2, x) => s2 + x.ll[1], 0) / g.items.length];
-      const html = allein ? `<span class="s-pin${o.projekt ? " projekt" : ""}">${o.projekt ? "ab " : ""}${sKurz(o.preis)}</span>` : `<span class="s-pin gruppe">${g.items.length} Objekte</span>`;
+      const haus = o.projekt || (o.einheit && anzahl[o.pj] > 1);
+      const html = allein ? `<span class="s-pin${haus ? " projekt" : ""}">${haus ? "ab " : ""}${sKurz(o.preis)}</span>` : `<span class="s-pin gruppe">${g.items.length} Objekte</span>`;
       const mk = window.L.marker(mitte, { icon: window.L.divIcon({ className: "", html, iconSize: [0, 0] }), keyboard: false }).addTo(m);
       if (allein) {
         mk.on("mouseover", () => setAn(o.id)); mk.on("mouseout", () => setAn(null));
@@ -430,6 +439,8 @@ function SKarteWien({ liste, an, setAn, sichtbar = true }) {
       g.items.forEach((x) => { pins.current[x.id] = mk; });
       ebenen.current.push(mk);
     });
+    /* jede Einheit zeigt beim Ueberfahren ihrer Karte auf den Pin ihres Vertreters */
+    liste.forEach((o) => { if (o.einheit && vertreter[o.pj] && pins.current[vertreter[o.pj].id]) pins.current[o.id] = pins.current[vertreter[o.pj].id]; });
   };
   React.useEffect(() => {
     const m = map.current; if (!m) return;
@@ -494,7 +505,7 @@ function SListe({ treffer, mob, spalten, miete }) {
     <div>
       <p style={{ margin: mob ? "0 0 20px" : "0 0 28px", maxWidth: 760, font: `400 ${mob ? 15 : 16.5}px/1.6 ` + SG, color: "var(--text-muted)" }}>{satz}</p>
       <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: breit ? "minmax(0, 1fr)" : `repeat(${spalten}, minmax(0, 1fr))`, gap: mob ? 20 : 24 }}>
-        {treffer.map((o) => <li key={o.id} style={{ minWidth: 0 }}>{breit ? <window.ProjektKarte o={o} /> : <SKachel o={o} />}</li>)}
+        {treffer.map((o, i) => <li key={o.id} style={{ minWidth: 0 }}>{breit ? <window.ProjektKarte o={o} nr={i + 1} von={treffer.length} /> : <SKachel o={o} />}</li>)}
       </ol>
     </div>
   );
@@ -1076,11 +1087,11 @@ function SucheNeu() {
       {/* Handy: Umschalter der Ansichten unten mittig */}
       {mob && ansicht !== "feed" && <div style={{ position: "fixed", left: "50%", bottom: 18, transform: "translateX(-50%)", width: "max-content", zIndex: 90, padding: 4, borderRadius: 16, background: "var(--ink)", boxShadow: "0 10px 30px rgba(11,10,9,0.3)" }}><SAnsichtWahl wert={ansicht} setze={setAnsicht} dunkel hoehe={44} frei /></div>}
 
-      {ansicht === "feed" && <SFeed pool={treffer} setAnsicht={setAnsicht} zu={() => setAnsicht(vorFeed.current)} oeffneFilter={() => setAlle(true)} zahlFilter={zahlFilter} />}
+      {ansicht === "feed" && <SFeed pool={treffer.filter((o) => !o.einheit)} setAnsicht={setAnsicht} zu={() => setAnsicht(vorFeed.current)} oeffneFilter={() => setAlle(true)} zahlFilter={zahlFilter} />}
       {alle && <SAlleFilter f={f} setF={setF} zu={() => setAlle(false)} treffer={treffer.length} />}
     </section>
   );
 }
 window.SucheNeu = SucheNeu;
 /* Bausteine fuer die Projektseite und die breite Projektkarte (projekt-neu.jsx) */
-window.SUCHE_TEILE = { sZahl, sEur, sQm, sBild, sLink, sLinkLive, sMakler, sTag, sVonBis, sRund, S_PIN, S_KURVE, S_RUHIG, S_STAND, SSTIL, SKachel };
+window.SUCHE_TEILE = { sZahl, sEur, sQm, sBild, sLink, sLinkLive, sUeberschrift, sMakler, sTag, sVonBis, sRund, S_PIN, S_KURVE, S_RUHIG, S_STAND, SSTIL, SKachel };

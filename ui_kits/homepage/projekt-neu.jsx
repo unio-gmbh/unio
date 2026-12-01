@@ -36,6 +36,7 @@ const PSTIL = `
 .p-zeile::before{content:"";position:absolute;left:12px;right:12px;top:0;height:1px;background:var(--hairline-dark)}
 .p-zeile:hover,.p-zeile:focus-visible{background:var(--paper-2)}
 .p-zeile:hover::before,.p-zeile:hover + .p-zeile::before{opacity:0}
+.p-reihe{transition:padding 320ms var(--ease-unio)}.p-reihe:hover,.p-reihe:focus-visible{padding-left:10px}
 .p-kopfknopf{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0;border:0;background:none;cursor:pointer;color:var(--text-muted);font-size:10.5px}
 .p-kopfknopf[aria-pressed="true"]{color:var(--ink)}
 .p-bildknopf{position:relative;display:block;padding:0;border:0;overflow:hidden;cursor:zoom-in;background:var(--paper-2);border-radius:var(--r-card)}
@@ -124,20 +125,21 @@ function PLicht({ d, start, zu }) {
 
 /* ---------- Ansprechperson: eine Karte, ein Knopf. Anrufen und E-Mail als ruhige zweite Wahl.
    Darunter, wie in der Kontaktkarte der Live-Objektseite: die Website der Person (wenn es eine gibt) und
-   "Weitere Immobilien von ...". Die Flaeche ist nie schwarz (Vorgabe Daniel, 01.12.2026): Beige ist der Standard,
+   "Weitere Immobilien von ...". Die Flaeche ist nie schwarz (Vorgabe Daniel, 01.12.2026): das UNIO Beige (--paper-2,
+   dieselbe Flaeche wie die hellen Abschnitte der Seite) ist der Standard,
    Orange zum Vergleich ueber ?karte=orange. In Orange ist der Knopf dunkel, damit er sich abhebt. ---------- */
 const P_ORANGE = /[?&]karte=orange(&|$)/.test(location.search);
 const pAdresseKurz = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 function PWeitere({ d, person, leise }) {
   const bahn = React.useRef(null);
   const [rand, setRand] = React.useState([false, false]);
-  const liste = (window.SUCHE_DATEN || []).filter((x) => x.slug !== d.slug && (d.mk ? x.mk === d.mk : d.mkName && x.mkName === d.mkName));
+  const liste = (window.SUCHE_DATEN || []).filter((x) => x.slug !== d.slug && !x.einheit && (d.mk ? x.mk === d.mk : d.mkName && x.mkName === d.mkName));
   const miss = () => { const el = bahn.current; if (el) setRand([el.scrollLeft > 4, el.scrollLeft + el.clientWidth < el.scrollWidth - 4]); };
   React.useEffect(() => { miss(); addEventListener("resize", miss); return () => removeEventListener("resize", miss); }, [liste.length]);
   if (!liste.length) return null;
   const preis = (x) => (x.projekt && x.preis ? "ab " : "") + pEur(x.preis) + (x.miete ? " pro Monat" : "");
   const ort = (x) => x.plz + " Wien" + (x.projekt ? ", Projekt" : "");
-  const bild = (x, stil) => <span style={{ position: "relative", display: "block", borderRadius: 12, overflow: "hidden", background: "var(--paper-2)", ...stil }}><img src={pBild(x.img, 384)} alt={(x.projekt ? "Projekt" : x.typ) + " in " + x.bez} loading="lazy" onError={(ev) => { ev.currentTarget.style.visibility = "hidden"; }} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /></span>;
+  const bild = (x, stil) => <span style={{ position: "relative", display: "block", borderRadius: 12, overflow: "hidden", background: "rgba(11,10,9,0.06)", ...stil }}><img src={pBild(x.img, 384)} alt={(x.projekt ? "Projekt" : x.typ) + " in " + x.bez} loading="lazy" onError={(ev) => { ev.currentTarget.style.visibility = "hidden"; }} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /></span>;
   const zeilen = (x) => <React.Fragment><span style={{ display: "block", font: "500 15px/1.25 " + PG, letterSpacing: "-0.01em", color: "var(--ink)", whiteSpace: "nowrap" }}>{preis(x)}</span><span style={{ display: "block", marginTop: 3, font: "400 13.5px/1.3 " + PG, color: leise, whiteSpace: "nowrap" }}>{ort(x)}</span></React.Fragment>;
   const schub = (r) => { const el = bahn.current; if (el) el.scrollBy({ left: r * (el.clientWidth / 2 + 6), behavior: PT.S_RUHIG ? "auto" : "smooth" }); };
   const knopf = (r) => <button type="button" className="u-ziel-rund" aria-label={r > 0 ? "Weitere zeigen" : "Zurück"} onClick={() => schub(r)} style={{ position: "absolute", top: "calc((100% - 46px) / 2 - 18px)", [r > 0 ? "right" : "left"]: -8, width: 36, height: 36, borderRadius: "50%", border: 0, cursor: "pointer", display: "grid", placeItems: "center", background: "var(--ink)", color: "var(--paper)", boxShadow: "0 4px 14px rgba(11,10,9,0.22)" }}><PPfeil links={r < 0} /></button>;
@@ -158,7 +160,7 @@ function PWeitere({ d, person, leise }) {
 function PKontakt({ d, person, oeffne, schmal }) {
   const leise = P_ORANGE ? "rgba(11,10,9,0.72)" : "var(--text-muted)";
   return (
-    <div className="p-karte" style={{ background: P_ORANGE ? "var(--signal)" : "var(--paper-3)", borderRadius: "var(--r-card)", padding: 24 }}>
+    <div className="p-karte" style={{ background: P_ORANGE ? "var(--signal)" : "var(--paper-2)", borderRadius: "var(--r-card)", padding: 24 }}>
       {person && <React.Fragment>
         <div className="u-label" style={{ fontSize: 10.5, color: leise }}>Deine Ansprechperson</div>
         <div style={{ display: "flex", alignItems: "center", gap: 14, margin: "14px 0 22px" }}>
@@ -189,7 +191,7 @@ function PKontakt({ d, person, oeffne, schmal }) {
 
 /* Anfrage: dieselben Pflichtfelder wie auf der Live-Seite (Anrede, Vorname, Nachname, E-Mail, Telefon).
    In der Vorschau wird nichts versendet, das steht nach dem Absenden auch so da. */
-function PAnfrage({ d, person, zu }) {
+function PAnfrage({ d, person, zu, titel }) {
   const mob = pMob();
   const [w, setW] = React.useState({ anrede: "", vor: "", nach: "", mail: "", tel: "" });
   const [geprueft, setGeprueft] = React.useState(false);
@@ -218,7 +220,7 @@ function PAnfrage({ d, person, zu }) {
         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 16, padding: mob ? "20px 20px 6px" : "22px 28px 8px" }}>
           <div style={{ minWidth: 0 }}>
             <h2 style={{ margin: 0, font: "500 26px/1.1 " + PG, letterSpacing: "-0.02em", color: "var(--ink)" }}>{fertig ? "Danke, " + w.vor.trim() + "." : "Unterlagen anfordern"}</h2>
-            <p className="s-klemm2" style={{ margin: "8px 0 0", font: "400 15px/1.45 " + PG, color: "var(--text-muted)" }}>{d.name}</p>
+            <p className="s-klemm2" style={{ margin: "8px 0 0", font: "400 15px/1.45 " + PG, color: "var(--text-muted)" }}>{titel || d.name}</p>
           </div>
           <button type="button" aria-label="Schließen" onClick={zu} style={{ flex: "none", width: 44, height: 44, borderRadius: "50%", border: 0, background: "var(--paper-2)", cursor: "pointer", display: "grid", placeItems: "center", color: "var(--ink)" }}><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg></button>
         </div>
@@ -432,7 +434,7 @@ function ProjektSeite({ slug }) {
   );
   const eng = mob || weite < 1040;
   const person = pPerson(d);
-  const lang = d.name.length > 30;
+  const titel = PT.sUeberschrift(o), eigen = titel === d.name;
   const teilen = async () => { try { await navigator.clipboard.writeText(location.href); setKopiert(true); setTimeout(() => setKopiert(false), 2200); } catch (e) { /* kein Zugriff auf die Zwischenablage */ } };
   const andere = (window.SUCHE_DATEN || []).filter((x) => x.projekt && x.slug !== slug);
   const eck = [
@@ -455,9 +457,10 @@ function ProjektSeite({ slug }) {
       <div style={{ padding: "0 6vw", marginTop: mob ? 28 : 48, display: "grid", gridTemplateColumns: eng ? "minmax(0, 1fr)" : `${pSp(8)} minmax(0, 1fr)`, columnGap: 24, alignItems: "start" }}>
         <div style={{ minWidth: 0 }}>
           <header>
-            <div className="u-label" style={{ fontSize: 11, color: "var(--text-muted)" }}>Projekt, {d.art}</div>
-            <h1 style={{ margin: "14px 0 0", font: `500 ${lang ? (mob ? "clamp(28px, 7.6vw, 36px)" : "clamp(32px, 3.1vw, 48px)") : (mob ? "clamp(48px, 15vw, 72px)" : "clamp(64px, 7vw, 120px)")}/${lang ? 1.08 : 0.94} ` + PG, letterSpacing: lang ? "-0.03em" : "-0.04em", color: "var(--ink)", textWrap: "balance" }}>{d.name}</h1>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: lang ? 16 : 20, font: "400 16.5px/1.3 " + PG, color: "var(--text-muted)" }}>
+            <div className="u-label" style={{ fontSize: 11, color: "var(--text-muted)" }}>{eigen ? "Projekt, " + d.art : "Projekt"}</div>
+            <h1 style={{ margin: "14px 0 0", font: `500 ${eigen ? (mob ? "clamp(48px, 15vw, 72px)" : "clamp(64px, 7vw, 120px)") : (mob ? "clamp(38px, 11vw, 52px)" : "clamp(48px, 5vw, 84px)")}/${eigen ? 0.94 : 0.98} ` + PG, letterSpacing: "-0.04em", color: "var(--ink)", textWrap: "balance" }}>{titel}</h1>
+            {!eigen && <p style={{ margin: "16px 0 0", maxWidth: 680, font: `500 ${mob ? 18 : 21}px/1.3 ` + PG, letterSpacing: "-0.01em", color: "var(--ink)", textWrap: "balance" }}>{d.name}</p>}
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: eigen ? 20 : 14, font: "400 16.5px/1.3 " + PG, color: "var(--text-muted)" }}>
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none" }}>{PT.S_PIN}</svg>{o.plz} Wien, {o.bez}
             </div>
             {d.kurz && <p style={{ margin: "22px 0 0", maxWidth: 680, font: `400 ${mob ? 17 : 19}px/1.55 ` + PG, color: "var(--ink-2)" }}>{d.kurz}</p>}
@@ -500,64 +503,89 @@ function ProjektSeite({ slug }) {
         <PBtn variant="signal" size="md" knob reveal={false} onClick={() => setAnfrage(true)}>Anfragen</PBtn>
       </div>}
       {licht != null && <PLicht d={d} start={licht} zu={() => setLicht(null)} />}
-      {anfrage && <PAnfrage d={d} person={person} zu={() => setAnfrage(false)} />}
+      {anfrage && <PAnfrage d={d} person={person} titel={eigen ? titel : titel + ", " + o.plz + " Wien"} zu={() => setAnfrage(false)} />}
     </main>
   );
 }
 
 /* ---------- Breite Projektkarte fuer die Liste (Thema Projekte): ein Projekt ist ein Haus mit vielen Einheiten,
-   also zeigt die Karte, was drin ist: Preisrahmen, wie viel frei ist, und die drei guenstigsten freien Wohnungen.
+   also zeigt die Karte, was drin ist. Rechte Seite, zweimal ueberarbeitet am 01.12.2026 (Daniel: nicht clean genug,
+   es muss high end aussehen, Massstab sind ausgezeichnete Seiten).
+   Angesehen: ERA Residence (Awwwards Site of the Day, era-residence.com/apartments) und Horizonte Village
+   (Awwwards Site of the Day, horizonte-village.com/selection). Beide arbeiten mit denselben Mitteln:
+   1 nur zwei Schriftstufen: winzige Etiketten in Versalien und eine grosse Zeile je Aussage, nichts dazwischen,
+   2 die Zahl der verfuegbaren Einheiten als riesige Ziffer neben dem Titel ("Apartments 25", "Villas available 23"),
+   3 Haarlinien statt gefuellter Felder, jede Einheit mit Nummer als Etikett ("No. 1", "Nº 011"),
+   4 eine Farbe plus ein Akzent, viel Weissraum.
+   Hier: oben Etiketten (Nummer des Projekts, Lage), dann Titel und daneben die freie Stueckzahl als grosse Ziffer,
+   darunter Preis und Wohnflaeche, dann die drei guenstigsten freien Wohnungen als Zeilen mit Haarlinien.
+   Beim Ueberfahren einer Zeile zeigt das grosse Bild links diese Wohnung (weiches Ueberblenden, nichts springt).
    Die ganze Karte fuehrt zur Projektseite, die Einheiten-Zeilen direkt zur Einheit. ---------- */
-function ProjektKarte({ o }) {
+function ProjektKarte({ o, nr, von }) {
   const mob = pMob();
   const d = PD[o.slug];
   const [h, setH] = React.useState(false);
+  const [vor, setVor] = React.useState(null);
   const m = PT.sMakler(o);
   if (!d) return <PT.SKachel o={o} />;
+  const titel = PT.sUeberschrift(o), eigen = titel === d.name;
   const frei = d.einheiten.filter((e) => e.status === "frei");
   const wahl = (frei.some((e) => e.art === "Wohnung") ? frei.filter((e) => e.art === "Wohnung") : frei).slice().sort((a, b) => a.preis - b.preis).slice(0, 3);
-  const anteil = (n) => (d.gesamt ? (n / d.gesamt) * 100 + "%" : "0%");
+  const zwei = (n) => String(n).padStart(2, "0");
+  const etikett = { fontSize: 10.5, color: "var(--text-muted)", whiteSpace: "nowrap" };
+  const eins = { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" };
+  const WERT = `500 ${mob ? "21px" : "clamp(20px, 1.85vw, 27px)"}/1.1 ` + PG;
+  const ZEILE = (mob ? 15.5 : 16.5) + "px/1.3 " + PG;
+  const linie = "1px solid var(--hairline-dark)";
   return (
-    <article id={"s-" + o.id} onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)}
+    <article id={"s-" + o.id} onMouseEnter={() => setH(true)} onMouseLeave={() => { setH(false); setVor(null); }}
       style={{ position: "relative", display: "grid", gridTemplateColumns: mob ? "minmax(0, 1fr)" : "minmax(0, 7fr) minmax(0, 5fr)", background: "var(--surface-raised)", borderRadius: "var(--r-card)", padding: 8, boxShadow: h ? "inset 0 0 0 1px var(--hairline-dark), var(--shadow-soft)" : "inset 0 0 0 1px var(--hairline-dark)", transition: "box-shadow var(--dur-fast) var(--ease-unio)" }}>
-      <a href={PT.sLink(o)} aria-label={"Projekt ansehen: " + d.name + ", " + pRahmen(d)} style={{ position: "absolute", inset: 0, zIndex: 1, borderRadius: "var(--r-card)" }}></a>
-      <div style={{ position: "relative", minHeight: mob ? 0 : 420, aspectRatio: mob ? "4 / 3" : "auto", borderRadius: "calc(var(--r-card) - 8px)", overflow: "hidden", background: "var(--paper-2)" }}>
+      <a href={PT.sLink(o)} aria-label={"Projekt ansehen: " + titel + ", " + o.plz + " Wien, ab " + pEur(d.preis[0]) + ", " + d.frei + " von " + d.gesamt + " Einheiten frei"} style={{ position: "absolute", inset: 0, zIndex: 1, borderRadius: "var(--r-card)" }}></a>
+      <div style={{ position: "relative", minHeight: mob ? 0 : 500, aspectRatio: mob ? "4 / 3" : "auto", borderRadius: "calc(var(--r-card) - 8px)", overflow: "hidden", background: "var(--paper-2)" }}>
         <img src={pBild(o.img, mob ? 828 : 1200)} alt={"Projekt in " + o.bez} loading="lazy" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: h ? "scale(1.025)" : "none", transition: "transform var(--dur-slow) var(--ease-unio)" }} />
+        {!mob && wahl.map((e, i) => e.img && <img key={e.slug} src={pBild(e.img, 1200)} alt="" aria-hidden="true" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: vor === i ? 1 : 0, transition: PT.S_RUHIG ? "none" : "opacity 420ms var(--ease-unio)" }} />)}
         <span style={{ position: "absolute", left: 12, top: 12, display: "flex", gap: 6 }}>
           <span className="u-label" style={PT.sTag("rgba(253,252,250,0.94)", "var(--ink)")}>Zum Verkauf</span>
           <span className="u-label" style={PT.sTag("var(--ink)", "var(--paper)")}>Projekt</span>
         </span>
-        {d.bilder.length > 1 && <span className="u-label" style={{ ...PT.sTag("var(--glass-dark)", "var(--text-inverse)"), position: "absolute", left: 12, bottom: 12, WebkitBackdropFilter: "blur(12px)", backdropFilter: "blur(12px)" }}>{d.bilder.length} Bilder</span>}
+        <span className="u-label" style={{ ...PT.sTag("var(--glass-dark)", "var(--text-inverse)"), position: "absolute", left: 12, bottom: 12, WebkitBackdropFilter: "blur(12px)", backdropFilter: "blur(12px)" }}>{vor != null ? pEinheitName(wahl[vor]) : d.bilder.length + (d.bilder.length === 1 ? " Bild" : " Bilder")}</span>
         {m && <PMarke m={m} oben={12} rechts={12} />}
       </div>
-      <div style={{ display: "flex", flexDirection: "column", minWidth: 0, padding: mob ? "18px 10px 10px" : "24px 24px 16px 32px" }}>
-        <div className="u-label" style={{ fontSize: 10.5, color: "var(--text-muted)" }}>{d.art} in {o.plz} Wien, {o.bez}</div>
-        <h3 style={{ margin: "12px 0 0", textWrap: "balance", font: `500 ${d.name.length > 30 ? (mob ? "21px" : "clamp(20px, 1.75vw, 26px)") : (mob ? "34px" : "clamp(34px, 3.2vw, 48px)")}/1.12 ` + PG, letterSpacing: "-0.025em", color: "var(--ink)" }}>{d.name}</h3>
-        <div style={{ marginTop: 16, font: `500 ${mob ? "19px" : "clamp(18px, 1.5vw, 22px)"}/1.15 ` + PG, letterSpacing: "-0.02em", color: "var(--ink)", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>{pRahmen(d)}</div>
-        <div style={{ marginTop: 18 }}>
-          <div aria-hidden="true" style={{ display: "flex", height: 6, borderRadius: 3, overflow: "hidden", background: "var(--paper-2)", boxShadow: "inset 0 0 0 1px var(--hairline-dark)" }}>
-            <span style={{ width: anteil(d.frei), background: "var(--ink)" }}></span>
-            <span style={{ width: anteil(d.reserviert), background: "var(--ink)", opacity: 0.32 }}></span>
+      <div style={{ display: "flex", flexDirection: "column", minWidth: 0, padding: mob ? "22px 12px 8px" : "30px 30px 22px 40px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", gap: 16 }}>
+          <span className="u-label" style={etikett}>{nr ? "Projekt " + zwei(nr) + " / " + zwei(von) : "Projekt"}</span>
+          <span className="u-label" style={etikett}>{o.plz} Wien, {o.bez}</span>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", columnGap: 20, alignItems: "end", marginTop: mob ? 30 : 48 }}>
+          <div style={{ minWidth: 0 }}>
+            <h3 style={{ margin: 0, font: `500 ${eigen ? (mob ? "clamp(38px, 11vw, 46px)" : "clamp(40px, 4vw, 64px)") : (mob ? "clamp(26px, 7.4vw, 31px)" : "clamp(27px, 2.5vw, 40px)")}/1 ` + PG, letterSpacing: "-0.035em", color: "var(--ink)", textWrap: "balance" }}>{titel}</h3>
+            <div className="u-label" style={{ ...etikett, marginTop: 14 }}>{eigen ? d.art + ", " : ""}{d.zi[0] === d.zi[1] ? d.zi[0] : d.zi[0] + " bis " + d.zi[1]} Zimmer</div>
           </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", marginTop: 10, font: "400 14.5px/1.4 " + PG, color: "var(--ink-2)" }}>
-            <span style={{ whiteSpace: "nowrap" }}>{d.frei} von {d.gesamt} Einheiten frei{d.reserviert ? ", " + d.reserviert + " reserviert" : ""}</span>
-            <span style={{ whiteSpace: "nowrap", color: "var(--text-muted)" }}>{PT.sVonBis(d.qm[0], d.qm[1], PT.sRund)}</span>
+          <div style={{ textAlign: "right" }}>
+            <div style={{ font: `500 ${mob ? "clamp(64px, 19vw, 80px)" : "clamp(72px, 7vw, 112px)"}/0.8 ` + PG, letterSpacing: "-0.055em", color: "var(--ink)", fontVariantNumeric: "tabular-nums" }}>{d.frei}</div>
+            <div className="u-label" style={{ ...etikett, marginTop: 14 }}>{d.frei === d.gesamt ? "Einheiten, alle frei" : "frei von " + d.gesamt}</div>
           </div>
         </div>
-        <div style={{ marginTop: "auto", paddingTop: 20 }}>
-          <ul style={{ position: "relative", zIndex: 2, listStyle: "none", margin: "0 -10px", padding: 0 }}>
-            {wahl.map((e) => (
-              <li key={e.slug}>
-                <a className="p-zeile" href={pEinheitLink(e)} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto auto", columnGap: 16, alignItems: "baseline", padding: "13px 10px", textDecoration: "none", color: "var(--ink)", font: "400 15px/1.3 " + PG, fontVariantNumeric: "tabular-nums" }}>
-                  <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}><span style={{ fontWeight: 500 }}>{pEinheitName(e)}</span><span style={{ color: "var(--text-muted)" }}>, {pZimmer(e.zi)}</span></span>
-                  <span style={{ whiteSpace: "nowrap", color: "var(--text-muted)" }}>{pQm(e.qm)}</span>
+        <div style={{ marginTop: "auto", paddingTop: mob ? 28 : 36 }}>
+          <dl style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", columnGap: 20, margin: 0, padding: "18px 0 20px", borderTop: linie }}>
+            <div style={{ minWidth: 0 }}><dt className="u-label" style={etikett}>Preis</dt><dd style={{ ...eins, margin: "10px 0 0", font: WERT, letterSpacing: "-0.025em", color: "var(--ink)", fontVariantNumeric: "tabular-nums" }}>ab {pEur(d.preis[0])}</dd></div>
+            <div style={{ minWidth: 0 }}><dt className="u-label" style={etikett}>Wohnfläche</dt><dd style={{ ...eins, margin: "10px 0 0", font: WERT, letterSpacing: "-0.025em", color: "var(--ink)", fontVariantNumeric: "tabular-nums" }}>{PT.sVonBis(d.qm[0], d.qm[1], PT.sRund)}</dd></div>
+          </dl>
+          <ul aria-label={"Günstigste freie " + (wahl.some((e) => e.art !== "Wohnung") ? "Einheiten" : "Wohnungen")} style={{ position: "relative", zIndex: 2, listStyle: "none", margin: 0, padding: 0 }}>
+            {wahl.map((e, i) => (
+              <li key={e.slug} style={{ borderTop: linie }}>
+                <a className="p-reihe" href={pEinheitLink(e)} onMouseEnter={() => setVor(i)} onMouseLeave={() => setVor(null)} onFocus={() => setVor(i)} onBlur={() => setVor(null)} aria-label={[pEinheitName(e), pZimmer(e.zi), pQm(e.qm), pEur(e.preis)].filter(Boolean).join(", ")}
+                  style={{ display: "grid", gridTemplateColumns: mob ? "72px minmax(0, 1fr) auto" : "96px minmax(0, 1fr) auto", columnGap: mob ? 10 : 16, alignItems: "center", minHeight: mob ? 50 : 54, textDecoration: "none", color: "var(--ink)", font: "400 " + ZEILE, fontVariantNumeric: "tabular-nums" }}>
+                  <span className="u-label" style={{ ...etikett, ...eins, color: "var(--ink)" }}>{pEinheitName(e)}</span>
+                  <span style={eins}>{[pZimmer(e.zi), PT.sRund(e.qm)].filter(Boolean).join(", ")}</span>
                   <span style={{ whiteSpace: "nowrap", fontWeight: 500 }}>{pEur(e.preis)}</span>
                 </a>
               </li>
             ))}
           </ul>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginTop: 6, paddingTop: 14, borderTop: "1px solid var(--hairline-dark)", font: "500 15.5px " + PG, color: "var(--ink)" }}>
-            <span style={{ whiteSpace: "nowrap" }}>Alle {d.einheiten.length} Einheiten ansehen</span><PPfeil />
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, paddingTop: 16, borderTop: linie }}>
+            <span style={{ font: "500 " + ZEILE, color: "var(--ink)", whiteSpace: "nowrap" }}>Projekt ansehen</span>
+            <span aria-hidden="true" style={{ flex: "none", width: 44, height: 44, borderRadius: "50%", display: "grid", placeItems: "center", background: h && vor == null ? "var(--signal)" : "var(--ink)", color: h && vor == null ? "var(--ink)" : "var(--paper)", transition: "background var(--dur-fast) var(--ease-unio), color var(--dur-fast) var(--ease-unio)" }}><PPfeil /></span>
           </div>
         </div>
       </div>

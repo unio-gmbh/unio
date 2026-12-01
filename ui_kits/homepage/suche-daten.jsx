@@ -5,6 +5,8 @@
    bilder: bis zu fuenf Galeriebilder von der jeweiligen Detailseite (fuer den Feed).
    mk, mkName: der Makler laut Feld Kontaktdaten der Detailseite. mk verweist auf MAKLER_DB, mkName steht bei Maklern,
    die dort nicht gefuehrt sind. Bei Projekten ist es die Ansprechperson der Projektseite. Ein Objekt nennt live keinen Makler.
+   einheit: freie Einheit eines Projekts (pj = Slug des Projekts, pjName = sein Name, wenn es einen kurzen hat, top = Top-Nummer).
+   Sie steht direkt nach ihrem Projekt und traegt dessen Lage und Ansprechperson. Merkmale liefert die Schnittstelle fuer Einheiten nicht.
    Nicht von Hand bearbeiten: im Betrieb kommen die Daten direkt aus der Schnittstelle. */
 window.SUCHE_DATEN = [
 {
@@ -984,6 +986,465 @@ window.SUCHE_DATEN = [
 "mk": "johannes-lindner"
 },
 {
+"id": "e27",
+"slug": "exklusive-3-etagen-familienoase-in-1070-wien-mit-eiegenem-weinkeller-privatem-freibereich-top-1",
+"t": "Exklusive 3-Etagen-Familienoase in 1070 Wien mit eiegenem Weinkeller & Privatem Freibereich",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 4,
+"qm": 191.51,
+"preis": 2249000,
+"plz": "1070",
+"bez": "Neubau",
+"ll": [
+48.201,
+16.341
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-0/media/a7c28ab5-f503-403e-882c-ebbe160563ba-c_2023-zoomvp_crownd-kaiserstrasse-52_top01_c01.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-0/media/a7c28ab5-f503-403e-882c-ebbe160563ba-c_2023-zoomvp_crownd-kaiserstrasse-52_top01_c01.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 1",
+"pj": "ruban",
+"pjName": "RUBAN",
+"mk": "johannes-lindner"
+},
+{
+"id": "e28",
+"slug": "spektakulaere-4-zimmer-gartenwohnung-ueber-2-ebenen-mit-grossem-eigengarten-balkon-in-1070-top-2",
+"t": "Spektakuläre 4-Zimmer-Gartenwohnung über 2 Ebenen mit großem Eigengarten & Balkon in 1070 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 4,
+"qm": 127.61,
+"preis": 1589000,
+"plz": "1070",
+"bez": "Neubau",
+"ll": [
+48.201,
+16.341
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-1/media/e2054df5-02d8-4e1d-bf77-da1652e18d10-c_2023-zoomvp_crownd-kaiserstrasse-52_top02_c02.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-1/media/e2054df5-02d8-4e1d-bf77-da1652e18d10-c_2023-zoomvp_crownd-kaiserstrasse-52_top02_c02.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 2",
+"pj": "ruban",
+"pjName": "RUBAN",
+"mk": "johannes-lindner"
+},
+{
+"id": "e29",
+"slug": "grosszuegige-4-zimmer-altbauwohnung-mit-3-en-suite-baedern-loggia-balkon-in-1070-wien-apt-3-4",
+"t": "Großzügige 4-Zimmer-Altbauwohnung mit 3 En-Suite-Bädern, Loggia & Balkon in 1070 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 4,
+"qm": 135.94,
+"preis": 1349000,
+"plz": "1070",
+"bez": "Neubau",
+"ll": [
+48.201,
+16.341
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-2/media/31a6a0e8-9aa6-43e9-8c90-3544a2817b0c-c_2023-zoomvp_crownd-kaiserstrasse-52_top03_c02.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-2/media/31a6a0e8-9aa6-43e9-8c90-3544a2817b0c-c_2023-zoomvp_crownd-kaiserstrasse-52_top03_c02.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Apt. 3+4",
+"pj": "ruban",
+"pjName": "RUBAN",
+"mk": "johannes-lindner"
+},
+{
+"id": "e30",
+"slug": "stilvolle-3-zimmer-altbauwohnung-mit-2-baedern-balkon-loggia-im-begehrten-1070-wien-top-5",
+"t": "Stilvolle 3-Zimmer-Altbauwohnung mit 2 Bädern, Balkon & Loggia im begehrten 1070 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 3,
+"qm": 79.9,
+"preis": 798000,
+"plz": "1070",
+"bez": "Neubau",
+"ll": [
+48.201,
+16.341
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-4/media/ed7b4975-f7b4-495c-969f-fcf8bed1e517-c_2023-zoomvp_crownd-kaiserstrasse-52_2_.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-4/media/ed7b4975-f7b4-495c-969f-fcf8bed1e517-c_2023-zoomvp_crownd-kaiserstrasse-52_2_.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 5",
+"pj": "ruban",
+"pjName": "RUBAN",
+"mk": "johannes-lindner"
+},
+{
+"id": "e31",
+"slug": "stilvolle-3-zimmer-altbauwohnung-mit-balkon-loggia-im-begehrten-1070-wien-top-6",
+"t": "Stilvolle 3-Zimmer-Altbauwohnung mit Balkon & Loggia im begehrten 1070 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 3,
+"qm": 78.49,
+"preis": 945000,
+"plz": "1070",
+"bez": "Neubau",
+"ll": [
+48.201,
+16.341
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-5/media/8c0d23cd-e491-47c4-98c2-0cfe634df99e-c_2023-zoomvp_crownd-kaiserstrasse-52_c05_drone.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-5/media/8c0d23cd-e491-47c4-98c2-0cfe634df99e-c_2023-zoomvp_crownd-kaiserstrasse-52_c05_drone.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 6",
+"pj": "ruban",
+"pjName": "RUBAN",
+"mk": "johannes-lindner"
+},
+{
+"id": "e32",
+"slug": "elegante-2-zimmer-altbauwohnung-im-begehrten-1070-wien-top-7",
+"t": "Elegante 2-Zimmer-Altbauwohnung im begehrten 1070 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 2,
+"qm": 53.62,
+"preis": 599000,
+"plz": "1070",
+"bez": "Neubau",
+"ll": [
+48.201,
+16.341
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-6/media/8e37dd68-f725-4e95-937b-0dace9aa0723-c_2023-zoomvp_crownd-kaiserstrasse-52_top03_c03.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-6/media/8e37dd68-f725-4e95-937b-0dace9aa0723-c_2023-zoomvp_crownd-kaiserstrasse-52_top03_c03.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 7",
+"pj": "ruban",
+"pjName": "RUBAN",
+"mk": "johannes-lindner"
+},
+{
+"id": "e33",
+"slug": "elegante-2-zimmer-wohnung-mit-balkon-loggia-in-1070-wien-top-8",
+"t": "Elegante 2-Zimmer-Wohnung mit Balkon & Loggia in 1070 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 2,
+"qm": 57.5,
+"preis": 685000,
+"plz": "1070",
+"bez": "Neubau",
+"ll": [
+48.201,
+16.341
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-7/media/95f96e48-8a88-4d11-9d11-d2bb9de13293-c_2023_zoomvp_crownd_kaiserstrasse_52_top03_c02.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-7/media/95f96e48-8a88-4d11-9d11-d2bb9de13293-c_2023_zoomvp_crownd_kaiserstrasse_52_top03_c02.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 8",
+"pj": "ruban",
+"pjName": "RUBAN",
+"mk": "johannes-lindner"
+},
+{
+"id": "e34",
+"slug": "exklusives-1-zimmer-studio-im-begehrten-1070-wien-top-9",
+"t": "Exklusives 1-Zimmer-Studio im begehrten 1070 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 1,
+"qm": 44.94,
+"preis": 455000,
+"plz": "1070",
+"bez": "Neubau",
+"ll": [
+48.201,
+16.341
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-8/media/bb4f4262-93cc-4d42-8eef-d185d12b2c19-c_2023_zoomvp_crownd_kaiserstrasse_52.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-8/media/bb4f4262-93cc-4d42-8eef-d185d12b2c19-c_2023_zoomvp_crownd_kaiserstrasse_52.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 9",
+"pj": "ruban",
+"pjName": "RUBAN",
+"mk": "johannes-lindner"
+},
+{
+"id": "e35",
+"slug": "kompaktes-1-zimmer-studio-im-begehrten-1070-wien-top-10",
+"t": "Kompaktes 1-Zimmer-Studio im begehrten 1070 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 1,
+"qm": 40.22,
+"preis": 415000,
+"plz": "1070",
+"bez": "Neubau",
+"ll": [
+48.201,
+16.341
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-9/media/5b4bf8ae-3699-4322-af83-cbaf02cc8c62-c_2023_zoomvp_crownd_kaiserstrasse_52.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-9/media/5b4bf8ae-3699-4322-af83-cbaf02cc8c62-c_2023_zoomvp_crownd_kaiserstrasse_52.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 10",
+"pj": "ruban",
+"pjName": "RUBAN",
+"mk": "johannes-lindner"
+},
+{
+"id": "e36",
+"slug": "traumhafte-2-zimmer-altbauwohnung-mit-balkon-loggia-in-1070-wien-top-11",
+"t": "Traumhafte 2-Zimmer-Altbauwohnung mit Balkon & Loggia in 1070 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 2,
+"qm": 69.74,
+"preis": 835000,
+"plz": "1070",
+"bez": "Neubau",
+"ll": [
+48.201,
+16.341
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-10/media/64355aab-de76-49e5-a7d1-fbeae823295d-c_2023-zoomvp_crownd-kaiserstrasse-52_c04_drone.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-10/media/64355aab-de76-49e5-a7d1-fbeae823295d-c_2023-zoomvp_crownd-kaiserstrasse-52_c04_drone.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 11",
+"pj": "ruban",
+"pjName": "RUBAN",
+"mk": "johannes-lindner"
+},
+{
+"id": "e37",
+"slug": "exklusive-2-zimmer-dachgeschosswohnung-mit-balkon-terrasse-in-1070-wien-top-12",
+"t": "Exklusive 2-Zimmer-Dachgeschosswohnung mit Balkon & Terrasse in 1070 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 2,
+"qm": 64.52,
+"preis": 898000,
+"plz": "1070",
+"bez": "Neubau",
+"ll": [
+48.201,
+16.341
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-11/media/b974681f-82b6-472e-a4b4-cf7484fde71a-c_2023-zoomvp_crownd-kaiserstrasse-52_top12_c01.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-11/media/b974681f-82b6-472e-a4b4-cf7484fde71a-c_2023-zoomvp_crownd-kaiserstrasse-52_top12_c01.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 12",
+"pj": "ruban",
+"pjName": "RUBAN",
+"mk": "johannes-lindner"
+},
+{
+"id": "e38",
+"slug": "exklusives-4-zimmer-penthouse-mit-dachterrasse-pool-option-in-1070-wien-top-13",
+"t": "Exklusives 4-Zimmer-Penthouse mit Dachterrasse & Pool-Option in 1070 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 4,
+"qm": 147.43,
+"preis": 2450000,
+"plz": "1070",
+"bez": "Neubau",
+"ll": [
+48.201,
+16.341
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-12/media/4b9ba07c-5c8d-4df4-96ea-e037cb1f0ee7-c_2023-zoomvp_crownd-kaiserstrasse-52_top15_c02.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-12/media/4b9ba07c-5c8d-4df4-96ea-e037cb1f0ee7-c_2023-zoomvp_crownd-kaiserstrasse-52_top15_c02.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 13",
+"pj": "ruban",
+"pjName": "RUBAN",
+"mk": "johannes-lindner"
+},
+{
+"id": "e39",
+"slug": "exklusive-3-zimmer-penthousewohnung-in-1070-wien-top-14",
+"t": "Exklusive 3-Zimmer-Penthousewohnung in 1070 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 3,
+"qm": 117.85,
+"preis": 1889000,
+"plz": "1070",
+"bez": "Neubau",
+"ll": [
+48.201,
+16.341
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-13/media/8a1e3048-082b-413f-b1d8-4a54fbfb110e-c_2023-zoomvp_crownd-kaiserstrasse-52_top14_c04.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-13/media/8a1e3048-082b-413f-b1d8-4a54fbfb110e-c_2023-zoomvp_crownd-kaiserstrasse-52_top14_c04.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 14",
+"pj": "ruban",
+"pjName": "RUBAN",
+"mk": "johannes-lindner"
+},
+{
+"id": "e40",
+"slug": "spektakulaeres-5-zimmer-penthouse-mit-rooftop-pool-option-in-1070-wien-top-15",
+"t": "Spektakuläres 5-Zimmer-Penthouse mit Rooftop-Pool-Option in 1070 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 5,
+"qm": 197.54,
+"preis": 3250000,
+"plz": "1070",
+"bez": "Neubau",
+"ll": [
+48.201,
+16.341
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-14/media/a640e665-930e-4d58-8edd-eed544414a66-c_2023-zoomvp_crownd-kaiserstrasse-52_top15_c01.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad-property-14/media/a640e665-930e-4d58-8edd-eed544414a66-c_2023-zoomvp_crownd-kaiserstrasse-52_top15_c01.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 15",
+"pj": "ruban",
+"pjName": "RUBAN",
+"mk": "johannes-lindner"
+},
+{
+"id": "e41",
+"slug": "top-3-4-ge2",
+"t": "RUBAN",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 4,
+"qm": 135.94,
+"preis": 1818000,
+"plz": "1070",
+"bez": "Neubau",
+"ll": [
+48.201,
+16.341
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/8f1f3bd3-f430-4ba1-89c9-990a6c34a545/media/3af26764-e03a-4ede-9303-5339c059dad3-c_2023-zoomvp_crownd-kaiserstrasse-52_top03_c03.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/8f1f3bd3-f430-4ba1-89c9-990a6c34a545/media/3af26764-e03a-4ede-9303-5339c059dad3-c_2023-zoomvp_crownd-kaiserstrasse-52_top03_c03.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 3+4+GE2",
+"pj": "ruban",
+"pjName": "RUBAN",
+"mk": "johannes-lindner"
+},
+{
+"id": "e42",
+"slug": "moderne-gewerbeflaeche-geschaeftslokal-in-bester-lage-in-1070-wien",
+"t": "Moderne Gewerbefläche / Geschäftslokal in bester Lage in 1070 Wien",
+"kat": "Gewerbe",
+"typ": "Gewerbe",
+"zi": 2,
+"qm": 35.27,
+"preis": 197000,
+"plz": "1070",
+"bez": "Neubau",
+"ll": [
+48.201,
+16.341
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/project-draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad/media/fcffb350-bf78-4f85-b27a-429b18b79823-c_2023-zoomvp_crownd-kaiserstrasse-52_c01.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/project-draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad/media/fcffb350-bf78-4f85-b27a-429b18b79823-c_2023-zoomvp_crownd-kaiserstrasse-52_c01.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": null,
+"pj": "ruban",
+"pjName": "RUBAN",
+"mk": "johannes-lindner"
+},
+{
+"id": "e43",
+"slug": "grosszuegige-gewerbeflaeche-geschaeftslokal-in-bester-lage-in-1070-wien",
+"t": "Großzügige Gewerbefläche / Geschäftslokal in bester Lage in 1070 Wien",
+"kat": "Gewerbe",
+"typ": "Gewerbe",
+"zi": 3,
+"qm": 98.01,
+"preis": 469000,
+"plz": "1070",
+"bez": "Neubau",
+"ll": [
+48.201,
+16.341
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/project-draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad/media/fcffb350-bf78-4f85-b27a-429b18b79823-c_2023-zoomvp_crownd-kaiserstrasse-52_c01.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/project-draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad/media/fcffb350-bf78-4f85-b27a-429b18b79823-c_2023-zoomvp_crownd-kaiserstrasse-52_c01.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": null,
+"pj": "ruban",
+"pjName": "RUBAN",
+"mk": "johannes-lindner"
+},
+{
 "id": "p11",
 "slug": "erstbezug-in-1030-wien-ihr-neues-zuhause-wartet-auf-sie",
 "t": "Erstbezug in 1030 Wien: Ihr neues Zuhause wartet auf Sie!",
@@ -1016,6 +1477,357 @@ window.SUCHE_DATEN = [
 "qmBis": 141.17,
 "ziVon": 2,
 "ziBis": 4,
+"mk": "philipp-trattner"
+},
+{
+"id": "e150",
+"slug": "cityloft-erstbezug-in-ruhelage-top-3",
+"t": "Cityloft! Erstbezug in Ruhelage",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 3,
+"qm": 62.8,
+"preis": 529000,
+"plz": "1030",
+"bez": "Landstraße",
+"ll": [
+48.195,
+16.407
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/150/media/justimmo/b6ab39bffdc45ed4-shg13_top04_loft_fin_kopie.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/150/media/justimmo/b6ab39bffdc45ed4-shg13_top04_loft_fin_kopie.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 3",
+"pj": "erstbezug-in-1030-wien-ihr-neues-zuhause-wartet-auf-sie",
+"pjName": null,
+"mk": "philipp-trattner"
+},
+{
+"id": "e156",
+"slug": "3-zimmer-mit-durchgehender-freiflaeche-ruhig-zum-innenhof-in-1030-u3-vor-der-tuer-kuehlung-top-8",
+"t": "3 ZIMMER MIT DURCHGEHENDER FREIFLÄCHE, RUHIG ZUM INNENHOF IN 1030, U3 VOR DER TÜR, KÜHLUNG INKLUSIVE",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 3,
+"qm": 63.6,
+"preis": 494800,
+"plz": "1030",
+"bez": "Landstraße",
+"ll": [
+48.195,
+16.407
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/156/media/justimmo/61a57ee34d3ffdd2-wohnzimmer.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/156/media/justimmo/61a57ee34d3ffdd2-wohnzimmer.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 8",
+"pj": "erstbezug-in-1030-wien-ihr-neues-zuhause-wartet-auf-sie",
+"pjName": null,
+"mk": "philipp-trattner"
+},
+{
+"id": "e161",
+"slug": "3-zimmer-im-3-liftstock-freiflaeche-ruhige-innenhoflage-erstbezug-mit-kuehlung-1030-wien-top-13",
+"t": "3 ZIMMER IM 3. LIFTSTOCK, FREIFLÄCHE, RUHIGE INNENHOFLAGE, ERSTBEZUG MIT KÜHLUNG, 1030 WIEN",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 3,
+"qm": 62.94,
+"preis": 502400,
+"plz": "1030",
+"bez": "Landstraße",
+"ll": [
+48.195,
+16.407
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/161/media/justimmo/f2f441b818b959bf-wohnzimmer_detailled.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/161/media/justimmo/f2f441b818b959bf-wohnzimmer_detailled.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 13",
+"pj": "erstbezug-in-1030-wien-ihr-neues-zuhause-wartet-auf-sie",
+"pjName": null,
+"mk": "philipp-trattner"
+},
+{
+"id": "e164",
+"slug": "3-zimmer-im-4-liftstock-durchgehende-freiflaeche-ruhig-zum-innenhof-kuehlung-inklusive-top-16",
+"t": "3 ZIMMER IM 4. LIFTSTOCK, DURCHGEHENDE FREIFLÄCHE, RUHIG ZUM INNENHOF, KÜHLUNG INKLUSIVE",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 3,
+"qm": 63.6,
+"preis": 518400,
+"plz": "1030",
+"bez": "Landstraße",
+"ll": [
+48.195,
+16.407
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/164/media/justimmo/632035f91d6b535e-wohnzimmer_detailled.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/164/media/justimmo/632035f91d6b535e-wohnzimmer_detailled.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 16",
+"pj": "erstbezug-in-1030-wien-ihr-neues-zuhause-wartet-auf-sie",
+"pjName": null,
+"mk": "philipp-trattner"
+},
+{
+"id": "e165",
+"slug": "3-zimmer-im-4-liftstock-durchgehende-freiflaeche-ruhig-zum-innenhof-kuehlung-inklusive-top-17",
+"t": "3 ZIMMER IM 4. LIFTSTOCK, DURCHGEHENDE FREIFLÄCHE, RUHIG ZUM INNENHOF, KÜHLUNG INKLUSIVE",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 3,
+"qm": 62.94,
+"preis": 514000,
+"plz": "1030",
+"bez": "Landstraße",
+"ll": [
+48.195,
+16.407
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/165/media/justimmo/09764b3ced5636e6-wohnzimmer.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/165/media/justimmo/09764b3ced5636e6-wohnzimmer.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 17",
+"pj": "erstbezug-in-1030-wien-ihr-neues-zuhause-wartet-auf-sie",
+"pjName": null,
+"mk": "philipp-trattner"
+},
+{
+"id": "e168",
+"slug": "3-zimmer-im-obersten-regelgeschoss-ruhig-zum-innenhof-kuehlung-inklusive-top-20",
+"t": "3 ZIMMER IM OBERSTEN REGELGESCHOSS, RUHIG ZUM INNENHOF, KÜHLUNG INKLUSIVE",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 3,
+"qm": 63.6,
+"preis": 562700,
+"plz": "1030",
+"bez": "Landstraße",
+"ll": [
+48.195,
+16.407
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/168/media/justimmo/a3b0a029bf9d0d4e-wohnzimmer.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/168/media/justimmo/a3b0a029bf9d0d4e-wohnzimmer.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 20",
+"pj": "erstbezug-in-1030-wien-ihr-neues-zuhause-wartet-auf-sie",
+"pjName": null,
+"mk": "philipp-trattner"
+},
+{
+"id": "e169",
+"slug": "3-zimmer-im-obersten-regelgeschoss-ruhig-zum-innenhof-kuehlung-inklusive-top-21",
+"t": "3 ZIMMER IM OBERSTEN REGELGESCHOSS, RUHIG ZUM INNENHOF, KÜHLUNG INKLUSIVE",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 3,
+"qm": 62.94,
+"preis": 548800,
+"plz": "1030",
+"bez": "Landstraße",
+"ll": [
+48.195,
+16.407
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/169/media/justimmo/32ae139ff499d0f6-wohnzimmer.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/169/media/justimmo/32ae139ff499d0f6-wohnzimmer.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 21",
+"pj": "erstbezug-in-1030-wien-ihr-neues-zuhause-wartet-auf-sie",
+"pjName": null,
+"mk": "philipp-trattner"
+},
+{
+"id": "e170",
+"slug": "gekuehlte-2-zimmer-im-obersten-regelgeschoss-hell-loggia-erstbezug-direkt-an-der-u3-top-22",
+"t": "GEKÜHLTE 2 ZIMMER IM OBERSTEN REGELGESCHOSS, HELL, LOGGIA, ERSTBEZUG DIREKT AN DER U3",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 2,
+"qm": 41.23,
+"preis": 349800,
+"plz": "1030",
+"bez": "Landstraße",
+"ll": [
+48.195,
+16.407
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/170/media/justimmo/520a4f82b0b86cc8-wohnzimmer_belebt.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/170/media/justimmo/520a4f82b0b86cc8-wohnzimmer_belebt.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 22",
+"pj": "erstbezug-in-1030-wien-ihr-neues-zuhause-wartet-auf-sie",
+"pjName": null,
+"mk": "philipp-trattner"
+},
+{
+"id": "e171",
+"slug": "erstbezug-modernes-dachgeschoss-im-ruhigen-innenhof-top-24",
+"t": "Erstbezug! Modernes Dachgeschoss im ruhigen Innenhof",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 2,
+"qm": 59.44,
+"preis": 569800,
+"plz": "1030",
+"bez": "Landstraße",
+"ll": [
+48.195,
+16.407
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/171/media/justimmo/ba11841da4dce32f-shg13_top8_sz_fin.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/171/media/justimmo/ba11841da4dce32f-shg13_top8_sz_fin.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 24",
+"pj": "erstbezug-in-1030-wien-ihr-neues-zuhause-wartet-auf-sie",
+"pjName": null,
+"mk": "philipp-trattner"
+},
+{
+"id": "e172",
+"slug": "2-zimmer-dachgeschoss-raritaet-in-1030-erstbezug-ruhige-innenhoflage-mit-weitblick-privatem-top-25",
+"t": "2-Zimmer-Dachgeschoss-Rarität in 1030, Erstbezug, ruhige Innenhoflage mit Weitblick & privatem Weinkeller",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 2,
+"qm": 58.38,
+"preis": 557600,
+"plz": "1030",
+"bez": "Landstraße",
+"ll": [
+48.195,
+16.407
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/172/media/justimmo/edefa53de3536669-shg13_top23_wk_fin-4.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/172/media/justimmo/edefa53de3536669-shg13_top23_wk_fin-4.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 25",
+"pj": "erstbezug-in-1030-wien-ihr-neues-zuhause-wartet-auf-sie",
+"pjName": null,
+"mk": "philipp-trattner"
+},
+{
+"id": "e173",
+"slug": "dachgeschoss-maisonette-mit-54-m2-dachterrasse-3-schlafzimmer-buero-fernblick-ueber-den-top-23",
+"t": "DACHGESCHOSS-MAISONETTE MIT 54 m² DACHTERRASSE, 3 SCHLAFZIMMER, BÜRO, FERNBLICK ÜBER DEN PRATER",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 4,
+"qm": 133.28,
+"preis": 1595500,
+"plz": "1030",
+"bez": "Landstraße",
+"ll": [
+48.195,
+16.407
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/173/media/justimmo/31da9fc7ebdbcd3e-dachterrasse.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/173/media/justimmo/31da9fc7ebdbcd3e-dachterrasse.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 23",
+"pj": "erstbezug-in-1030-wien-ihr-neues-zuhause-wartet-auf-sie",
+"pjName": null,
+"mk": "philipp-trattner"
+},
+{
+"id": "e174",
+"slug": "privater-aufzug-direkt-in-die-wohnung-141-m2-maisonette-3-schlafzimmer-buero-41-m2-top-26",
+"t": "PRIVATER AUFZUG DIREKT IN DIE WOHNUNG, 141 m² MAISONETTE, 3 SCHLAFZIMMER, BÜRO, 41 m² DACHTERRASSE",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 4,
+"qm": 141.17,
+"preis": 1596300,
+"plz": "1030",
+"bez": "Landstraße",
+"ll": [
+48.195,
+16.407
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/174/media/justimmo/007bd13d5d2f1206-dachview.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/174/media/justimmo/007bd13d5d2f1206-dachview.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 26",
+"pj": "erstbezug-in-1030-wien-ihr-neues-zuhause-wartet-auf-sie",
+"pjName": null,
+"mk": "philipp-trattner"
+},
+{
+"id": "e151",
+"slug": "cityloft-freistehende-wohnung-mit-privater-terrasse-im-gruenen-innenhof-top-4",
+"t": "Cityloft! Freistehende Wohnung mit privater Terrasse im grünen Innenhof",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 3,
+"qm": 62.8,
+"preis": 525000,
+"plz": "1030",
+"bez": "Landstraße",
+"ll": [
+48.195,
+16.407
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/151/media/justimmo/818eff314f4ded74-shg13_top04_loft_fin-2_kopie.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/151/media/justimmo/818eff314f4ded74-shg13_top04_loft_fin-2_kopie.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 4",
+"pj": "erstbezug-in-1030-wien-ihr-neues-zuhause-wartet-auf-sie",
+"pjName": null,
 "mk": "philipp-trattner"
 },
 {
@@ -1055,6 +1867,195 @@ window.SUCHE_DATEN = [
 "mkName": "Dipl.-Ing. Laurenz Horn"
 },
 {
+"id": "e19",
+"slug": "charaktervoller-jahrhundertwende-altbau-mit-klassischer-wiener-architektur-nahe-schoenbrunn-top-3",
+"t": "Charaktervoller Jahrhundertwende-Altbau mit klassischer Wiener Architektur, nahe Schönbrunn, 1130 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 3,
+"qm": 74.63,
+"preis": 297500,
+"plz": "1130",
+"bez": "Hietzing",
+"ll": [
+48.177,
+16.299
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/19/media/4d424f09-5bcd-44c2-a2d3-cbfc062e8ea9-cam01894g0-pr0320-still001.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/19/media/4d424f09-5bcd-44c2-a2d3-cbfc062e8ea9-cam01894g0-pr0320-still001.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 3",
+"pj": "charaktervoller-jahrhundertwende-altbau-mit-klassischer-wiener-architektur-nahe-schoenbrunn-1130",
+"pjName": null,
+"mkName": "Dipl.-Ing. Laurenz Horn"
+},
+{
+"id": "e20",
+"slug": "charaktervoller-jahrhundertwende-altbau-mit-klassischer-wiener-architektur-nahe-schoenbrunn-top-4",
+"t": "Charaktervoller Jahrhundertwende-Altbau mit klassischer Wiener Architektur, nahe Schönbrunn, 1130 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 4,
+"qm": 87.64,
+"preis": 378250,
+"plz": "1130",
+"bez": "Hietzing",
+"ll": [
+48.177,
+16.299
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/20/media/28442eab-e242-4700-a6f3-3fa62269bbed-cam04241g0-pr0351-still001.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/20/media/28442eab-e242-4700-a6f3-3fa62269bbed-cam04241g0-pr0351-still001.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 4",
+"pj": "charaktervoller-jahrhundertwende-altbau-mit-klassischer-wiener-architektur-nahe-schoenbrunn-1130",
+"pjName": null,
+"mkName": "Dipl.-Ing. Laurenz Horn"
+},
+{
+"id": "e21",
+"slug": "charaktervoller-jahrhundertwende-altbau-mit-klassischer-wiener-architektur-nahe-schoenbrunn-top-5-6",
+"t": "Charaktervoller Jahrhundertwende-Altbau mit klassischer Wiener Architektur, nahe Schönbrunn, 1130 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 6,
+"qm": 152.79,
+"preis": 658750,
+"plz": "1130",
+"bez": "Hietzing",
+"ll": [
+48.177,
+16.299
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/21/media/2c6d298e-94f9-4024-bd07-d77d2e2eea13-cam01894g0-pr0319-still001.jpg?v=1786022619482",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/21/media/2c6d298e-94f9-4024-bd07-d77d2e2eea13-cam01894g0-pr0319-still001.jpg?v=1786022619482"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 5+6",
+"pj": "charaktervoller-jahrhundertwende-altbau-mit-klassischer-wiener-architektur-nahe-schoenbrunn-1130",
+"pjName": null,
+"mkName": "Dipl.-Ing. Laurenz Horn"
+},
+{
+"id": "e22",
+"slug": "charaktervoller-jahrhundertwende-altbau-mit-klassischer-wiener-architektur-nahe-schoenbrunn-top-7",
+"t": "Charaktervoller Jahrhundertwende-Altbau mit klassischer Wiener Architektur, nahe Schönbrunn, 1130 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 3,
+"qm": 76.25,
+"preis": 301750,
+"plz": "1130",
+"bez": "Hietzing",
+"ll": [
+48.177,
+16.299
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/6a84dd4c-4ddf-4cb9-b449-5303d307e717/media/8a59923e-4b36-4df3-8e2f-5a8a16459f43-cam04241g0-pr0307-still003.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/6a84dd4c-4ddf-4cb9-b449-5303d307e717/media/8a59923e-4b36-4df3-8e2f-5a8a16459f43-cam04241g0-pr0307-still003.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 7",
+"pj": "charaktervoller-jahrhundertwende-altbau-mit-klassischer-wiener-architektur-nahe-schoenbrunn-1130",
+"pjName": null,
+"mkName": "Dipl.-Ing. Laurenz Horn"
+},
+{
+"id": "e23",
+"slug": "charaktervoller-jahrhundertwende-altbau-mit-klassischer-wiener-architektur-nahe-schoenbrunn-top-8",
+"t": "Charaktervoller Jahrhundertwende-Altbau mit klassischer Wiener Architektur, nahe Schönbrunn, 1130 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 3,
+"qm": 75.95,
+"preis": 314500,
+"plz": "1130",
+"bez": "Hietzing",
+"ll": [
+48.177,
+16.299
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2a234d43-70ca-43f3-948b-38f59d1618ec/media/cb1d5248-c2b7-4c68-8d5c-2fc14522069d-cam04241g0-pr0306-still001.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/2a234d43-70ca-43f3-948b-38f59d1618ec/media/cb1d5248-c2b7-4c68-8d5c-2fc14522069d-cam04241g0-pr0306-still001.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 8",
+"pj": "charaktervoller-jahrhundertwende-altbau-mit-klassischer-wiener-architektur-nahe-schoenbrunn-1130",
+"pjName": null,
+"mkName": "Dipl.-Ing. Laurenz Horn"
+},
+{
+"id": "e24",
+"slug": "charaktervoller-jahrhundertwende-altbau-mit-klassischer-wiener-architektur-nahe-schoenbrunn-top-3-4",
+"t": "Charaktervoller Jahrhundertwende-Altbau mit klassischer Wiener Architektur, nahe Schönbrunn, 1130 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 6,
+"qm": 162.09,
+"preis": 671500,
+"plz": "1130",
+"bez": "Hietzing",
+"ll": [
+48.177,
+16.299
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/1ef43d34-9483-4994-b1a3-6ac07b7e4058/media/be01e157-e1b9-456d-8980-b25db4621b99-cam04241g0-pr0307-still004.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/1ef43d34-9483-4994-b1a3-6ac07b7e4058/media/be01e157-e1b9-456d-8980-b25db4621b99-cam04241g0-pr0307-still004.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 3-4",
+"pj": "charaktervoller-jahrhundertwende-altbau-mit-klassischer-wiener-architektur-nahe-schoenbrunn-1130",
+"pjName": null,
+"mkName": "Dipl.-Ing. Laurenz Horn"
+},
+{
+"id": "e25",
+"slug": "charaktervoller-jahrhundertwende-altbau-mit-klassischer-wiener-architektur-nahe-schoenbrunn-top-7-8",
+"t": "Charaktervoller Jahrhundertwende-Altbau mit klassischer Wiener Architektur, nahe Schönbrunn, 1130 Wien",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 6,
+"qm": 152.2,
+"preis": 586500,
+"plz": "1130",
+"bez": "Hietzing",
+"ll": [
+48.177,
+16.299
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/b7c5740c-6546-454c-9670-7fd8dbd1176d/media/bdf7321c-3fb7-40b7-a0e7-0ed6602d1be7-cam04241g0-pr0306-still001.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/b7c5740c-6546-454c-9670-7fd8dbd1176d/media/bdf7321c-3fb7-40b7-a0e7-0ed6602d1be7-cam04241g0-pr0306-still001.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 7-8",
+"pj": "charaktervoller-jahrhundertwende-altbau-mit-klassischer-wiener-architektur-nahe-schoenbrunn-1130",
+"pjName": null,
+"mkName": "Dipl.-Ing. Laurenz Horn"
+},
+{
 "id": "p5",
 "slug": "wiener-jahrhundertwende-altbau-in-gruener-hietzinger-lage-nahe-schoenbrunn",
 "t": "Wiener Jahrhundertwende-Altbau in grüner Hietzinger Lage nahe Schönbrunn",
@@ -1089,6 +2090,114 @@ window.SUCHE_DATEN = [
 "qmBis": 76.67,
 "ziVon": 3,
 "ziBis": 3,
+"mkName": "Dipl.-Ing. Laurenz Horn"
+},
+{
+"id": "e15",
+"slug": "wiener-jahrhundertwende-altbau-in-gruener-hietzinger-lage-nahe-schoenbrunn-top-3",
+"t": "Wiener Jahrhundertwende-Altbau in grüner Hietzinger Lage nahe Schönbrunn",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 3,
+"qm": 73.34,
+"preis": 357000,
+"plz": "1130",
+"bez": "Hietzing",
+"ll": [
+48.177,
+16.299
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/1ab41cdd-b07e-47c1-97cf-380ff8fe944e/media/d04040fd-d0b7-44d3-a2f1-832a5f186d86-cam04241g0-pr0309-still001.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/1ab41cdd-b07e-47c1-97cf-380ff8fe944e/media/d04040fd-d0b7-44d3-a2f1-832a5f186d86-cam04241g0-pr0309-still001.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 3",
+"pj": "wiener-jahrhundertwende-altbau-in-gruener-hietzinger-lage-nahe-schoenbrunn",
+"pjName": null,
+"mkName": "Dipl.-Ing. Laurenz Horn"
+},
+{
+"id": "e16",
+"slug": "wiener-jahrhundertwende-altbau-in-gruener-hietzinger-lage-nahe-schoenbrunn-top-4",
+"t": "Wiener Jahrhundertwende-Altbau in grüner Hietzinger Lage nahe Schönbrunn",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 3,
+"qm": 76.67,
+"preis": 391000,
+"plz": "1130",
+"bez": "Hietzing",
+"ll": [
+48.177,
+16.299
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/fdfc3c92-50e0-4015-970a-5e384ba119c3/media/6ee398ea-4657-4bce-9496-12fbfef118dc-cam04241g0-pr0310-still003.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/fdfc3c92-50e0-4015-970a-5e384ba119c3/media/6ee398ea-4657-4bce-9496-12fbfef118dc-cam04241g0-pr0310-still003.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 4",
+"pj": "wiener-jahrhundertwende-altbau-in-gruener-hietzinger-lage-nahe-schoenbrunn",
+"pjName": null,
+"mkName": "Dipl.-Ing. Laurenz Horn"
+},
+{
+"id": "e17",
+"slug": "wiener-jahrhundertwende-altbau-in-gruener-hietzinger-lage-nahe-schoenbrunn-top-5",
+"t": "Wiener Jahrhundertwende-Altbau in grüner Hietzinger Lage nahe Schönbrunn",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 3,
+"qm": 72.84,
+"preis": 374000,
+"plz": "1130",
+"bez": "Hietzing",
+"ll": [
+48.177,
+16.299
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/57961298-6614-4028-b7b2-d690b14e6da2/media/953c3124-b6dd-45ed-8d84-fae52f9bb2e8-cam04241g0-pr0311-still002.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/57961298-6614-4028-b7b2-d690b14e6da2/media/953c3124-b6dd-45ed-8d84-fae52f9bb2e8-cam04241g0-pr0311-still002.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 5",
+"pj": "wiener-jahrhundertwende-altbau-in-gruener-hietzinger-lage-nahe-schoenbrunn",
+"pjName": null,
+"mkName": "Dipl.-Ing. Laurenz Horn"
+},
+{
+"id": "e18",
+"slug": "wiener-jahrhundertwende-altbau-in-gruener-hietzinger-lage-nahe-schoenbrunn-top-8",
+"t": "Wiener Jahrhundertwende-Altbau in grüner Hietzinger Lage nahe Schönbrunn",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 3,
+"qm": 76.31,
+"preis": 391000,
+"plz": "1130",
+"bez": "Hietzing",
+"ll": [
+48.177,
+16.299
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/b2f53a77-9f9e-478b-ac22-f2d26ad9a1e0/media/67bb2261-e302-4a29-be90-2e815691b5d7-cam04241g0-pr0312-still001.jpg",
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/b2f53a77-9f9e-478b-ac22-f2d26ad9a1e0/media/67bb2261-e302-4a29-be90-2e815691b5d7-cam04241g0-pr0312-still001.jpg"
+],
+"m": [],
+"neu": false,
+"einheit": true,
+"top": "Top 8",
+"pj": "wiener-jahrhundertwende-altbau-in-gruener-hietzinger-lage-nahe-schoenbrunn",
+"pjName": null,
 "mkName": "Dipl.-Ing. Laurenz Horn"
 },
 {

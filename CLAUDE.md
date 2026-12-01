@@ -18,7 +18,9 @@ Vorgabe von Daniel, 20.11.2026: Bevor ein Element gestaltet wird, immer zuerst a
 - Nur die Marken-Schriften Power Grotesk und Outfit (über `var(--font-display)` und `var(--font-mono)`), keine anderen Schriften. Symbole, die beiden fehlen, kommen in Variante 2 und 3 aus "UNIO Symbole" (`assets/fonts/symbole`). Knöpfe und Felder erben die Seitenschrift.
 - Firmierung: Die Marke heißt UNIO (immer in Großbuchstaben). Das Unternehmen heißt laut Impressum UNIO-VERSE GmbH, Kärntner Straße 12/6-9, 1010 Wien, FN 678047 d. In Rechtstexten, im Cookie-Hinweis und überall, wo die Firma genannt wird, genau so schreiben (Quelle im Code: `UNIO_FIRMA` in `site-shared.jsx`).
 - Founder tragen überall, wo sie bei den Maklern oder an einem Objekt gezeigt werden, nur die Bezeichnung "Founder", ohne Zusatz (keine Disziplin, kein Ort, kein "Makler"). Vorgabe von Daniel, 01.12.2026. Founder sind: Wenzel Wächter, Nikita Neznamov, Johannes Lindner, Florian Hörmann, Fabian Fuhrmann, Jacob Kapsch, Daniel Hayden, Marcin Fituch.
-- Karten und Kästen (Kontaktkarte, Störer, Teaser) bekommen nie einen schwarzen Hintergrund. Zur Wahl stehen Beige (`var(--paper-3)`) und Orange (`var(--signal)`). Vorgabe von Daniel, 01.12.2026.
+- Karten und Kästen (Kontaktkarte, Störer, Teaser) bekommen nie einen schwarzen Hintergrund. Zur Wahl stehen das UNIO Beige (`var(--paper-2)`, dieselbe Fläche wie die hellen Abschnitte) und Orange (`var(--signal)`). Keine Farbtöne, die es auf der Seite sonst nicht als Fläche gibt. Vorgabe von Daniel, 01.12.2026.
+- Projekte in Listen: Nur ein kurzer Name (bis 28 Zeichen, zum Beispiel RUBAN) gilt als Projektname. Lange Werbezeilen der Plattform werden nicht als Titel gezeigt, stattdessen Art und Bezirk ("Wohnbau in Landstraße", `sUeberschrift` in `suche-neu.jsx`). Freie Einheiten eines Projekts stehen zusätzlich einzeln in der Objektliste. Vorgabe von Daniel, 01.12.2026.
+- Gestaltung geht vor Portal-Logik: Maßstab sind ausgezeichnete Seiten (Awwwards Site of the Day), nicht Portale wie Zillow. Vorgabe von Daniel, 01.12.2026.
 - Keine erfundenen Namen, Zahlen oder Stimmen. Echte Partner aus `MAKLER_DB` in `ui_kits/homepage/site-shared.jsx`.
 
 ## Bauen

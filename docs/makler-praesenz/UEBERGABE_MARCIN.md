@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 01.12.2026, Version 24 (zusätzlich: Kontaktkarte ohne Schwarz, mit weiteren Immobilien der Person, auch bei Projekten) |
+| Stand dieses Dokuments | 01.12.2026, Version 25 (zusätzlich: Projektkarte nach ausgezeichneten Vorbildern, Projekttitel, Einheiten einzeln in der Objektliste) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -183,6 +183,44 @@ CIRCLE-Seite:
 - Links über sieben Spalten Überschrift, Absatz, Knöpfe und drei Aussagen als Zeile mit Haarlinien (kein Glas mehr).
 - Rechts über fünf Spalten eine Karte im Format 4:5, in der die Makler nacheinander als Film erscheinen (alle fünf Sekunden, weiche Überblendung), mit Name, Region und Zähler im Bild.
 
+### MP-38 Projektkarte nach ausgezeichneten Vorbildern, Projekttitel, Einheiten einzeln in der Objektliste (Version 25)
+
+Status: Entwurf, gebaut in den Varianten 2 bis 4, 01.12.2026. Vorschau: `/immobilien2?ansicht=liste&k=projekte` (Projektkarten), `/immobilien2?ansicht=liste&sort=preis-auf` (Einheiten zwischen den Objekten). Quelle: `ProjektKarte` in `projekt-neu.jsx`, `sUeberschrift`, `SKachel`, `SKarteWien` in `suche-neu.jsx`, Daten `suche-daten.jsx`.
+
+**Anlass (Daniel, 01.12.2026):** Die rechte Seite der Projektkarten wirkt nicht clean, sie soll high end aussehen, Maßstab sind ausgezeichnete Seiten und nicht Portale. Nur beim ersten Projekt stimmt der Titel, die anderen lesen sich wie Titel einzelner Einheiten. Einzelne Einheiten sollen auch in der Objektliste stehen, zusätzlich zum Projekt.
+
+**Vorbilder** (beide selbst angesehen):
+
+| Seite | Auszeichnung | Was sie tut |
+|---|---|---|
+| ERA Residence, `era-residence.com/apartments` | Awwwards Site of the Day, 31.08.2026 | Titel "Apartments" und daneben die Zahl 25 in derselben großen Schrift. Je Wohnung ein Feld mit Haarlinie: winziges Etikett in Versalien ("Nº 011, Block B1"), darunter eine große Zeile ("3 Bed / 132 m²"). Filter als eine dünne Leiste |
+| Horizonte Village, `horizonte-village.com/selection` | Awwwards Site of the Day, 16.03.2025 | "Villas available" mit der Zahl 23 als riesige Ziffer. Raster nur aus Haarlinien, je Villa "No. 1" als Etikett und eine große Zeile mit Zimmern und Fläche. Eine Farbe, viel Weißraum |
+
+Gemeinsames Muster: nur zwei Schriftstufen (winzige Etiketten, eine große Zeile je Aussage), die verfügbare Stückzahl als große Ziffer neben dem Titel, Haarlinien statt gefüllter Felder, jede Einheit mit Nummer.
+
+**Rechte Seite der Projektkarte, neu.**
+
+| Zeile | Inhalt |
+|---|---|
+| Etiketten | Links "Projekt 01 / 04", rechts die Lage |
+| Titel und Ziffer | Links der Titel, rechts die Zahl der freien Einheiten als große Ziffer (bis 112 Pixel). Darunter je ein Etikett: Art und Zimmer ("Wohnbau, 1 bis 5 Zimmer"), "Einheiten, alle frei" oder "frei von 27" |
+| Eckdaten | Haarlinie, dann zwei Werte mit Etikett: Preis ("ab € 197.000") und Wohnfläche |
+| Wohnungen | Die drei günstigsten freien Wohnungen, je eine Zeile zwischen Haarlinien: Top als Etikett, Zimmer und Fläche, Preis. Beim Überfahren einer Zeile blendet das große Bild links weich auf diese Wohnung über und nennt sie unten im Bild. Klick führt zur Einheit |
+| Aktion | Eine Zeile "Projekt ansehen" mit rundem Pfeil, der beim Überfahren der Karte orange wird. Die ganze Karte führt zur Projektseite |
+
+Entfallen sind der Balken für die Verfügbarkeit, die dritte Schriftgröße und die gemischte Ausrichtung der Spalten.
+
+**Projekttitel.** Nur ein kurzer Name (bis 28 Zeichen) gilt als Projektname, zum Beispiel RUBAN. Drei von vier Projekten tragen als Namen eine Werbezeile ("Erstbezug in 1030 Wien: Ihr neues Zuhause wartet auf Sie!"), die sich wie der Titel einer Einheit liest. Sie wird nicht mehr als Titel gezeigt. Stattdessen steht Art und Bezirk ("Wohnbau in Landstraße"), in der Liste, auf den Karten und als Überschrift der Projektseite. Die Werbezeile bleibt auf der Projektseite als Unterzeile. **Für die Plattform: ein eigenes Feld für den kurzen Projektnamen (zum Beispiel die Adresse, "Schlachthausgasse 13"), getrennt von der Werbezeile.** Ich habe keine Namen erfunden, deshalb heißen die beiden Hietzinger Projekte derzeit gleich.
+
+**Einheiten in der Objektliste.** Die 41 freien Einheiten der vier Projekte stehen jetzt auch einzeln in der Suche (zusammen 75 Kaufobjekte statt 34), direkt nach ihrem Projekt, und lassen sich wie jedes Objekt nach Preis, Zimmern, Fläche und Bezirk filtern und sortieren.
+
+- Karte: wie die Objektkarte, mit dem Etikett "Im Projekt RUBAN" (ohne Namen nur "Im Projekt"), Preis, Art, Titel der Einheit, Fläche, Zimmer und Top. Die Ansprechperson ist die des Projekts. Klick führt zur Einheit.
+- Lagekarte: Einheiten haben die Lage ihres Projekts. Es gibt einen Pin je Projekt, nicht einen Stapel. Fällt das Projekt selbst durch einen Filter (zum Beispiel "ab 3 Zimmer"), vertritt die günstigste passende Einheit das Projekt, mit "ab" vor dem Preis.
+- Feed: zeigt weiter nur das Projekt, nicht jede Einheit, sonst kämen 17 fast gleiche Bilder hintereinander.
+- Reservierte Einheiten stehen nur auf der Projektseite.
+- Grenze: Für Einheiten liefert die Schnittstelle keine Merkmale (Balkon, Terrasse, Lift). Mit einem Ausstattungsfilter fallen sie deshalb heraus. **Für die Plattform: `features` auch für Einheiten in `projects[].properties` liefern.**
+- Neue Objektart "Gewerbe" im Filter (zwei Geschäftslokale in RUBAN).
+
 ### MP-37 Kontaktkarte: nie schwarz, mit "Weitere Immobilien von ...", auch auf Projektseiten (Version 24)
 
 Status: Entwurf, gebaut in den Varianten 2 bis 4, 01.12.2026. Vorschau: `/immobilien2?projekt=ruban` (Beige), `/immobilien2?projekt=ruban&karte=orange` (Orange). Quelle: `PKontakt` und `PWeitere` in `ui_kits/homepage/projekt-neu.jsx`.
@@ -191,7 +229,7 @@ Status: Entwurf, gebaut in den Varianten 2 bis 4, 01.12.2026. Vorschau: `/immobi
 
 | Teil | Gestaltung |
 |---|---|
-| Fläche | Beige (`--paper-3`, #E7E2D8) als Standard, Rundung wie die Objektkarte, ohne Rahmen. Orange (`--signal`) als zweite Fassung. Schwarz gibt es nicht mehr |
+| Fläche | Das UNIO Beige (`--paper-2`, #F0EDE6, dieselbe Fläche wie die hellen Abschnitte der Seite) als Standard, Rundung wie die Objektkarte, ohne Rahmen. Orange (`--signal`) als zweite Fassung. Schwarz gibt es nicht mehr. Berichtigt in Version 25: zuerst stand hier das dunklere `--paper-3`, das die Seite sonst nirgends als Fläche nutzt (Daniel: konsistent in den UNIO Farben bleiben) |
 | Person | Etikett "Deine Ansprechperson", Foto oder Initialen (60 Pixel), Name einzeilig, Bezeichnung (Founder nur "Founder", Partner ihr Haus) |
 | Knöpfe | Ein Hauptknopf (auf der Projektseite "Unterlagen anfordern"). Auf Beige ist er orange, auf Orange dunkel, damit er sich abhebt. Darunter "Anrufen" und "E-Mail" als helle Pillen statt als Textzeilen mit Adresse und Nummer |
 | Website | Nur wenn die Person eine eigene Seite hat: helle Zeile "Website von Philipp Trattner", darunter die Adresse ohne https und www, rechts ein runder Pfeil |
@@ -246,7 +284,7 @@ Die Seite ist damit bei RUBAN 5.172 statt 8.756 Pixel lang (Schreibtisch) und 5.
 **Projekte in der Suche.**
 
 - Der Satz über der Liste zählte Projekte als Objekte und nannte als Preisspanne nur die Ab-Preise ("4 Objekte, Kaufpreise von € 197.000 bis € 357.000"). Neu: "4 Projekte zum Kauf in 3 Wiener Bezirken. Zusammen 55 Einheiten, 41 davon frei. Kaufpreise von € 197.000 bis € 3.250.000." Auch der Zähler neben "Kaufen, Mieten" sagt dann "4 Projekte".
-- Thema "Projekte" in der Liste: jedes Projekt als breite Karte (`ProjektKarte`). Links das Bild mit Status, Zahl der Bilder und Ansprechperson oben rechts, rechts Lage, Name, Preisrahmen, ein Balken für frei und reserviert, die drei günstigsten freien Wohnungen als Zeilen (direkt zur Einheit) und "Alle 17 Einheiten ansehen". Die ganze Karte führt zur Projektseite.
+- Thema "Projekte" in der Liste (rechte Seite der Karte seit Version 25 neu, siehe MP-38): jedes Projekt als breite Karte (`ProjektKarte`). Links das Bild mit Status, Zahl der Bilder und Ansprechperson oben rechts, rechts Lage, Name, Preisrahmen, ein Balken für frei und reserviert, die drei günstigsten freien Wohnungen als Zeilen (direkt zur Einheit) und "Alle 17 Einheiten ansehen". Die ganze Karte führt zur Projektseite.
 - In gemischten Ergebnissen und in der Kartenansicht bleibt die normale Objektkarte, mit "ab"-Preis, Einheiten, freien Einheiten und Wohnflächen. Das Wort "Projekt" steht nur noch einmal (im Bild), daneben die Art ("Wohnbau").
 - Strukturierte Daten: Liste weiter als `ItemList`, die Projektseite als `ApartmentComplex` mit `AggregateOffer` (Preisrahmen, Zahl der freien Einheiten) und den Einheiten unter `containsPlace`.
 
@@ -709,6 +747,7 @@ Nicht Teil der Makler-Präsenz, aber beim Prüfen gesehen:
 11. Projektseite Erstbezug 1030: Bildraster mit zwei leeren Feldern (drei Bilder, fünf Plätze).
 12. Projektseite: Telefonnummer einer Ansprechperson ohne Leerzeichen ("+436508822048"), die anderen mit.
 13. Projekt "Charaktervoller Jahrhundertwende-Altbau ..." (1130): unter "Grundrisse" steht ein Dateiname ("Vermessungsplan Maxingstraße 72 (1).pdf") als Überschrift.
+14. Drei von vier Projekten haben als Namen eine Werbezeile statt eines Projektnamens, zwei davon geben außerdem jeder Einheit denselben Titel wie dem Projekt. In Listen sind Projekt und Einheit so nicht zu unterscheiden (siehe MP-38).
 
 ## 7. Wo man die Entwürfe ansieht: Variante 2
 
@@ -790,3 +829,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 01.12.2026 | 22b | Seitliche Scroll-Reihen (zuerst aufgefallen bei den Schnellfiltern der Suche am Handy) ließen sich beim Wischen 5 Pixel nach oben und unten schieben. Ursache: die unsichtbaren Klickflächen um Knöpfe (MP-30) ragen über die Reihe hinaus, und eine Reihe mit `overflow-x: auto` scrollt dann auch senkrecht. Behoben mit `overflow-y: hidden` an der Reihe und als allgemeine Regel für alle Reihen mit `overflow-x: auto` im Stilblock der Varianten 2 bis 4. Für die Plattform: seitliche Reihen immer mit `overflow-y: hidden` anlegen. |
 | 01.12.2026 | 23 | Projektseite neu geordnet (MP-36): Galerie zuerst und ohne leere Felder, Kopf mit Preisrahmen und Eckdaten, Einheiten als Preisliste mit Filter und Sortierung, Ansprechperson als haftende Karte mit einem Knopf, Anfrage als Blatt, Lage mit Karte und Umgebungswerten. Suche: Projekte zählen als Projekte, Thema Projekte zeigt breite Projektkarten mit Preisrahmen, Verfügbarkeit und den günstigsten freien Wohnungen. Berichtigung: Projekte nennen live eine Ansprechperson, sie steht jetzt auf jeder Projektkarte. Fünf neue Befunde in Abschnitt 6. |
 | 01.12.2026 | 24 | Kontaktkarte (MP-37): nie schwarz, Standard Beige, Orange zum Vergleich über `?karte=orange`. Neu in der Karte: Website der Person und "Weitere Immobilien von ..." als seitliche Reihe, jetzt auch auf den Projektseiten. Neue Regel in `CLAUDE.md`: Karten und Kästen ohne schwarzen Hintergrund. |
+| 01.12.2026 | 25 | Projektkarte (MP-38): rechte Seite nach zwei Awwwards Sites of the Day neu gesetzt (zwei Schriftstufen, freie Stückzahl als große Ziffer, Haarlinien, Bildwechsel beim Überfahren einer Wohnung). Projekttitel: Werbezeilen sind keine Projektnamen mehr, stattdessen Art und Bezirk. 41 freie Einheiten stehen einzeln in der Objektliste, ein Pin je Projekt, neue Objektart Gewerbe. Kontaktkarte auf das UNIO Beige `--paper-2` berichtigt. Drei neue Regeln in `CLAUDE.md`. |
