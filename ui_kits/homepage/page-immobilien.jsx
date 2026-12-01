@@ -254,7 +254,8 @@ function App() {
   if (window.IST_V2) return (
     <div style={{ fontFamily: "var(--font-display)" }}>
       <SiteNav active="immobilien.html" />
-      <SucheIm />
+      {/* Neue Suche mit den echten Objekten der Live-Suche (suche-neu.jsx). Die bisherige Variante-2-Suche: ?suche=alt */}
+      {/[?&]suche=alt(&|$)/.test(location.search) ? <SucheIm /> : <window.SucheNeu />}
       <SiteFooter />
     </div>
   );

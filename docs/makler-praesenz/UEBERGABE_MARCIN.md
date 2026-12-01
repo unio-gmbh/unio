@@ -4,7 +4,7 @@ Für: Marcin · Von: Daniel (Ad Boutique) · Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 23.11.2026, Version 18 (zusätzlich: Bewegungsdauern zurückgenommen, Hero ohne Durchblitzen, Variante 4 mit warmen ruhigen Filmen) |
+| Stand dieses Dokuments | 01.12.2026, Version 19 (zusätzlich: neue Immobilien-Suche mit echten Objekten und Filtern) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -182,6 +182,35 @@ Startseite:
 CIRCLE-Seite:
 - Links über sieben Spalten Überschrift, Absatz, Knöpfe und drei Aussagen als Zeile mit Haarlinien (kein Glas mehr).
 - Rechts über fünf Spalten eine Karte im Format 4:5, in der die Makler nacheinander als Film erscheinen (alle fünf Sekunden, weiche Überblendung), mit Name, Region und Zähler im Bild.
+
+### MP-32 Neue Immobilien-Suche mit Filtern (Version 19)
+
+Status: Entwurf, gebaut auf `/immobilien2` (auch `/immobilien3`, `/immobilien4`) · 01.12.2026 · bisherige Variante-2-Suche unter `/immobilien2?suche=alt`
+
+**Ausgangslage live (`app.unio.at/listing`).** Links eine Formularspalte (Kaufen oder Mieten, Ort, Objekttyp als Auswahl, Preis von und bis als freie Felder, Zimmer mindestens, Fläche von und bis), in der Mitte die Google-Karte mit Preis-Pins und Sammel-Pin, rechts zwei Kartenspalten, Sortierung "Neueste". Am Handy öffnet "Filter" ein Blatt mit "34 Ergebnisse anzeigen". Funktional, aber formularlastig: Man sieht nicht, wo die Preise liegen, keine Schnellfilter, keine Zahlen an den Optionen, man kann in leere Ergebnisse laufen.
+
+**Daten.** Der Entwurf nutzt die echten Objekte der Live-Suche (öffentliche Schnittstelle `/api/listing/search`, Stand 01.12.2026, 30 Objekte und 4 Projekte), als Datei `ui_kits/homepage/suche-daten.jsx`. Merkmale abgeleitet aus `balcony`, `terrace`, `loggia`, `garden`, `parkingSpace`, `cooling` und dem Eintrag Aufzug in `additionalFeatures`. Im Betrieb kommen die Daten direkt aus der Schnittstelle. Links führen auf die echten Detailseiten (`/property/{slug}`, `/project/{slug}`).
+
+**Aufbau** (`ui_kits/homepage/suche-neu.jsx`):
+
+| Teil | Verhalten | Vorbild |
+|---|---|---|
+| Suchleiste | Drei Felder in einer Pille: Wo (freie Eingabe mit Bezirks-Vorschlägen und Zahl), Objektart (Fenster mit Kacheln, Bild aus echtem Objekt, Trefferzahl), Budget (Fenster mit Preisverteilung). Rechts "Filter" mit Zahl der aktiven Filter. Bleibt beim Scrollen oben stehen, mit festem Grund und feiner Linie | Airbnb, Zillow |
+| Schnellfilter | Reihe mit Bild und Zahl: Neu, Projekte, Mit Freifläche, Mit Garten, Dachgeschoss und Penthouse, Altbau, Neubau, Ab 4 Zimmern, Bis 2 Zimmer. Optionen ohne Treffer verschwinden | Airbnb |
+| Preis und Fläche | Verteilung als Balken über dem Regler (Wurzel-Maßstab, damit die vielen Objekte unter 1 Mio nicht in einem Balken landen), Balken im gewählten Bereich orange, zwei Felder darunter nehmen auch "800k", "1,2 Mio" oder "1.200.000" | Airbnb |
+| Zahlen an allen Optionen | Jede Option zeigt, wie viele Treffer sie mit den übrigen Filtern bringt. Optionen mit null sind gedämpft und nicht wählbar, es gibt keine Sackgassen | Facettensuche, Baymard |
+| Filterblatt | Desktop von rechts, Handy von unten. Preis, Zimmer (Egal, 1+ bis 5+), Wohnfläche, Objektart, Bezirk, Außenbereich und Ausstattung, Baujahr. Unten "Alles zurücksetzen" und "12 Objekte anzeigen", die Zahl läuft beim Ändern mit | Airbnb |
+| Aktive Filter | Chips mit Kreuz unter der Leiste, "Alle entfernen" ab zwei Filtern, daneben die Trefferzahl | Linear |
+| Karte | Preis-Pins ("579 Tsd.", Projekte mit "ab" und orangem Rand). Pins, die näher als 54 Pixel liegen, werden zu "6 Objekte", Klick zoomt hinein. Nach jedem Filtern zoomt die Karte auf die Treffer. Karte in der Liste überfahren hebt den Pin hervor, Pin anklicken springt zur Karte | Airbnb, Zillow |
+| Ergebniskarte | Bild 4:3, darunter Preis zuerst, daneben Preis pro m² (aus echten Werten berechnet), dann "Dachgeschoss in Hietzing", dann Fläche, Zimmer, PLZ. Projekte mit Einheiten und freien Einheiten. Die Original-Titel (oft in Großbuchstaben) stehen im Tooltip | Rightmove, Zillow |
+| Keine Treffer | "Kein Objekt passt zu dieser Suche." mit bis zu drei Vorschlägen, welcher Filter zu lösen ist, samt Zahl ("Ohne Zimmerzahl 2") | Airbnb |
+| Teilen | Alle Filter stehen in der Adresse (`?preis=200000-800000&zi=3&bez=1130,1190&m=Garten&sort=preis-auf`), "Suche teilen" kopiert den Link | |
+| Bewegung | Karten gleiten beim Filtern an ihren neuen Platz, Fenster und Blatt gleiten ein, die Zahl läuft. Bei reduzierter Bewegung alles ohne Animation | |
+| Handy | Leiste aus Wo und Filter-Knopf, Schnellfilter zum Wischen, Umschalter "Karte" und "Liste" unten mittig | Airbnb |
+
+Störer: "Du willst verkaufen?" nach dem 4. Treffer (ab 7 Treffern), "Zuerst bei UNIO" nach dem 9. (ab 12).
+
+**Für die Plattform.** Die Facetten-Zahlen braucht die Schnittstelle als Rückgabe (je Option die Anzahl bei den übrigen Filtern), sonst müsste der Browser alle Objekte laden. Die Verteilung für Preis und Fläche ebenso (Balken je Bereich). Kaufen und Mieten: der Entwurf zeigt nur Kauf, weil die Daten nur Kauf enthalten.
 
 ### MP-31 Zurückgenommen, Hero ohne Durchblitzen, Variante 4 (Version 18)
 
@@ -595,3 +624,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 23.11.2026 | 17 | Bewegung und Bedienung nach "20 Principles of UX & Animation": kürzere Reaktionszeiten, größere Klickflächen, Rütteln bei Fehlern, tolerante Suche, Suchknopf sucht (MP-30). Variante 3: ruhigere Startscreen-Filme, schnelle Fassung umschaltbar. |
 | 23.11.2026 | 17a | Prinzipien aus vier weiteren Reels: ausgeglichene Zeilen, getönte Schatten, Platzhalter beim Laden, leerer Zustand der Suche, Karten gleiten beim Filtern, gleich breite Ziffern. Karte in Variante 2 und 3 auf OpenStreetMap, weil CARTO einen Schlüssel verlangt. |
 | 23.11.2026 | 18 | Kürzere Bewegungsdauern und stärkerer Knopf-Druck zurückgenommen. Feststehende Heroes verschwinden, wenn sie verdeckt sind, ihr Film pausiert. Kein Bildtausch beim Laden in Variante 3, kein Aufblitzen des falschen Heros bei `?hero=`. Neu: Variante 4 mit Bewegung aus 2 und Farben aus 3 (MP-31). |
+| 01.12.2026 | 19 | Neue Immobilien-Suche auf `/immobilien2` mit den echten Live-Objekten: Suchleiste mit Feldern, Schnellfilter mit Bild, Preis- und Flächenverteilung, Zahlen an allen Optionen, Filterblatt, Chips, Karte mit Preis-Pins und Gruppen, Vorschläge bei null Treffern, teilbare Adresse (MP-32). |
