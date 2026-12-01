@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 01.12.2026, Version 26 (zusätzlich: Variante 3 mit schnellen Start-Filmen als Standard, Kontaktkarte endgültig beige) |
+| Stand dieses Dokuments | 01.12.2026, Version 26a (zusätzlich: Umschalter unten links entfernt) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -433,7 +433,7 @@ Status: umgesetzt in Variante 2 und 3, Grundlage: Video von Daniel vom 23.11.202
 
 Technik: Stilblock `BEWEGUNG_STIL` in `build/build.mjs`, nur für die Homepage-Seiten der Varianten 2 und 3. Tolerante Suche in `page-immobilien.jsx` (`norm`, `flach`, `passt`). Für die Plattform: dieselben Dauern als Token, Klickflächen über Pseudo-Elemente oder Padding, dieselbe Normalisierung in der Suche von `/listing`.
 
-**Ruhigere Startscreen-Filme in Variante 3.** Nachtrag Version 26 (01.12.2026): Daniel hat sich für die schnelle Fassung als Standard entschieden, die ruhigere bleibt über `?hero=langsam` und im Umschalter. Ursprünglicher Stand: Die schnellen Filme wirkten im Startscreen hektisch. Neu: `leb-fruehling-langsam`, `leb-herbst-langsam`, `leb-cafe-langsam` (gleiche Szene und gleicher Stil, 7,2 Sekunden Schleife statt 4,4, nur zwei bis drei Passanten im Schritttempo). Gemessene Bildunruhe: ein Viertel bis ein Fünftel der schnellen Fassung. Variante 3 zeigt sie in den Startscreens voreingestellt ("Ruhiger"), die schnelle Fassung bleibt über den Umschalter ("Schnell", `?hero=schnell`) erreichbar. Störer und übrige Elemente zeigen weiter die schnelle Fassung.
+**Ruhigere Startscreen-Filme in Variante 3.** Nachtrag Version 26 (01.12.2026): Daniel hat sich für die schnelle Fassung als Standard entschieden, die ruhigere bleibt über `?hero=langsam` (der sichtbare Umschalter ist seit Version 26a entfernt). Ursprünglicher Stand: Die schnellen Filme wirkten im Startscreen hektisch. Neu: `leb-fruehling-langsam`, `leb-herbst-langsam`, `leb-cafe-langsam` (gleiche Szene und gleicher Stil, 7,2 Sekunden Schleife statt 4,4, nur zwei bis drei Passanten im Schritttempo). Gemessene Bildunruhe: ein Viertel bis ein Fünftel der schnellen Fassung. Variante 3 zeigt sie in den Startscreens voreingestellt ("Ruhiger"), die schnelle Fassung bleibt über den Umschalter ("Schnell", `?hero=schnell`) erreichbar. Störer und übrige Elemente zeigen weiter die schnelle Fassung.
 
 **Ergänzung aus vier weiteren Reels (Version 17a, 23.11.2026).** Daniel hat vier Reels desselben Autors nachgereicht. Ausgewertet wurden die Beschreibungen: "Design terms" (Dfh24cUh4KF) und "Age picker" (DfPruJSxggG) vollständig, "Unslop" (DfcssAvBG7L) enthält nur einen Satz ohne Inhalt, das vierte Reel (DfSbDWhR2bi) war von Instagram gesperrt. Die Videos selbst konnten nicht geladen werden.
 
@@ -578,7 +578,7 @@ Status: Entwurf, Auswahl durch Daniel offen
 
 ### MP-24 Hero-Vorschläge Startseite und geschnittener Film (Version 7)
 
-Status: Entwurf, Auswahl durch Daniel offen, Referenz: `/2?hero=a`, `b`, `c`, `d` (`ui_kits/homepage/hero-neu.jsx`, Umschalter unten links)
+Status: Entwurf, Auswahl durch Daniel offen, Referenz: `/2?hero=a`, `d`, `e`, `f`, `alt` (`ui_kits/homepage/hero-neu.jsx`; der Umschalter unten links ist seit Version 26a entfernt, die Adressen gelten weiter)
 
 - **A, Film wird zur Karte:** wie MP-22.
 - **B, Mensch und Raum:** links Überschrift, Absatz und Knöpfe über sieben Spalten, rechts über fünf Spalten ein hoher Film, in dem der Makler selbst durch ein Objekt führt (Rundgang Wenzel Wächter, Jardin Hermes).
@@ -831,3 +831,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 01.12.2026 | 24 | Kontaktkarte (MP-37): nie schwarz, Standard Beige, Orange zum Vergleich über `?karte=orange`. Neu in der Karte: Website der Person und "Weitere Immobilien von ..." als seitliche Reihe, jetzt auch auf den Projektseiten. Neue Regel in `CLAUDE.md`: Karten und Kästen ohne schwarzen Hintergrund. |
 | 01.12.2026 | 25 | Projektkarte (MP-38): rechte Seite nach zwei Awwwards Sites of the Day neu gesetzt (zwei Schriftstufen, freie Stückzahl als große Ziffer, Haarlinien, Bildwechsel beim Überfahren einer Wohnung). Projekttitel: Werbezeilen sind keine Projektnamen mehr, stattdessen Art und Bezirk. 41 freie Einheiten stehen einzeln in der Objektliste, ein Pin je Projekt, neue Objektart Gewerbe. Kontaktkarte auf das UNIO Beige `--paper-2` berichtigt. Drei neue Regeln in `CLAUDE.md`. |
 | 01.12.2026 | 26 | Variante 3: Die Startscreens zeigen jetzt die schnelle Film-Fassung als Standard (bisher die ruhigere), die ruhigere bleibt über `?hero=langsam` und im Umschalter erreichbar. Kontaktkarte: Entscheidung für Beige, die orange Fassung (`?karte=orange`) ist entfernt. |
+| 01.12.2026 | 26a | Der Umschalter unten links (Hero-Fassungen auf Startseite, Bauträger und Story) ist in allen Varianten entfernt (Vorgabe Daniel). Die Fassungen bleiben über die Adresse erreichbar: `?hero=alt`, auf der Startseite zusätzlich `a`, `d`, `e`, `f`, in Variante 3 `?hero=langsam`. |

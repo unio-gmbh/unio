@@ -492,24 +492,18 @@ function InternationalMk() {
   );
 }
 
-/* Umschalter fuer die Abstimmung: /2?hero=a|b|c|d, mit ?hero=alt der bisherige Hero.
-   Eine kleine Leiste unten links fuehrt durch die Vorschlaege. Nur in Variante 2. */
+/* Fassungen fuer die Abstimmung: /2?hero=a|d|e|f, mit ?hero=alt der bisherige Hero.
+   Die kleine Leiste unten links ist seit 01.12.2026 entfernt (Vorgabe Daniel), die Adressen gelten weiter. */
 function HeroWahl({ alt }) {
   /* Zum Test ist der Film-Startscreen (Eckhaus) voreingestellt, Vorgabe Daniel vom 20.11.2026. */
   const m = (location.search.match(/[?&]hero=([a-z]+)/) || [])[1] || "film";
   const filmHero = (s) => <window.HeroFilm bild={"cafe" + s} unten="22px" zeilen={["Real Estate", "Finally Simple"]} text="Technologie, damit Menschen besser kaufen, verkaufen und beraten können. Damit du findest, was du wirklich suchst." knoepfe={[["Immobilie finden", () => (location.hash = "suche")], ["Wie es funktioniert", () => (location.hash = "produkte")]]} />;
   /* B, C und G sind nach Rueckmeldung vom 20.11.2026 aus der Auswahl genommen (Code bleibt als Referenz). */
-  const liste = [["film", window.UNIO_FILM === "circle" ? "Schnell" : "Film", "Eckhaus als Film"]].concat(window.UNIO_FILM === "circle" ? [["langsam", "Ruhiger", "Eckhaus, ruhigere Fassung"]] : []).concat([["a", "A", "Film wird zur Karte"], ["d", "D", "Schrift zuerst"], ["e", "E", "Schrift zuerst, Film wächst"], ["f", "F", "Film mit Suche"], ["alt", "Alt", "Bisheriger Hero"]]);
+  /* Adressen der Fassungen: ?hero=film (Standard), langsam (nur Variante 3, ruhigere Filme), a, d, e, f, alt (bisheriger Hero) */
   const hero = m === "film" || m === "filmc" || m === "schnell" || m === "langsam" ? filmHero("") : m === "alt" ? alt : m === "d" ? <HeroD /> : m === "e" ? <HeroE /> : m === "f" ? <HeroF /> : <HeroV2 />;
   return (
     <React.Fragment>
       {hero}
-      <nav aria-label="Hero-Vorschläge" style={{ position: "fixed", left: 16, bottom: 16, zIndex: 80, display: "flex", alignItems: "center", gap: 4, padding: "6px 8px 6px 14px", borderRadius: 999, background: "var(--ink)", color: "var(--paper)", boxShadow: "0 10px 30px rgba(11,10,9,0.25)" }}>
-        <span className="u-label" style={{ fontSize: 9.5, color: "rgba(247,245,241,0.7)", marginRight: 6 }}>Hero</span>
-        {liste.map(([k, z, t]) => (
-          <a key={k} href={"?hero=" + k} title={t} aria-current={k === m ? "true" : undefined} style={{ minWidth: 34, height: 30, padding: "0 10px", borderRadius: 999, display: "grid", placeItems: "center", textDecoration: "none", font: "500 12.5px var(--font-display)", background: k === m ? "var(--signal)" : "transparent", color: k === m ? "#1A1305" : "var(--paper)" }}>{z}</a>
-        ))}
-      </nav>
     </React.Fragment>
   );
 }
