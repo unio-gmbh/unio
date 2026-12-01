@@ -125,10 +125,9 @@ function PLicht({ d, start, zu }) {
 
 /* ---------- Ansprechperson: eine Karte, ein Knopf. Anrufen und E-Mail als ruhige zweite Wahl.
    Darunter, wie in der Kontaktkarte der Live-Objektseite: die Website der Person (wenn es eine gibt) und
-   "Weitere Immobilien von ...". Die Flaeche ist nie schwarz (Vorgabe Daniel, 01.12.2026): das UNIO Beige (--paper-2,
-   dieselbe Flaeche wie die hellen Abschnitte der Seite) ist der Standard,
-   Orange zum Vergleich ueber ?karte=orange. In Orange ist der Knopf dunkel, damit er sich abhebt. ---------- */
-const P_ORANGE = /[?&]karte=orange(&|$)/.test(location.search);
+   "Weitere Immobilien von ...". Die Flaeche ist nie schwarz (Vorgabe Daniel, 01.12.2026) und auch nicht orange
+   (Entscheidung Daniel, 01.12.2026): Sie traegt das UNIO Beige (--paper-2, dieselbe Flaeche wie die hellen Abschnitte
+   der Seite). So bleibt Orange dem einen Hauptknopf vorbehalten. ---------- */
 const pAdresseKurz = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 function PWeitere({ d, person, leise }) {
   const bahn = React.useRef(null);
@@ -158,9 +157,9 @@ function PWeitere({ d, person, leise }) {
   );
 }
 function PKontakt({ d, person, oeffne, schmal }) {
-  const leise = P_ORANGE ? "rgba(11,10,9,0.72)" : "var(--text-muted)";
+  const leise = "var(--text-muted)";
   return (
-    <div className="p-karte" style={{ background: P_ORANGE ? "var(--signal)" : "var(--paper-2)", borderRadius: "var(--r-card)", padding: 24 }}>
+    <div className="p-karte" style={{ background: "var(--paper-2)", borderRadius: "var(--r-card)", padding: 24 }}>
       {person && <React.Fragment>
         <div className="u-label" style={{ fontSize: 10.5, color: leise }}>Deine Ansprechperson</div>
         <div style={{ display: "flex", alignItems: "center", gap: 14, margin: "14px 0 22px" }}>
@@ -171,7 +170,7 @@ function PKontakt({ d, person, oeffne, schmal }) {
           </div>
         </div>
       </React.Fragment>}
-      <PBtn variant={P_ORANGE ? "solid" : "signal"} size={schmal ? "md" : "lg"} knob reveal={false} onClick={oeffne} style={{ width: "100%", justifyContent: "space-between", whiteSpace: "nowrap" }}>Unterlagen anfordern</PBtn>
+      <PBtn variant="signal" size={schmal ? "md" : "lg"} knob reveal={false} onClick={oeffne} style={{ width: "100%", justifyContent: "space-between", whiteSpace: "nowrap" }}>Unterlagen anfordern</PBtn>
       {(d.tel || d.mail) && <div style={{ display: "grid", gridTemplateColumns: d.tel && d.mail ? "1fr 1fr" : "1fr", gap: 8, marginTop: 8 }}>
         {d.tel && <a className="p-zweit" href={"tel:" + d.tel.replace(/\s/g, "")} aria-label={"Anrufen: " + d.tel}>Anrufen</a>}
         {d.mail && <a className="p-zweit" href={"mailto:" + d.mail + "?subject=" + encodeURIComponent("Anfrage zu " + d.name)}>E-Mail</a>}

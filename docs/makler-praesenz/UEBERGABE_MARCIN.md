@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 01.12.2026, Version 25 (zusätzlich: Projektkarte nach ausgezeichneten Vorbildern, Projekttitel, Einheiten einzeln in der Objektliste) |
+| Stand dieses Dokuments | 01.12.2026, Version 26 (zusätzlich: Variante 3 mit schnellen Start-Filmen als Standard, Kontaktkarte endgültig beige) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -223,7 +223,7 @@ Entfallen sind der Balken für die Verfügbarkeit, die dritte Schriftgröße und
 
 ### MP-37 Kontaktkarte: nie schwarz, mit "Weitere Immobilien von ...", auch auf Projektseiten (Version 24)
 
-Status: Entwurf, gebaut in den Varianten 2 bis 4, 01.12.2026. Vorschau: `/immobilien2?projekt=ruban` (Beige), `/immobilien2?projekt=ruban&karte=orange` (Orange). Quelle: `PKontakt` und `PWeitere` in `ui_kits/homepage/projekt-neu.jsx`.
+Status: Entwurf, gebaut in den Varianten 2 bis 4, 01.12.2026. Vorschau: `/immobilien2?projekt=ruban`. Entschieden am 01.12.2026 (Daniel): Beige, die orange Fassung ist wieder entfernt. Quelle: `PKontakt` und `PWeitere` in `ui_kits/homepage/projekt-neu.jsx`.
 
 **Anlass (Daniel, 01.12.2026, mit Bildschirmfoto der Karte "Kontaktdaten" auf der Live-Objektseite):** Die Karte soll keinen schwarzen Hintergrund haben, sondern Orange oder Beige. Die Liste "Weitere Immobilien von ..." aus dieser Karte soll es auch bei Projekten geben.
 
@@ -238,7 +238,7 @@ Status: Entwurf, gebaut in den Varianten 2 bis 4, 01.12.2026. Vorschau: `/immobi
 
 **Für die Plattform.** Dieselbe Karte auf der Objektseite (`/property/{slug}`, heute schwarz) und auf der Projektseite (`/project/{slug}`, heute ohne die Liste). Auf der Objektseite heißt der Hauptknopf wie bisher.
 
-**Offen (Daniel):** Beige oder Orange. Meine Empfehlung ist Beige: Auf einer orangen Karte verliert der orange Hauptknopf seine Sonderstellung, er muss dort dunkel werden.
+**Entschieden (Daniel, 01.12.2026):** Die Karte ist beige, nicht orange. So bleibt Orange dem einen Hauptknopf vorbehalten. Die Zeilen der Tabelle zu Orange gelten nicht mehr.
 
 ### MP-36 Projektseite: Galerie zuerst, Einheiten als Preisliste, Projekte in der Suche (Version 23)
 
@@ -433,7 +433,7 @@ Status: umgesetzt in Variante 2 und 3, Grundlage: Video von Daniel vom 23.11.202
 
 Technik: Stilblock `BEWEGUNG_STIL` in `build/build.mjs`, nur für die Homepage-Seiten der Varianten 2 und 3. Tolerante Suche in `page-immobilien.jsx` (`norm`, `flach`, `passt`). Für die Plattform: dieselben Dauern als Token, Klickflächen über Pseudo-Elemente oder Padding, dieselbe Normalisierung in der Suche von `/listing`.
 
-**Ruhigere Startscreen-Filme in Variante 3.** Die schnellen Filme wirkten im Startscreen hektisch. Neu: `leb-fruehling-langsam`, `leb-herbst-langsam`, `leb-cafe-langsam` (gleiche Szene und gleicher Stil, 7,2 Sekunden Schleife statt 4,4, nur zwei bis drei Passanten im Schritttempo). Gemessene Bildunruhe: ein Viertel bis ein Fünftel der schnellen Fassung. Variante 3 zeigt sie in den Startscreens voreingestellt ("Ruhiger"), die schnelle Fassung bleibt über den Umschalter ("Schnell", `?hero=schnell`) erreichbar. Störer und übrige Elemente zeigen weiter die schnelle Fassung.
+**Ruhigere Startscreen-Filme in Variante 3.** Nachtrag Version 26 (01.12.2026): Daniel hat sich für die schnelle Fassung als Standard entschieden, die ruhigere bleibt über `?hero=langsam` und im Umschalter. Ursprünglicher Stand: Die schnellen Filme wirkten im Startscreen hektisch. Neu: `leb-fruehling-langsam`, `leb-herbst-langsam`, `leb-cafe-langsam` (gleiche Szene und gleicher Stil, 7,2 Sekunden Schleife statt 4,4, nur zwei bis drei Passanten im Schritttempo). Gemessene Bildunruhe: ein Viertel bis ein Fünftel der schnellen Fassung. Variante 3 zeigt sie in den Startscreens voreingestellt ("Ruhiger"), die schnelle Fassung bleibt über den Umschalter ("Schnell", `?hero=schnell`) erreichbar. Störer und übrige Elemente zeigen weiter die schnelle Fassung.
 
 **Ergänzung aus vier weiteren Reels (Version 17a, 23.11.2026).** Daniel hat vier Reels desselben Autors nachgereicht. Ausgewertet wurden die Beschreibungen: "Design terms" (Dfh24cUh4KF) und "Age picker" (DfPruJSxggG) vollständig, "Unslop" (DfcssAvBG7L) enthält nur einen Satz ohne Inhalt, das vierte Reel (DfSbDWhR2bi) war von Instagram gesperrt. Die Videos selbst konnten nicht geladen werden.
 
@@ -830,3 +830,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 01.12.2026 | 23 | Projektseite neu geordnet (MP-36): Galerie zuerst und ohne leere Felder, Kopf mit Preisrahmen und Eckdaten, Einheiten als Preisliste mit Filter und Sortierung, Ansprechperson als haftende Karte mit einem Knopf, Anfrage als Blatt, Lage mit Karte und Umgebungswerten. Suche: Projekte zählen als Projekte, Thema Projekte zeigt breite Projektkarten mit Preisrahmen, Verfügbarkeit und den günstigsten freien Wohnungen. Berichtigung: Projekte nennen live eine Ansprechperson, sie steht jetzt auf jeder Projektkarte. Fünf neue Befunde in Abschnitt 6. |
 | 01.12.2026 | 24 | Kontaktkarte (MP-37): nie schwarz, Standard Beige, Orange zum Vergleich über `?karte=orange`. Neu in der Karte: Website der Person und "Weitere Immobilien von ..." als seitliche Reihe, jetzt auch auf den Projektseiten. Neue Regel in `CLAUDE.md`: Karten und Kästen ohne schwarzen Hintergrund. |
 | 01.12.2026 | 25 | Projektkarte (MP-38): rechte Seite nach zwei Awwwards Sites of the Day neu gesetzt (zwei Schriftstufen, freie Stückzahl als große Ziffer, Haarlinien, Bildwechsel beim Überfahren einer Wohnung). Projekttitel: Werbezeilen sind keine Projektnamen mehr, stattdessen Art und Bezirk. 41 freie Einheiten stehen einzeln in der Objektliste, ein Pin je Projekt, neue Objektart Gewerbe. Kontaktkarte auf das UNIO Beige `--paper-2` berichtigt. Drei neue Regeln in `CLAUDE.md`. |
+| 01.12.2026 | 26 | Variante 3: Die Startscreens zeigen jetzt die schnelle Film-Fassung als Standard (bisher die ruhigere), die ruhigere bleibt über `?hero=langsam` und im Umschalter erreichbar. Kontaktkarte: Entscheidung für Beige, die orange Fassung (`?karte=orange`) ist entfernt. |

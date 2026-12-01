@@ -880,7 +880,9 @@ function FaqBlock({ nr = "10", label = "Fragen", title, subline, items = [], anc
 const LEB_ALT = { fruehling: "Straßenansicht mit Altbau und ausgebautem Dach", herbst: "Straßenansicht im Herbst mit Neubau und Altbau", cafe: "Eckhaus mit Café im Erdgeschoss" };
 function LebBild({ bild: wunsch, wann = "sicht", an, pos, stil, genau, langsam }) {
   /* Variante 3 (window.UNIO_FILM === "circle") zeigt die Fassung im Stil der Makler-Filme. langsam: die ruhigere
-     8-Sekunden-Fassung derselben Szene (fuer Startscreens, Rueckmeldung Daniel 23.11.2026). genau: Name unveraendert. */
+     8-Sekunden-Fassung derselben Szene. Sie war vom 23.11. bis 01.12.2026 in den Startscreens voreingestellt, seit
+     01.12.2026 ist die schnelle Fassung der Standard (Vorgabe Daniel), die ruhigere bleibt ueber ?hero=langsam.
+     genau: Name unveraendert. */
   /* Variante 4 (window.UNIO_FILM === "warm"): Bewegung der ruhigen Filme aus Variante 2, Farben aus Variante 3 */
   const bild = genau || /-(circle|langsam|warm)$/.test(wunsch) ? wunsch : window.UNIO_FILM === "circle" ? wunsch + (langsam ? "-langsam" : "-circle") : window.UNIO_FILM === "warm" ? wunsch + "-warm" : wunsch;
   const ruhig = U_RM;
@@ -979,7 +981,7 @@ function HeroFilm({ bild, zeilen, marke, text, knoepfe = [], unten, klein, fest 
   return (
     <section id="top" ref={heroRef} data-screen-label="Hero" style={{ position: fest && !mob && !U_RM ? "sticky" : "relative", top: 0, zIndex: 0, background: "var(--paper)", padding: mob ? "82px 14px 0" : `98px 40px ${unten || "0"}`, ...verdeckt }}>
       <div style={{ position: "relative", height: mob ? "min(78svh, 620px)" : "calc(100svh - 120px)", minHeight: mob ? 480 : 520, borderRadius: mob ? 18 : 22, overflow: "hidden", background: "var(--ink)" }}>
-        <LebBild bild={bild} langsam={!/[?&]hero=schnell(&|$)/.test(location.search)} stil={{ position: "absolute", inset: 0 }} />
+        <LebBild bild={bild} langsam={/[?&]hero=langsam(&|$)/.test(location.search)} stil={{ position: "absolute", inset: 0 }} />
         <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(11,10,9,0.3), rgba(11,10,9,0.04) 30%, rgba(11,10,9,0.5) 68%, rgba(11,10,9,0.82))" }}></div>
         <div style={{ position: "absolute", left: mob ? 22 : "calc(6vw - 40px)", right: mob ? 22 : "calc(6vw - 40px)", bottom: mob ? 26 : "clamp(36px, 6vh, 64px)", display: "grid", gridTemplateColumns: mob ? "1fr" : `${spalten(7)} minmax(0, 1fr)`, gap: 24, alignItems: "end" }}>
           <h1 style={{ margin: 0, font: `500 ${mob ? (klein ? "clamp(30px, 8.4vw, 42px)" : "clamp(36px, 10.5vw, 54px)") : (klein ? "clamp(38px, 4.3vw, 78px)" : "clamp(48px, 6vw, 108px)")}/${klein ? 1.02 : 0.96} var(--font-display)`, letterSpacing: "-0.04em", color: "var(--text-inverse)" }}>
@@ -1002,9 +1004,9 @@ function HeroFilm({ bild, zeilen, marke, text, knoepfe = [], unten, klein, fest 
 function HeroSchalter({ alt, film }) {
   const w = (location.search.match(/[?&]hero=([a-z]+)/) || [])[1];
   const drei = window.UNIO_FILM === "circle";
-  const m = w === "alt" ? "alt" : drei && w === "schnell" ? "schnell" : "film";
-  /* Variante 3: ruhigere Fassung voreingestellt, die schnelle bleibt zum Vergleich */
-  const liste = drei ? [["film", "Ruhiger", "Film, ruhigere Fassung"], ["schnell", "Schnell", "Film, schnelle Fassung"], ["alt", "Bisher", "Bisheriger Hero"]] : [["film", "Film", "Startscreen mit Film"], ["alt", "Bisher", "Bisheriger Hero"]];
+  const m = w === "alt" ? "alt" : drei && w === "langsam" ? "langsam" : "film";
+  /* Variante 3: die schnelle Fassung ist voreingestellt (Vorgabe Daniel, 01.12.2026), die ruhigere bleibt zum Vergleich */
+  const liste = drei ? [["film", "Schnell", "Film, schnelle Fassung"], ["langsam", "Ruhiger", "Film, ruhigere Fassung"], ["alt", "Bisher", "Bisheriger Hero"]] : [["film", "Film", "Startscreen mit Film"], ["alt", "Bisher", "Bisheriger Hero"]];
   return (
     <React.Fragment>
       {m === "alt" ? alt : film("")}

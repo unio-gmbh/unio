@@ -326,7 +326,7 @@ async function main() {
        bis zum Sicherheitsnetz von drei Sekunden leer. Er merkt sich das erste Kind des Wurzelknotens (der vorgerenderte
        Inhalt) und gibt frei, sobald React es ersetzt hat. */
     s = s.replace("</head>", `<style>.u-hero-anders #root{visibility:hidden}</style>
-<script>(function(){var d=document.documentElement;if(!/[?&]hero=(?!film(&|$)|schnell(&|$))/.test(location.search)&&!/[?&]projekt=/.test(location.search))return;d.classList.add("u-hero-anders");var erst=null,o=null;var frei=function(){d.classList.remove("u-hero-anders");if(o)o.disconnect()};setTimeout(frei,3000);o=new MutationObserver(function(){var r=document.getElementById("root");if(!r)return;var k=r.firstElementChild;if(!erst){erst=k;return}if(k!==erst)frei()});o.observe(d,{childList:true,subtree:true})})();</script>
+<script>(function(){var d=document.documentElement;if(!/[?&]hero=(?!film(&|$)|schnell(&|$)|langsam(&|$))/.test(location.search)&&!/[?&]projekt=/.test(location.search))return;d.classList.add("u-hero-anders");var erst=null,o=null;var frei=function(){d.classList.remove("u-hero-anders");if(o)o.disconnect()};setTimeout(frei,3000);o=new MutationObserver(function(){var r=document.getElementById("root");if(!r)return;var k=r.firstElementChild;if(!erst){erst=k;return}if(k!==erst)frei()});o.observe(d,{childList:true,subtree:true})})();</script>
 </head>`);
     s = ohneStriche(s);
     writeFileSync(join(DIST, p.out), s);
@@ -515,7 +515,8 @@ ${wissenLinks.join("\n")}
 
   /* 6) Varianten 3 und 4: dieselben Seiten wie Variante 2 unter Adressen mit 3 bzw. 4 (/3, /makler3, /4, /makler4 ...).
         Einziger Unterschied sind die Filme, gesteuert ueber window.UNIO_FILM (siehe LebBild in site-shared.jsx):
-        3 = schnellere Filme im Stil der Makler-Filme (leb-<name>-circle, Startscreens ruhiger: leb-<name>-langsam),
+        3 = schnellere Filme im Stil der Makler-Filme (leb-<name>-circle, auch in den Startscreens; die ruhigere
+            Fassung leb-<name>-langsam bleibt ueber ?hero=langsam erreichbar),
         4 = Bewegung der ruhigen Filme aus Variante 2, Farben aus Variante 3 (leb-<name>-warm). */
   for (const [n, film, endung] of [["3", "circle", "-circle"], ["4", "warm", "-warm"]]) {
     const zuN = (t) => t
