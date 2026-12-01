@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 01.12.2026, Version 21a (zusätzlich: kein Preis pro m², Detailseite aus dem Feed mit gemerkter Position) |
+| Stand dieses Dokuments | 01.12.2026, Version 22 (zusätzlich: Cookie-Hinweis im UNIO Design, Firmierung UNIO-VERSE GmbH, Einladung auf der Partner-Seite neu formatiert) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -182,6 +182,24 @@ Startseite:
 CIRCLE-Seite:
 - Links über sieben Spalten Überschrift, Absatz, Knöpfe und drei Aussagen als Zeile mit Haarlinien (kein Glas mehr).
 - Rechts über fünf Spalten eine Karte im Format 4:5, in der die Makler nacheinander als Film erscheinen (alle fünf Sekunden, weiche Überblendung), mit Name, Region und Zähler im Bild.
+
+### MP-35 Cookie-Hinweis im UNIO Design, Firmierung, Einladung auf der Partner-Seite (Version 22)
+
+Status: gebaut in den Varianten 2 bis 4, 01.12.2026. Quelle: `CookieHinweis`, `KarteGesperrt`, `useCookies` in `ui_kits/homepage/site-shared.jsx`.
+
+**Cookie-Hinweis.** Inhalt und Kategorien wie heute auf der Plattform (Technisch notwendig, Präferenzen, Statistik, Externe Karten, Marketing inaktiv, Gültigkeit 180 Tage), Form im UNIO Design:
+
+| Teil | Gestaltung |
+|---|---|
+| Erste Ebene | Karte unten links (468 Pixel breit, Rundung 24, helle Fläche mit Haarlinie und weichem Schatten), am Handy als Blatt von unten. Überschrift "Cookies auf unio.at", ein Absatz, darunter "Alle ablehnen" und "Alle akzeptieren" nebeneinander in exakt gleicher Größe (Designsystem-Knöpfe, ghost und solid, keine Akzentfarbe, damit keine Wahl bevorzugt wird). Darunter "Einstellungen" als Textlink, rechts Datenschutzerklärung und Impressum. Kein Abdunkeln, die Seite bleibt bedienbar |
+| Zweite Ebene | Dialog "Cookie-Einstellungen" (600 Pixel, am Handy Blatt von unten): je Kategorie Titel, ein Satz und ein Schalter aus dem Designsystem, feste Kategorien mit Etikett "Immer aktiv" und "Inaktiv". Unten "Alle ablehnen" und "Auswahl speichern", wieder gleich groß. Schließen mit Kreuz, Escape oder Klick daneben |
+| Fußzeile | "Cookie-Einstellungen" neben Impressum, Datenschutz, AGB öffnet die zweite Ebene |
+| Anrede | Du, wie auf der ganzen Website. Die Plattform schreibt heute Sie: bitte einheitlich entscheiden |
+| Firmierung | In der zweiten Ebene steht "Verantwortlich: UNIO-VERSE GmbH, Kärntner Straße 12/6-9, 1010 Wien" (laut Impressum, FN 678047 d). Im Repo steht an anderer Stelle noch "Real Unio GmbH" (Fußzeile der Dashboard-Bausteine im Designsystem-Bundle, LinkedIn-Adresse). Auf den Website-Seiten wird das nicht angezeigt, sollte aber bereinigt werden |
+
+Wirkung in der Vorschau: Die Wahl liegt in `localStorage` (`unio_cookie_v1`, 180 Tage). "Externe Karten" schaltet die Lagekarten frei. Ohne Freigabe steht an ihrer Stelle der Platzhalter `KarteGesperrt` mit "Karte laden?" und einem Knopf (Zwei-Klick-Lösung), auch im Feed. "Präferenzen" entscheidet, ob das Gedächtnis des Feeds dauerhaft gespeichert wird, sonst gilt es nur bis zum Schließen des Fensters. Statistik und Marketing haben in der Vorschau keine Wirkung. Die statische Seite `/projekt2` und die geschützten UX-Vorschauen laden den Hinweis nicht.
+
+**Einladung auf `/partner2`.** Die orange Fläche "Dein Platz im CIRCLE." war als flaches Band mit kleinem Etikett formatiert. Neu: Füllt sie die ganze Reihe, steht links Etikett, Aussage und ein Satz, rechts der Designsystem-Knopf "Jetzt bewerben", beides auf einer Linie. Füllt sie nur ein oder zwei Plätze, bleibt sie eine Karte mit Pluszeichen. Unter 1100 Pixel hat das Raster drei statt vier Spalten, damit kein Name abgeschnitten wird.
 
 ### MP-34 Suche: Makler im Objektbild, Liste als Kartenraster, Feed mit Lage und nativer Handy-Fassung (Version 21)
 
@@ -686,3 +704,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 01.12.2026 | 20 | Suche überarbeitet: Titel "Immobilien.", mehr Weißraum, eine Filterleiste auf dem Raster statt drei Ebenen, Navigation gleitet beim Scrollen weg. Drei wählbare Ansichten: Karte, strukturierte Liste mit schema.org-Daten, lernender Feed (MP-33). |
 | 01.12.2026 | 21 | Suche: Makler oben rechts im Objektbild mit echter Zuordnung von den Detailseiten, Mietobjekte ergänzt, Liste als Kartenraster statt Tabelle, Feed links mit Lagekarte und Preisvergleich statt Lern-Hinweis, Feed am Handy vollflächig mit Seitennavigation und unterer Leiste (MP-34). |
 | 01.12.2026 | 21a | Suche: Preis pro m² überall entfernt. Feed: ganzer Textblock führt auf die Detailseite, nach dem Zurückgehen steht der Feed wieder beim selben Objekt. |
+| 01.12.2026 | 22 | Cookie-Hinweis im UNIO Design mit Einstellungen, gleich großen Knöpfen und Karten-Platzhalter. Firmierung UNIO-VERSE GmbH laut Impressum. Einladung "Dein Platz im CIRCLE." auf `/partner2` neu formatiert, Raster dort unter 1100 Pixel dreispaltig (MP-35). |

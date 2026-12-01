@@ -527,6 +527,7 @@ function SiteFooter() {
           <a href="impressum.html" style={{ font: "400 13px var(--font-display)", color: "var(--text-muted)", textDecoration: "none" }}>Impressum</a>
           <a href="datenschutz.html" style={{ font: "400 13px var(--font-display)", color: "var(--text-muted)", textDecoration: "none" }}>Datenschutz</a>
           <a href="agb.html" style={{ font: "400 13px var(--font-display)", color: "var(--text-muted)", textDecoration: "none" }}>AGB</a>
+          {IST_V2 && <button type="button" onClick={() => window.dispatchEvent(new Event("unio-cookie-offen"))} style={{ padding: 0, border: 0, background: "none", cursor: "pointer", font: "400 13px var(--font-display)", color: "var(--text-muted)" }}>Cookie-Einstellungen</button>}
           <a href="https://www.instagram.com/unio.home/" target="_blank" rel="noopener" aria-label="UNIO auf Instagram" style={{ color: "var(--text-muted)", display: "inline-flex" }}>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
           </a>
@@ -1030,11 +1031,124 @@ function StoererBand({ bild = "herbst", pos = "center 100%" }) {
   );
 }
 
+/* ---------- Cookie-Hinweis (Varianten 2 bis 4) ----------
+   Inhalt und Kategorien wie auf der Live-Plattform (app.unio.at), Form im UNIO Design, Anrede wie auf der Website (du).
+   Ablehnen und Akzeptieren sind gleich gross und stehen nebeneinander. Die Wahl gilt 180 Tage und liegt im Browser
+   (localStorage, technisch notwendig). Wirkung in der Vorschau: "Externe Karten" schaltet die Lagekarten frei,
+   "Praeferenzen" das Gedaechtnis des Feeds. Verantwortlich laut Impressum: UNIO-VERSE GmbH. */
+const COOKIE_LS = "unio_cookie_v1", COOKIE_TAGE = 180;
+const FIRMA = { name: "UNIO-VERSE GmbH", adresse: "Kärntner Straße 12/6-9, 1010 Wien" };
+function cookieLies() { try { const c = JSON.parse(localStorage.getItem(COOKIE_LS) || "null"); if (c && Date.now() - c.t < COOKIE_TAGE * 864e5) return c; } catch (e) { /* kein Speicher */ } return null; }
+function cookieSetze(w) {
+  const c = { t: Date.now(), pref: !!w.pref, stat: !!w.stat, karten: !!w.karten };
+  try { localStorage.setItem(COOKIE_LS, JSON.stringify(c)); } catch (e) { /* kein Speicher */ }
+  window.dispatchEvent(new CustomEvent("unio-cookies", { detail: c }));
+  return c;
+}
+function useCookies() {
+  const [c, setC] = React.useState(cookieLies);
+  React.useEffect(() => { const on = (e) => setC(e.detail); window.addEventListener("unio-cookies", on); return () => window.removeEventListener("unio-cookies", on); }, []);
+  return c;
+}
+const COOKIE_ARTEN = [
+  ["noetig", "Technisch notwendig", "Sichere Anmeldung, Abmeldung und Speicherung deiner Cookie-Auswahl.", "Immer aktiv"],
+  ["pref", "Präferenzen", "Merkliste, Ansichten und das Gedächtnis des Feeds auf diesem Gerät speichern."],
+  ["stat", "Statistik", "UNIO darf Seitenaufrufe auf Maklerseiten und die Nutzung von Funktionen im Makler- und Adminbereich auswerten."],
+  ["karten", "Externe Karten", "Karten und Adressvorschläge von externen Anbietern laden. Dabei erhält der Anbieter deine IP-Adresse und gegebenenfalls die eingegebene Adresse."],
+  ["marketing", "Marketing", "Auf unio.at sind aktuell keine Werbe-Cookies oder Marketing-Pixel eingebunden.", "Inaktiv"],
+];
+function CookieHinweis() {
+  const mob = useMobile();
+  const wahl = useCookies();
+  const [einst, setEinst] = React.useState(false);
+  const [w, setW] = React.useState({ pref: false, stat: false, karten: false });
+  const Schalter = window.UNIODesignSystem_b6216a.Switch;
+  React.useEffect(() => {
+    const auf = () => { const c = cookieLies(); setW({ pref: !!(c && c.pref), stat: !!(c && c.stat), karten: !!(c && c.karten) }); setEinst(true); };
+    window.addEventListener("unio-cookie-offen", auf); return () => window.removeEventListener("unio-cookie-offen", auf);
+  }, []);
+  React.useEffect(() => {
+    if (!einst) return;
+    const t = (e) => { if (e.key === "Escape") setEinst(false); };
+    document.addEventListener("keydown", t); return () => document.removeEventListener("keydown", t);
+  }, [einst]);
+  const alle = (an) => { cookieSetze({ pref: an, stat: an, karten: an }); setEinst(false); };
+  const link = { font: "400 13.5px var(--font-display)", color: "var(--text-muted)", textDecoration: "underline", textUnderlineOffset: 3 };
+  const knopf = { flex: "1 1 0", justifyContent: "center", whiteSpace: "nowrap" };
+  const kurve = "cubic-bezier(0.32, 0.72, 0, 1)";
+  if (einst) return (
+    <div role="dialog" aria-modal="true" aria-labelledby="cookie-titel" style={{ position: "fixed", inset: 0, zIndex: 150, display: "flex", alignItems: mob ? "flex-end" : "center", justifyContent: "center" }}>
+      <style>{"@keyframes cookieAuf{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}"}</style>
+      <div onClick={() => setEinst(false)} style={{ position: "absolute", inset: 0, background: "rgba(11,10,9,0.4)" }}></div>
+      <div style={{ position: "relative", width: mob ? "100%" : 600, maxWidth: "100%", maxHeight: mob ? "88svh" : "86vh", display: "flex", flexDirection: "column", background: "var(--paper)", borderRadius: mob ? "24px 24px 0 0" : 24, boxShadow: "0 30px 80px rgba(11,10,9,0.28)", overflow: "hidden", animation: U_RM ? "none" : `cookieAuf 320ms ${kurve} both` }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, padding: mob ? "20px 20px 6px" : "26px 30px 8px" }}>
+          <h2 id="cookie-titel" style={{ margin: 0, font: "500 26px/1.1 var(--font-display)", letterSpacing: "-0.02em", color: "var(--ink)" }}>Cookie-Einstellungen</h2>
+          <button type="button" aria-label="Schließen" onClick={() => setEinst(false)} style={{ flex: "none", width: 44, height: 44, borderRadius: "50%", border: 0, background: "var(--paper-2)", cursor: "pointer", font: "17px var(--font-display)", color: "var(--ink)" }}>✕</button>
+        </div>
+        <div style={{ flex: 1, overflowY: "auto", padding: mob ? "0 20px 8px" : "0 30px 10px" }}>
+          <p style={{ margin: "8px 0 18px", font: "400 15px/1.6 var(--font-display)", color: "var(--text-muted)" }}>Deine Auswahl gilt für 180 Tage. Du kannst sie jederzeit ändern oder widerrufen: über „Cookie-Einstellungen“ in der Fußzeile oder auf der Datenschutzseite.</p>
+          {COOKIE_ARTEN.map(([k, t, text, fest]) => (
+            <div key={k} style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 20, padding: "16px 0", borderTop: "1px solid var(--hairline-dark)" }}>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ font: "500 17px/1.3 var(--font-display)", color: "var(--ink)" }}>{t}</div>
+                <p style={{ margin: "5px 0 0", font: "400 14.5px/1.55 var(--font-display)", color: "var(--text-muted)" }}>{text}</p>
+              </div>
+              {fest
+                ? <span className="u-label" style={{ flex: "none", fontSize: 10, padding: "8px 12px", borderRadius: 8, background: "var(--paper-2)", color: "var(--text-muted)", whiteSpace: "nowrap" }}>{fest}</span>
+                : <Schalter label={<span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>{t}</span>} checked={!!w[k]} onChange={(v) => setW({ ...w, [k]: v })} style={{ flex: "none", gap: 0, marginTop: 2 }} />}
+            </div>
+          ))}
+          <p style={{ margin: 0, padding: "16px 0 6px", borderTop: "1px solid var(--hairline-dark)", font: "400 13.5px/1.6 var(--font-display)", color: "var(--text-muted)" }}>
+            Verantwortlich: {FIRMA.name}, {FIRMA.adresse}. <a href="datenschutz.html" style={link}>Datenschutzerklärung</a>, <a href="impressum.html" style={link}>Impressum</a>
+          </p>
+        </div>
+        <div style={{ display: "flex", gap: 10, padding: mob ? "14px 20px calc(14px + env(safe-area-inset-bottom))" : "16px 30px 22px", borderTop: "1px solid var(--hairline-dark)", background: "var(--surface-raised)" }}>
+          <Button variant="ghost" onClick={() => alle(false)} style={knopf}>Alle ablehnen</Button>
+          <Button variant="solid" onClick={() => { cookieSetze(w); setEinst(false); }} style={knopf}>Auswahl speichern</Button>
+        </div>
+      </div>
+    </div>
+  );
+  if (wahl) return null;
+  return (
+    <div role="region" aria-label="Cookies" style={{ position: "fixed", zIndex: 140, left: mob ? 0 : "max(16px, calc(6vw - 28px))", right: mob ? 0 : "auto", bottom: mob ? 0 : 24, width: mob ? "auto" : 468, maxWidth: "100%", padding: mob ? "22px 20px calc(18px + env(safe-area-inset-bottom))" : 28, boxSizing: "border-box", background: "var(--surface-raised)", borderRadius: mob ? "24px 24px 0 0" : 24, boxShadow: "0 0 0 1px var(--hairline-dark), 0 24px 60px rgba(11,10,9,0.18)", animation: U_RM ? "none" : `cookieAuf 420ms ${kurve} 300ms both` }}>
+      <style>{"@keyframes cookieAuf{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}"}</style>
+      <h2 style={{ margin: 0, font: "500 22px/1.15 var(--font-display)", letterSpacing: "-0.02em", color: "var(--ink)" }}>Cookies auf unio.at</h2>
+      <p style={{ margin: "10px 0 20px", font: "400 15px/1.6 var(--font-display)", color: "var(--text-muted)" }}>Notwendige Cookies ermöglichen die sichere Anmeldung. Du entscheidest, ob UNIO deine Ansichten und Merklisten speichern, die Nutzung auswerten und externe Karten laden darf.</p>
+      <div style={{ display: "flex", gap: 10 }}>
+        <Button variant="ghost" onClick={() => alle(false)} style={knopf}>Alle ablehnen</Button>
+        <Button variant="solid" onClick={() => alle(true)} style={knopf}>Alle akzeptieren</Button>
+      </div>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap", marginTop: 16 }}>
+        <button type="button" onClick={() => window.dispatchEvent(new Event("unio-cookie-offen"))} style={{ height: 30, padding: 0, border: 0, background: "none", cursor: "pointer", font: "500 14.5px var(--font-display)", color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 4 }}>Einstellungen</button>
+        <span style={{ display: "flex", gap: 16 }}><a href="datenschutz.html" style={link}>Datenschutzerklärung</a><a href="impressum.html" style={link}>Impressum</a></span>
+      </div>
+    </div>
+  );
+}
+/* Platzhalter fuer eine Karte, solange "Externe Karten" nicht erlaubt ist (Zwei-Klick-Loesung) */
+function KarteGesperrt({ dunkel, klein }) {
+  const hell = dunkel ? "rgba(247,245,241,0.72)" : "var(--text-muted)";
+  return (
+    <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: klein ? "flex-end" : "flex-start", padding: klein ? 16 : 28, boxSizing: "border-box", background: dunkel ? "#161412" : "var(--paper-2)", color: dunkel ? "var(--text-inverse)" : "var(--ink)" }}>
+      <div style={{ font: `500 ${klein ? 16 : 22}px/1.15 var(--font-display)`, letterSpacing: "-0.015em" }}>Karte laden?</div>
+      <p style={{ margin: klein ? "6px 0 12px" : "8px 0 18px", maxWidth: 340, font: `400 ${klein ? 13 : 15}px/1.5 var(--font-display)`, color: hell }}>Die Karte kommt von einem externen Anbieter. Beim Laden erhält er deine IP-Adresse.</p>
+      <button type="button" onClick={() => { const c = cookieLies() || {}; cookieSetze({ ...c, karten: true }); }} style={{ height: klein ? 40 : 44, padding: klein ? "0 16px" : "0 20px", border: 0, borderRadius: 999, cursor: "pointer", background: dunkel ? "var(--paper)" : "var(--ink)", color: dunkel ? "var(--ink)" : "var(--paper)", font: `500 ${klein ? 14 : 15}px var(--font-display)` }}>Karte laden</button>
+    </div>
+  );
+}
+if (IST_V2 && typeof document !== "undefined") {
+  const sitz = document.createElement("div"); sitz.id = "cookie-sitz"; document.body.appendChild(sitz);
+  ReactDOM.createRoot(sitz).render(<CookieHinweis />);
+}
+
+
 Object.assign(window, {
   UNIO_APP_URL: APP_URL, UNIO_BEWERTUNG_URL: BEWERTUNG_URL, UNIO_SEARCH_URL: SEARCH_URL,
   useTick, useMobile, Reveal, SiteNav, PageHero, Chapter, PropCard, OBJEKT_DB, SiteFooter, FaqBlock,
   MAKLER_DB, maklerVon, MaklerKreis, MaklerMarke, CircleGesichter, CirclePortraet, spalten, RASTER_ABSTAND, IST_V2,
   U_RM, LivePill, Annotation, SignalRaster, UIMiniLens, usePinProgress, StatFrame, EmberGlow,
   submitLead, validEmail, LeadError,
+  useCookies, cookieLies, cookieSetze, KarteGesperrt, UNIO_FIRMA: FIRMA,
   LebBild, useHeroVerdeckt, StoererBreit, StoererKarte, StoererZeile, StoererBand, HeroFilm, HeroSchalter, OBJEKT_MEHR,
 });

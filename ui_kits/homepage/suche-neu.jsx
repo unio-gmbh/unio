@@ -495,10 +495,13 @@ function SListe({ treffer, mob, spalten, miete }) {
    Signale: Herz +3, Details geoeffnet +2, laenger als 5 Sekunden angesehen +1, in unter 1,5 Sekunden weiter -0,5,
    "Weniger davon" -3. Das naechste Objekt ist das mit der hoechsten Summe seiner Merkmal-Gewichte.
    Jeder vierte Platz zeigt bewusst etwas, das bisher kaum vorkam, damit der Feed nicht einseitig wird.
-   Gespeichert wird nur im Browser der Person (localStorage), nichts geht an einen Server. */
+   Gespeichert wird nur im Browser der Person, nichts geht an einen Server: dauerhaft nur mit Zustimmung
+   "Praeferenzen" im Cookie-Hinweis, sonst nur bis zum Schliessen des Fensters. */
 const S_LS = "unio_feed_v1", S_POS = "unio_feed_pos";
-const sProfilLaden = () => { try { const p = JSON.parse(localStorage.getItem(S_LS) || "null"); if (p && p.w) return p; } catch (e) { /* kein Speicher */ } return { w: {}, gesehen: {}, herz: [] }; };
-const sProfilSpeichern = (p) => { try { localStorage.setItem(S_LS, JSON.stringify(p)); } catch (e) { /* kein Speicher */ } };
+/* Dauerhaft (localStorage) nur mit Zustimmung "Praeferenzen" im Cookie-Hinweis, sonst nur fuer diese Sitzung (sessionStorage) */
+const sSpeicher = () => { const c = window.cookieLies && window.cookieLies(); return c && c.pref ? localStorage : sessionStorage; };
+const sProfilLaden = () => { try { const p = JSON.parse(sSpeicher().getItem(S_LS) || "null"); if (p && p.w) return p; } catch (e) { /* kein Speicher */ } return { w: {}, gesehen: {}, herz: [] }; };
+const sProfilSpeichern = (p) => { try { sSpeicher().setItem(S_LS, JSON.stringify(p)); } catch (e) { /* kein Speicher */ } };
 function sAttr(o) {
   const a = [["typ:" + (o.projekt ? "Projekt" : o.typ), o.projekt ? "Projekte" : o.typ], ["bez:" + o.plz, o.bez]];
   o.m.forEach((m) => a.push(["m:" + m, m]));
@@ -595,6 +598,8 @@ function SFeedLeiste({ setAnsicht, oeffneFilter, zahlFilter }) {
 
 function SFeed({ pool, setAnsicht, zu, oeffneFilter, zahlFilter }) {
   const mob = sMob();
+  const cookies = window.useCookies();
+  const kartenOk = !!(cookies && cookies.karten);
   const profil = React.useRef(sProfilLaden());
   const [, neuZeichnen] = React.useReducer((x) => x + 1, 0);
   const [folge, setFolge] = React.useState([]);
@@ -704,7 +709,7 @@ function SFeed({ pool, setAnsicht, zu, oeffneFilter, zahlFilter }) {
               <span className="u-label" style={{ fontSize: 10, color: hell }}>Lage</span>
               <p style={{ margin: "10px 0 0", font: "500 clamp(24px, 2.2vw, 34px)/1.05 " + SG, letterSpacing: "-0.025em", whiteSpace: "nowrap" }}>{aktiv.bez}</p>
               <p style={{ margin: "6px 0 0", font: "400 14.5px " + SG, color: hell }}>{aktiv.plz} Wien, ungefähre Lage</p>
-              <div className="s-mini" style={{ position: "relative", marginTop: 16, aspectRatio: "4 / 3", borderRadius: 16, overflow: "hidden", isolation: "isolate", boxShadow: "0 0 0 1px rgba(247,245,241,0.14)" }}><SMiniKarte o={aktiv} /></div>
+              <div className="s-mini" style={{ position: "relative", marginTop: 16, aspectRatio: "4 / 3", borderRadius: 16, overflow: "hidden", isolation: "isolate", boxShadow: "0 0 0 1px rgba(247,245,241,0.14)" }}>{kartenOk ? <SMiniKarte o={aktiv} /> : <window.KarteGesperrt dunkel klein />}</div>
               <SEinordnung o={aktiv} />
             </React.Fragment>}
             {gemerkte.length > 0 && (
@@ -829,6 +834,9 @@ function SucheNeu() {
   const [alle, setAlle] = React.useState(false);
   const [an, setAn] = React.useState(null);
   const [hinweis, setHinweis] = React.useState("");
+  /* Lagekarten laden erst, wenn "Externe Karten" im Cookie-Hinweis erlaubt ist */
+  const cookies = window.useCookies();
+  const kartenOk = !!(cookies && cookies.karten);
   const [weite, setWeite] = React.useState(() => window.innerWidth);
   React.useEffect(() => { const on = () => setWeite(window.innerWidth); addEventListener("resize", on); return () => removeEventListener("resize", on); }, []);
   const eng = mob || weite < 1040;
@@ -1039,7 +1047,7 @@ function SucheNeu() {
             {treffer.length === 0 && leer}
           </div>
           <div style={{ order: mob ? 1 : 2, position: mob ? "relative" : "sticky", top: mob ? "auto" : oben + 12, height: mob ? "42svh" : `calc(100svh - ${NAVH + bandH + 36}px)`, minHeight: mob ? 280 : 420, borderRadius: 20, overflow: "hidden", isolation: "isolate", zIndex: 0, background: "var(--paper-2)", boxShadow: "inset 0 0 0 1px var(--hairline-dark)", transition: `top 380ms ${S_KURVE}` }}>
-            <SKarteWien liste={treffer} an={an} setAn={setAn} sichtbar={ansicht !== "liste"} />
+            {kartenOk ? <SKarteWien liste={treffer} an={an} setAn={setAn} sichtbar={ansicht !== "liste"} /> : <window.KarteGesperrt />}
           </div>
         </div>
       )}
