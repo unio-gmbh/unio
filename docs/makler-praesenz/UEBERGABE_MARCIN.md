@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 01.12.2026, Version 23 (zusätzlich: Projektseite neu geordnet, Projekte in der Suche) |
+| Stand dieses Dokuments | 01.12.2026, Version 24 (zusätzlich: Kontaktkarte ohne Schwarz, mit weiteren Immobilien der Person, auch bei Projekten) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -183,6 +183,25 @@ CIRCLE-Seite:
 - Links über sieben Spalten Überschrift, Absatz, Knöpfe und drei Aussagen als Zeile mit Haarlinien (kein Glas mehr).
 - Rechts über fünf Spalten eine Karte im Format 4:5, in der die Makler nacheinander als Film erscheinen (alle fünf Sekunden, weiche Überblendung), mit Name, Region und Zähler im Bild.
 
+### MP-37 Kontaktkarte: nie schwarz, mit "Weitere Immobilien von ...", auch auf Projektseiten (Version 24)
+
+Status: Entwurf, gebaut in den Varianten 2 bis 4, 01.12.2026. Vorschau: `/immobilien2?projekt=ruban` (Beige), `/immobilien2?projekt=ruban&karte=orange` (Orange). Quelle: `PKontakt` und `PWeitere` in `ui_kits/homepage/projekt-neu.jsx`.
+
+**Anlass (Daniel, 01.12.2026, mit Bildschirmfoto der Karte "Kontaktdaten" auf der Live-Objektseite):** Die Karte soll keinen schwarzen Hintergrund haben, sondern Orange oder Beige. Die Liste "Weitere Immobilien von ..." aus dieser Karte soll es auch bei Projekten geben.
+
+| Teil | Gestaltung |
+|---|---|
+| Fläche | Beige (`--paper-3`, #E7E2D8) als Standard, Rundung wie die Objektkarte, ohne Rahmen. Orange (`--signal`) als zweite Fassung. Schwarz gibt es nicht mehr |
+| Person | Etikett "Deine Ansprechperson", Foto oder Initialen (60 Pixel), Name einzeilig, Bezeichnung (Founder nur "Founder", Partner ihr Haus) |
+| Knöpfe | Ein Hauptknopf (auf der Projektseite "Unterlagen anfordern"). Auf Beige ist er orange, auf Orange dunkel, damit er sich abhebt. Darunter "Anrufen" und "E-Mail" als helle Pillen statt als Textzeilen mit Adresse und Nummer |
+| Website | Nur wenn die Person eine eigene Seite hat: helle Zeile "Website von Philipp Trattner", darunter die Adresse ohne https und www, rechts ein runder Pfeil |
+| Weitere Immobilien | Überschrift "Weitere Immobilien von Johannes Lindner" (der Name bricht nicht um). Ein Eintrag: Bild links, Preis und Ort rechts. Ab zwei Einträgen: seitliche Reihe, zwei sichtbar, mit Pfeil rechts und nach dem ersten Schieben auch links, am Handy zum Wischen. Je Eintrag Bild, Preis ("ab" bei Projekten, "pro Monat" bei Miete), Ort, bei Projekten der Zusatz "Projekt". Die Reihe lässt sich nicht senkrecht verschieben |
+| Daten | Alle anderen Einträge derselben Person aus der Suche. Im Entwurf über die Zuordnung der Detailseiten, auf der Plattform über `agents[]` (MP-01) |
+
+**Für die Plattform.** Dieselbe Karte auf der Objektseite (`/property/{slug}`, heute schwarz) und auf der Projektseite (`/project/{slug}`, heute ohne die Liste). Auf der Objektseite heißt der Hauptknopf wie bisher.
+
+**Offen (Daniel):** Beige oder Orange. Meine Empfehlung ist Beige: Auf einer orangen Karte verliert der orange Hauptknopf seine Sonderstellung, er muss dort dunkel werden.
+
 ### MP-36 Projektseite: Galerie zuerst, Einheiten als Preisliste, Projekte in der Suche (Version 23)
 
 Status: Entwurf, gebaut in den Varianten 2 bis 4, 01.12.2026. Vorschau: `/immobilien2?ansicht=liste&k=projekte`, von dort jede Projektkarte, zum Beispiel `/immobilien2?projekt=ruban`. Quelle: `ui_kits/homepage/projekt-neu.jsx` (`ProjektSeite`, `ProjektKarte`), Daten `projekt-daten.jsx`. Auf der Plattform entspricht die Seite `/project/{slug}`.
@@ -219,7 +238,7 @@ Status: Entwurf, gebaut in den Varianten 2 bis 4, 01.12.2026. Vorschau: `/immobi
 | 5 | Über das Projekt | Zwei Absätze, der Rest über "Weiterlesen" (steht trotzdem im Quelltext). Merkmale als zweispaltige Liste |
 | 6 | Lage | Text, Karte mit Kreis von 500 Metern (nur mit Zustimmung "Externe Karten"), die vier Umgebungswerte, darunter je Gruppe nur Anzahl und nächste Entfernung ("Gastronomie, 8 Orte, unter 100 m") statt der Einzelliste |
 | 7 | Weitere Projekte | Drei Karten, am Handy als seitliche Reihe |
-| fix | Ansprechperson | Schreibtisch: eine Karte in den rechten vier Spalten, sie haftet beim Scrollen. Foto, Name, Bezeichnung (Founder nur "Founder"), ein Knopf "Unterlagen anfordern", darunter "Anrufen" und "E-Mail". Handy: dieselbe Karte nach den Eckdaten, dazu unten eine feste Leiste mit "ab € 197.000", "17 von 17 frei" und "Anfragen" |
+| fix | Ansprechperson (Fläche und Liste seit Version 24 nach MP-37) | Schreibtisch: eine Karte in den rechten vier Spalten, sie haftet beim Scrollen. Foto, Name, Bezeichnung (Founder nur "Founder"), ein Knopf "Unterlagen anfordern", darunter "Anrufen" und "E-Mail". Handy: dieselbe Karte nach den Eckdaten, dazu unten eine feste Leiste mit "ab € 197.000", "17 von 17 frei" und "Anfragen" |
 | auf Wunsch | Anfrage | Blatt von rechts, am Handy von unten. Dieselben Pflichtfelder wie live (Anrede, Vorname, Nachname, E-Mail, Telefon), Hinweistext der Plattform in Du-Form. In der Vorschau wird nichts versendet, das steht nach dem Absenden auch da |
 
 Die Seite ist damit bei RUBAN 5.172 statt 8.756 Pixel lang (Schreibtisch) und 5.802 statt rund 18.800 (Handy), ohne dass eine Information fehlt außer der Einzelliste der Orte.
@@ -770,3 +789,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 01.12.2026 | 22a | Bezeichnung der Founder: überall nur "Founder", ohne Zusatz. Betrifft das Makler-Register `MAKLER_DB` (CIRCLE-Streifen, Übersicht `/partner2`, Film im Hero der CIRCLE-Seite), die Ansprechpartner-Kachel im System-Bereich und die Makler-Angaben zu Wenzel Wächter auf den Objektseiten `/projekt2` und `/ux/objekt2` samt Chat. Für die Plattform: bei Foundern als Rolle nur "Founder" ausgeben. Die Disziplinen (Vertrieb, Marketing, Technologie) stehen weiter nur auf der Story-Seite. |
 | 01.12.2026 | 22b | Seitliche Scroll-Reihen (zuerst aufgefallen bei den Schnellfiltern der Suche am Handy) ließen sich beim Wischen 5 Pixel nach oben und unten schieben. Ursache: die unsichtbaren Klickflächen um Knöpfe (MP-30) ragen über die Reihe hinaus, und eine Reihe mit `overflow-x: auto` scrollt dann auch senkrecht. Behoben mit `overflow-y: hidden` an der Reihe und als allgemeine Regel für alle Reihen mit `overflow-x: auto` im Stilblock der Varianten 2 bis 4. Für die Plattform: seitliche Reihen immer mit `overflow-y: hidden` anlegen. |
 | 01.12.2026 | 23 | Projektseite neu geordnet (MP-36): Galerie zuerst und ohne leere Felder, Kopf mit Preisrahmen und Eckdaten, Einheiten als Preisliste mit Filter und Sortierung, Ansprechperson als haftende Karte mit einem Knopf, Anfrage als Blatt, Lage mit Karte und Umgebungswerten. Suche: Projekte zählen als Projekte, Thema Projekte zeigt breite Projektkarten mit Preisrahmen, Verfügbarkeit und den günstigsten freien Wohnungen. Berichtigung: Projekte nennen live eine Ansprechperson, sie steht jetzt auf jeder Projektkarte. Fünf neue Befunde in Abschnitt 6. |
+| 01.12.2026 | 24 | Kontaktkarte (MP-37): nie schwarz, Standard Beige, Orange zum Vergleich über `?karte=orange`. Neu in der Karte: Website der Person und "Weitere Immobilien von ..." als seitliche Reihe, jetzt auch auf den Projektseiten. Neue Regel in `CLAUDE.md`: Karten und Kästen ohne schwarzen Hintergrund. |

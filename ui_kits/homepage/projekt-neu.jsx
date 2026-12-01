@@ -43,6 +43,9 @@ const PSTIL = `
 .p-bildknopf:hover img,.p-bildknopf:focus-visible img{transform:scale(1.025)}
 .p-zweit{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:999px;text-decoration:none;white-space:nowrap;color:var(--ink);font:500 15px var(--font-display);box-shadow:inset 0 0 0 1px var(--hairline-dark);transition:background 200ms ease}
 .p-zweit:hover{background:var(--paper-2)}
+.p-karte .p-zweit{background:var(--surface-raised);box-shadow:none}
+.p-karte .p-zweit:hover{background:#fff}
+.p-web{transition:background 200ms ease}.p-web:hover{background:#fff !important}
 .p-feld{width:100%;height:52px;box-sizing:border-box;padding:0 16px;border:0;border-radius:14px;background:var(--paper-2);color:var(--ink);font:400 16px var(--font-display);outline:none;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow 200ms ease}
 .p-feld:focus-visible{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .p-feld[aria-invalid="true"]{box-shadow:inset 0 0 0 1.5px var(--signal)}
@@ -119,26 +122,67 @@ function PLicht({ d, start, zu }) {
   );
 }
 
-/* ---------- Ansprechperson: eine Karte, ein Knopf. Anrufen und E-Mail als ruhige zweite Wahl. ---------- */
-function PKontakt({ d, person, oeffne, schmal }) {
+/* ---------- Ansprechperson: eine Karte, ein Knopf. Anrufen und E-Mail als ruhige zweite Wahl.
+   Darunter, wie in der Kontaktkarte der Live-Objektseite: die Website der Person (wenn es eine gibt) und
+   "Weitere Immobilien von ...". Die Flaeche ist nie schwarz (Vorgabe Daniel, 01.12.2026): Beige ist der Standard,
+   Orange zum Vergleich ueber ?karte=orange. In Orange ist der Knopf dunkel, damit er sich abhebt. ---------- */
+const P_ORANGE = /[?&]karte=orange(&|$)/.test(location.search);
+const pAdresseKurz = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+function PWeitere({ d, person, leise }) {
+  const bahn = React.useRef(null);
+  const [rand, setRand] = React.useState([false, false]);
+  const liste = (window.SUCHE_DATEN || []).filter((x) => x.slug !== d.slug && (d.mk ? x.mk === d.mk : d.mkName && x.mkName === d.mkName));
+  const miss = () => { const el = bahn.current; if (el) setRand([el.scrollLeft > 4, el.scrollLeft + el.clientWidth < el.scrollWidth - 4]); };
+  React.useEffect(() => { miss(); addEventListener("resize", miss); return () => removeEventListener("resize", miss); }, [liste.length]);
+  if (!liste.length) return null;
+  const preis = (x) => (x.projekt && x.preis ? "ab " : "") + pEur(x.preis) + (x.miete ? " pro Monat" : "");
+  const ort = (x) => x.plz + " Wien" + (x.projekt ? ", Projekt" : "");
+  const bild = (x, stil) => <span style={{ position: "relative", display: "block", borderRadius: 12, overflow: "hidden", background: "var(--paper-2)", ...stil }}><img src={pBild(x.img, 384)} alt={(x.projekt ? "Projekt" : x.typ) + " in " + x.bez} loading="lazy" onError={(ev) => { ev.currentTarget.style.visibility = "hidden"; }} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /></span>;
+  const zeilen = (x) => <React.Fragment><span style={{ display: "block", font: "500 15px/1.25 " + PG, letterSpacing: "-0.01em", color: "var(--ink)", whiteSpace: "nowrap" }}>{preis(x)}</span><span style={{ display: "block", marginTop: 3, font: "400 13.5px/1.3 " + PG, color: leise, whiteSpace: "nowrap" }}>{ort(x)}</span></React.Fragment>;
+  const schub = (r) => { const el = bahn.current; if (el) el.scrollBy({ left: r * (el.clientWidth / 2 + 6), behavior: PT.S_RUHIG ? "auto" : "smooth" }); };
+  const knopf = (r) => <button type="button" className="u-ziel-rund" aria-label={r > 0 ? "Weitere zeigen" : "Zurück"} onClick={() => schub(r)} style={{ position: "absolute", top: "calc((100% - 46px) / 2 - 18px)", [r > 0 ? "right" : "left"]: -8, width: 36, height: 36, borderRadius: "50%", border: 0, cursor: "pointer", display: "grid", placeItems: "center", background: "var(--ink)", color: "var(--paper)", boxShadow: "0 4px 14px rgba(11,10,9,0.22)" }}><PPfeil links={r < 0} /></button>;
   return (
-    <div style={{ background: "var(--surface-raised)", borderRadius: "var(--r-card)", boxShadow: "inset 0 0 0 1px var(--hairline-dark)", padding: 24 }}>
+    <div style={{ marginTop: 22, paddingTop: 20, borderTop: "1px solid rgba(11,10,9,0.12)" }}>
+      <div style={{ font: "500 14.5px/1.35 " + PG, color: "var(--ink)", textWrap: "balance" }}>Weitere Immobilien von <span style={{ whiteSpace: "nowrap" }}>{person ? person.anzeige : "UNIO"}</span></div>
+      {liste.length === 1
+        ? <a href={PT.sLink(liste[0])} style={{ display: "grid", gridTemplateColumns: "112px minmax(0, 1fr)", gap: 14, alignItems: "center", marginTop: 14, textDecoration: "none" }}>{bild(liste[0], { aspectRatio: "4 / 3" })}<span style={{ minWidth: 0 }}>{zeilen(liste[0])}</span></a>
+        : <div style={{ position: "relative", marginTop: 14 }}>
+            <div ref={bahn} onScroll={miss} className="s-reihe" style={{ display: "flex", gap: 12, overflowX: "auto", scrollSnapType: "x mandatory" }}>
+              {liste.map((x) => <a key={x.id} href={PT.sLink(x)} style={{ flex: "0 0 calc((100% - 12px) / 2)", minWidth: 0, scrollSnapAlign: "start", textDecoration: "none" }}>{bild(x, { aspectRatio: "4 / 3", marginBottom: 10 })}{zeilen(x)}</a>)}
+            </div>
+            {rand[0] && knopf(-1)}{rand[1] && knopf(1)}
+          </div>}
+    </div>
+  );
+}
+function PKontakt({ d, person, oeffne, schmal }) {
+  const leise = P_ORANGE ? "rgba(11,10,9,0.72)" : "var(--text-muted)";
+  return (
+    <div className="p-karte" style={{ background: P_ORANGE ? "var(--signal)" : "var(--paper-3)", borderRadius: "var(--r-card)", padding: 24 }}>
       {person && <React.Fragment>
-        <div className="u-label" style={{ fontSize: 10.5, color: "var(--text-muted)" }}>Deine Ansprechperson</div>
+        <div className="u-label" style={{ fontSize: 10.5, color: leise }}>Deine Ansprechperson</div>
         <div style={{ display: "flex", alignItems: "center", gap: 14, margin: "14px 0 22px" }}>
-          <PKreis m={person} size={56} />
+          <PKreis m={person} size={60} />
           <div style={{ minWidth: 0 }}>
             <div style={{ font: "500 clamp(15px, 1.25vw, 18px)/1.2 " + PG, letterSpacing: "-0.01em", color: "var(--ink)", whiteSpace: "nowrap" }}>{person.anzeige}</div>
-            {person.rolle && <div style={{ marginTop: 4, font: "400 14px/1.3 " + PG, color: "var(--text-muted)", whiteSpace: "nowrap" }}>{person.rolle}</div>}
+            {person.rolle && <div style={{ marginTop: 4, font: "400 14px/1.3 " + PG, color: leise, whiteSpace: "nowrap" }}>{person.rolle}</div>}
           </div>
         </div>
       </React.Fragment>}
-      <PBtn variant="signal" size={schmal ? "md" : "lg"} knob reveal={false} onClick={oeffne} style={{ width: "100%", justifyContent: "space-between", whiteSpace: "nowrap" }}>Unterlagen anfordern</PBtn>
+      <PBtn variant={P_ORANGE ? "solid" : "signal"} size={schmal ? "md" : "lg"} knob reveal={false} onClick={oeffne} style={{ width: "100%", justifyContent: "space-between", whiteSpace: "nowrap" }}>Unterlagen anfordern</PBtn>
       {(d.tel || d.mail) && <div style={{ display: "grid", gridTemplateColumns: d.tel && d.mail ? "1fr 1fr" : "1fr", gap: 8, marginTop: 8 }}>
         {d.tel && <a className="p-zweit" href={"tel:" + d.tel.replace(/\s/g, "")} aria-label={"Anrufen: " + d.tel}>Anrufen</a>}
         {d.mail && <a className="p-zweit" href={"mailto:" + d.mail + "?subject=" + encodeURIComponent("Anfrage zu " + d.name)}>E-Mail</a>}
       </div>}
-      <p style={{ margin: "16px 0 0", font: "400 13.5px/1.5 " + PG, color: "var(--text-muted)" }}>Du bekommst Zugang zu allen Projektdetails, ganz ohne Registrierung.</p>
+      <p style={{ margin: "16px 0 0", font: "400 13.5px/1.5 " + PG, color: leise }}>Du bekommst Zugang zu allen Projektdetails, ganz ohne Registrierung.</p>
+      {person && person.url && <a className="p-web" href={person.url} target="_blank" rel="noopener" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginTop: 18, padding: "14px 14px 14px 18px", borderRadius: 16, textDecoration: "none", background: "var(--surface-raised)" }}>
+        <span style={{ minWidth: 0 }}>
+          <span style={{ display: "block", font: "500 15px/1.25 " + PG, color: "var(--ink)", textWrap: "balance" }}>Website von <span style={{ whiteSpace: "nowrap" }}>{person.anzeige}</span></span>
+          <span style={{ display: "block", marginTop: 3, font: "400 13.5px/1.3 " + PG, color: "var(--text-muted)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{pAdresseKurz(person.url)}</span>
+        </span>
+        <span aria-hidden="true" style={{ flex: "none", width: 36, height: 36, borderRadius: "50%", display: "grid", placeItems: "center", background: "var(--ink)", color: "var(--paper)" }}><PPfeil /></span>
+      </a>}
+      <PWeitere d={d} person={person} leise={leise} />
     </div>
   );
 }
