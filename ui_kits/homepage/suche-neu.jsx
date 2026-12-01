@@ -1,10 +1,14 @@
-/* Neue Immobilien-Suche (nur Varianten 2 bis 4), Entwurf vom 01.12.2026.
+/* Neue Immobilien-Suche (nur Varianten 2 bis 4), Entwurf vom 01.12.2026, ueberarbeitet am selben Tag.
    Grundlage: Live-Suche app.unio.at/listing (Formularspalte links, Karte, zwei Kartenspalten, Sortierung "Neueste").
-   Muster der Vorbilder: Airbnb (geteilte Suchleiste mit Feldern, Preisverteilung im Regler, Schnellfilter mit Bild,
-   Knopf mit Trefferzahl, Vorschlag welcher Filter zu loesen ist), Zillow (Filterleiste bleibt oben stehen, Preis-Pins),
-   Linear (aktive Filter als Chips mit Kreuz), Apple (wenige Ebenen, ruhige Flaechen).
+   Aufbau: eine Filterleiste auf dem Seitenraster (Wo, Objektart, Budget, Mehr Filter, Ansicht), darunter eine ruhige
+   Zeile (Trefferzahl, Themen und aktive Filter, Sortierung). Drei Ansichten: Karte (Kacheln mit Lagekarte),
+   Liste (strukturierte Tabelle ohne Karte, gut lesbar fuer Suchmaschinen und KI-Antworten), Feed (ein Objekt je
+   Bildschirm, lernt mit).
+   Muster der Vorbilder: Airbnb (Preisverteilung im Regler, Schnellfilter mit Bild, Knopf mit Trefferzahl, Vorschlag
+   welcher Filter zu loesen ist), Zillow (Leiste bleibt oben stehen, Preis-Pins), Linear (aktive Filter als Chips),
+   Instagram und TikTok (Feed), Apple (wenige Ebenen, ruhige Flaechen).
    Daten: echte Objekte der Live-Suche (suche-daten.jsx). Jede Option zeigt, wie viele Treffer sie bringt; Optionen ohne
-   Treffer sind gedaempft, so gibt es keine Sackgassen. Filter stehen in der Adresse, jede Suche ist teilbar. */
+   Treffer sind gedaempft, so gibt es keine Sackgassen. Filter und Ansicht stehen in der Adresse, jede Suche ist teilbar. */
 const { useMobile: sMob, spalten: sSp, StoererBreit: SStoerBreit, StoererKarte: SStoerKarte } = window;
 const SBtn = window.UNIODesignSystem_b6216a.Button;
 const SD = window.SUCHE_DATEN || [];
@@ -31,6 +35,8 @@ const sUeberschrift = (o) => (o.projekt ? (o.t.length <= 28 ? o.t : "Projekt in 
 const sFakten = (o) => (o.projekt
   ? [o.einheiten ? o.einheiten + " Einheiten" : null, o.frei != null ? o.frei + " frei" : null, o.plz + " Wien"]
   : [sQm(o.qm), o.zi ? String(o.zi).replace(".", ",") + (o.zi === 1 ? " Zimmer" : " Zimmer") : null, o.plz + " Wien"]).filter(Boolean).join(", ");
+/* Bilder ueber den Bild-Optimierer der Plattform (liefert passende Groessen statt der Originale) */
+const sBild = (u, w) => "https://app.unio.at/_next/image?url=" + encodeURIComponent(u.replace("https://app.unio.at/api/", "/api/")) + "&w=" + w + "&q=75";
 const sLink = (o) => "https://app.unio.at/" + (o.projekt ? "project/" : "property/") + o.slug;
 
 /* ---------- Filter ---------- */
@@ -55,7 +61,8 @@ const PREISE = SD.map((o) => o.preis).filter((x) => x != null);
 const FLAECHEN = SD.map((o) => o.qm).filter((x) => x != null);
 const P_MIN = Math.min(...PREISE), P_MAX = Math.max(...PREISE);
 const Q_MIN = Math.floor(Math.min(...FLAECHEN)), Q_MAX = Math.ceil(Math.max(...FLAECHEN));
-const LEER = { k: "alle", q: "", p: null, qm: null, zi: 0, art: [], bez: [], m: [], bau: [], sort: "neu" };
+const LEER = { k: "alle", q: "", p: null, qm: null, zi: 0, art: [], bez: [], m: [], bau: [], sort: "neu", ansicht: "karte" };
+const sLeeren = (f) => ({ ...LEER, sort: f.sort, ansicht: f.ansicht });
 
 function sLiesAdresse() {
   const u = new URLSearchParams(location.search); const f = { ...LEER };
@@ -66,11 +73,13 @@ function sLiesAdresse() {
   if (u.get("zi")) f.zi = +u.get("zi") || 0;
   ["art", "bez", "m", "bau"].forEach((k) => { if (u.get(k)) f[k] = u.get(k).split(","); });
   if (u.get("sort")) f.sort = u.get("sort");
+  if (["liste", "feed"].includes(u.get("ansicht"))) f.ansicht = u.get("ansicht");
   return f;
 }
 function sSchreibAdresse(f) {
   const u = new URLSearchParams(location.search);
-  ["k", "q", "preis", "qm", "zi", "art", "bez", "m", "bau", "sort"].forEach((k) => u.delete(k));
+  ["k", "q", "preis", "qm", "zi", "art", "bez", "m", "bau", "sort", "ansicht"].forEach((k) => u.delete(k));
+  if (f.ansicht !== "karte") u.set("ansicht", f.ansicht);
   if (f.k !== "alle") u.set("k", f.k);
   if (f.q) u.set("q", f.q);
   if (f.p) u.set("preis", Math.round(f.p[0]) + "-" + Math.round(f.p[1]));
@@ -132,8 +141,8 @@ function useAussen(offen, zu, refs) {
     return () => { document.removeEventListener("pointerdown", klick); document.removeEventListener("keydown", taste); };
   }, [offen]);
 }
-const sChip = (an, aus) => ({
-  display: "inline-flex", alignItems: "center", gap: 8, height: 44, padding: "0 16px", borderRadius: 999, cursor: aus ? "default" : "pointer",
+const sChip = (an, aus, h = 44) => ({
+  display: "inline-flex", alignItems: "center", gap: 8, height: h, padding: "0 16px", borderRadius: 999, cursor: aus ? "default" : "pointer",
   border: 0, boxShadow: an ? "inset 0 0 0 1.5px var(--ink)" : "inset 0 0 0 1px var(--hairline-dark)", background: an ? "var(--ink)" : "var(--surface-raised)",
   color: an ? "var(--paper)" : "var(--ink)", opacity: aus && !an ? 0.38 : 1, font: "500 14.5px " + SG, whiteSpace: "nowrap",
   transition: "background var(--dur-fast) var(--ease-unio), color var(--dur-fast) var(--ease-unio), box-shadow var(--dur-fast) var(--ease-unio)",
@@ -158,6 +167,18 @@ const SSTIL = `
 .s-pin.projekt{box-shadow:0 0 0 1.5px var(--signal),0 4px 12px rgba(11,10,9,.16)}
 .s-pin.gruppe{background:var(--ink);color:var(--paper);height:32px;padding:0 13px}
 .s-pin.gruppe.an{background:var(--signal);color:var(--ink)}
+[data-sitenav]{transition:transform 380ms cubic-bezier(.32,.72,0,1),padding .65s var(--ease-unio) !important}
+.u-nav-weg [data-sitenav]{transform:translateY(-130%)}
+.s-seg{background:transparent;transition:background 200ms ease}
+.s-seg:hover,.s-seg[aria-expanded="true"],.s-seg:focus-within{background:var(--paper-2)}
+.s-zeile{transition:background 200ms ease}
+.s-zeile:hover{background:var(--surface-raised)}
+.s-klemm{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.s-klemm2{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.s-feed{scrollbar-width:none;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+.s-feed::-webkit-scrollbar{display:none}
+@keyframes sLauf{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sKen{from{transform:scale(1)}to{transform:scale(1.07)}}
 `;
 
 /* Regler mit Verteilung: Balken zeigen, wo die Objekte liegen. Wurzel-Massstab, damit die vielen guenstigeren Objekte
@@ -258,7 +279,7 @@ function SAlleFilter({ f, setF, zu, treffer }) {
           <SAbschnitt titel="Baujahr"><SChips optionen={S_BAU.map((b) => [b[0], b[1]])} gewaehlt={f.bau} umschalten={(k) => um("bau", k)} zaehle={(k) => mit("bau", k)} /></SAbschnitt>
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: mob ? "14px 20px calc(14px + env(safe-area-inset-bottom))" : "16px 28px", borderTop: "1px solid var(--hairline-dark)", background: "var(--surface-raised)" }}>
-          <button type="button" onClick={() => setF({ ...LEER, sort: f.sort })} style={{ height: 44, padding: "0 4px", border: 0, background: "none", cursor: "pointer", font: "500 15px " + SG, color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 4, whiteSpace: "nowrap" }}>{mob ? "Zurücksetzen" : "Alles zurücksetzen"}</button>
+          <button type="button" onClick={() => setF(sLeeren(f))} style={{ height: 44, padding: "0 4px", border: 0, background: "none", cursor: "pointer", font: "500 15px " + SG, color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 4, whiteSpace: "nowrap" }}>{mob ? "Zurücksetzen" : "Alles zurücksetzen"}</button>
           <SBtn variant="signal" size={mob ? "md" : "lg"} knob onClick={zu}>{treffer ? <span style={{ whiteSpace: "nowrap" }}>{n} {n === 1 ? "Objekt" : "Objekte"} anzeigen</span> : <span style={{ whiteSpace: "nowrap" }}>Filter lockern</span>}</SBtn>
         </div>
       </div>
@@ -266,17 +287,39 @@ function SAlleFilter({ f, setF, zu, treffer }) {
   );
 }
 
-/* Feld der Suchleiste mit eigenem Fenster */
-function SFeld({ titel, wert, offen, setOffen, children, breit, ende }) {
+/* Segment der Filterleiste mit eigenem Fenster. Die Leiste hat dieselbe Form wie die Navigation (Rundung 16),
+   ihre Segmente sitzen auf den Spalten des Seitenrasters. */
+function SFeld({ titel, wert, aktiv, offen, setOffen, children, breite = 400, ende }) {
   const knopf = React.useRef(null), fenster = React.useRef(null);
   useAussen(offen, () => setOffen(false), [knopf, fenster]);
   return (
-    <div style={{ position: "relative", flex: breit ? "1.5 1 0" : "1 1 0", minWidth: 0 }}>
-      <button ref={knopf} type="button" aria-expanded={offen} onClick={() => setOffen(!offen)} style={{ width: "100%", height: 64, padding: "0 22px", border: 0, borderRadius: 999, background: offen ? "var(--surface-raised)" : "transparent", boxShadow: offen ? "0 6px 22px rgba(11,10,9,0.12)" : "none", cursor: "pointer", textAlign: "left", transition: "background var(--dur-fast) var(--ease-unio), box-shadow var(--dur-fast) var(--ease-unio)" }}>
+    <div style={{ position: "relative", minWidth: 0 }}>
+      <button ref={knopf} type="button" className="s-seg" aria-expanded={offen} onClick={() => setOffen(!offen)} style={{ display: "block", width: "100%", height: 52, margin: "6px 0", padding: "0 16px", border: 0, borderRadius: 12, cursor: "pointer", textAlign: "left" }}>
         <span className="u-label" style={{ display: "block", fontSize: 10, color: "var(--text-muted)" }}>{titel}</span>
-        <span style={{ display: "block", marginTop: 4, font: "500 15.5px " + SG, color: "var(--ink)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{wert}</span>
+        <span style={{ display: "block", marginTop: 4, font: "500 15px " + SG, color: aktiv ? "var(--ink)" : "var(--text-muted)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{wert}</span>
       </button>
-      {offen && <div ref={fenster} style={{ position: "absolute", top: "calc(100% + 12px)", [ende ? "right" : "left"]: 0, zIndex: 60, width: breit ? 420 : 400, maxWidth: "88vw", padding: 24, borderRadius: 24, background: "var(--surface-raised)", boxShadow: "0 0 0 1px var(--hairline-dark), 0 24px 60px rgba(11,10,9,0.18)", animation: S_RUHIG ? "none" : `sAuf 220ms ${S_KURVE} both` }}>{children}</div>}
+      {offen && <div ref={fenster} style={{ position: "absolute", top: "calc(100% + 10px)", [ende ? "right" : "left"]: 0, zIndex: 60, width: breite, maxWidth: "88vw", padding: 24, borderRadius: 20, background: "var(--surface-raised)", boxShadow: "0 0 0 1px var(--hairline-dark), 0 24px 60px rgba(11,10,9,0.18)", animation: S_RUHIG ? "none" : `sAuf 220ms ${S_KURVE} both` }}>{children}</div>}
+    </div>
+  );
+}
+
+/* Umschalter der drei Ansichten: Karte (Kacheln mit Lagekarte), Liste (strukturiert, ohne Karte), Feed (lernt mit) */
+const S_ANSICHTEN = [
+  ["karte", "Karte", <React.Fragment><path d="M9 16s5-4.6 5-8.6A5 5 0 0 0 4 7.4C4 11.4 9 16 9 16z" /><circle cx="9" cy="7.4" r="1.8" /></React.Fragment>],
+  ["liste", "Liste", <React.Fragment><path d="M6.5 5h9M6.5 9h9M6.5 13h9" /><path d="M2.6 5h.01M2.6 9h.01M2.6 13h.01" strokeWidth="2.2" /></React.Fragment>],
+  ["feed", "Feed", <React.Fragment><rect x="4.5" y="2" width="9" height="14" rx="2.2" /><path d="M8 7.3v3.4l2.9-1.7z" fill="currentColor" stroke="none" /></React.Fragment>],
+];
+function SAnsichtWahl({ wert, setze, dunkel, text = true, hoehe = 52, frei }) {
+  /* frei: Breite nach Inhalt (schwebender Umschalter am Handy), sonst drei gleich breite Felder in der Leiste */
+  return (
+    <div role="radiogroup" aria-label="Ansicht" style={{ display: "grid", gridTemplateColumns: frei ? "repeat(3, auto)" : "repeat(3, 1fr)", gap: 4, height: hoehe, minWidth: 0 }}>
+      {S_ANSICHTEN.map(([k, t, icon]) => { const an = wert === k; return (
+        <button key={k} type="button" role="radio" aria-checked={an} aria-label={t} title={t} onClick={() => setze(k)} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, minWidth: text ? 0 : 44, height: "100%", padding: text ? (frei ? "0 16px" : "0 10px") : 0, border: 0, borderRadius: 12, cursor: "pointer", font: "500 14.5px " + SG, whiteSpace: "nowrap",
+          background: an ? (dunkel ? "var(--paper)" : "var(--ink)") : "transparent", color: an ? (dunkel ? "var(--ink)" : "var(--paper)") : (dunkel ? "rgba(247,245,241,0.78)" : "var(--ink)"),
+          transition: "background var(--dur-fast) var(--ease-unio), color var(--dur-fast) var(--ease-unio)" }}>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none" }}>{icon}</svg>
+          {text && t}
+        </button>); })}
     </div>
   );
 }
@@ -288,7 +331,7 @@ function SKarte({ o, an, setAn }) {
     <a href={sLink(o)} title={o.t} data-sflip={o.id} id={"s-" + o.id} onMouseEnter={() => setAn(o.id)} onMouseLeave={() => setAn(null)} onFocus={() => setAn(o.id)} onBlur={() => setAn(null)}
       style={{ display: "block", textDecoration: "none", color: "var(--ink)", borderRadius: 22 }}>
       <div style={{ position: "relative", aspectRatio: "4 / 3", borderRadius: 18, overflow: "hidden", background: "var(--paper-2)", boxShadow: an ? "0 14px 34px rgba(11,10,9,0.16)" : "0 0 0 rgba(11,10,9,0)", transition: "box-shadow var(--dur-fast) var(--ease-unio)" }}>
-        <img src={o.img} alt={o.t} loading="lazy" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: an ? "scale(1.035)" : "none", transition: "transform var(--dur-slow) var(--ease-unio)" }} />
+        <img src={sBild(o.img, 828)} alt={o.t} loading="lazy" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: an ? "scale(1.035)" : "none", transition: "transform var(--dur-slow) var(--ease-unio)" }} />
         <span style={{ position: "absolute", left: 12, top: 12, display: "flex", gap: 6 }}>
           {o.projekt && <span className="u-label" style={{ fontSize: 10, padding: "7px 11px", borderRadius: 8, background: "var(--ink)", color: "var(--paper)" }}>Projekt</span>}
           {o.neu && <span className="u-label" style={{ fontSize: 10, padding: "7px 11px", borderRadius: 8, background: "var(--signal)", color: "var(--ink)" }}>Neu</span>}
@@ -371,33 +414,384 @@ function SKarteWien({ liste, an, setAn, sichtbar = true }) {
   return <div ref={div} style={{ position: "absolute", inset: 0 }}></div>;
 }
 
+/* ---------- Ansicht Liste: strukturiert, ohne Karte (fuer Suchmaschinen und KI-Antworten gut lesbar) ----------
+   Echte Tabelle mit Kopfzeile, je Objekt eine Zeile mit Originaltitel, Lage, Zimmer, Flaeche, Preis pro m² und Preis.
+   Darueber ein Satz mit den Eckdaten, dazu strukturierte Daten (schema.org ItemList) im Quelltext. */
+const S_STAND = "1. Dezember 2026";
+function SStruktur({ treffer }) {
+  const daten = {
+    "@context": "https://schema.org", "@type": "ItemList", name: "Immobilien zum Kauf bei UNIO", numberOfItems: treffer.length,
+    itemListElement: treffer.map((o, i) => ({
+      "@type": "ListItem", position: i + 1, url: sLink(o),
+      item: Object.assign({
+        "@type": o.projekt ? "ApartmentComplex" : o.kat === "Haus" ? "House" : o.kat === "Wohnung" ? "Apartment" : "Accommodation",
+        name: o.t, url: sLink(o), image: o.img,
+        address: { "@type": "PostalAddress", postalCode: o.plz, addressLocality: "Wien", addressRegion: o.bez, addressCountry: "AT" },
+      }, o.qm ? { floorSize: { "@type": "QuantitativeValue", value: o.qm, unitCode: "MTK" } } : {}, o.zi ? { numberOfRooms: o.zi } : {},
+      o.preis != null ? { offers: { "@type": "Offer", price: o.preis, priceCurrency: "EUR", availability: "https://schema.org/InStock" } } : {}),
+    })),
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(daten) }} />;
+}
+function SListe({ treffer, sort, setSort, mob }) {
+  const preise = treffer.map((o) => o.preis).filter((x) => x != null), qms = treffer.map((o) => o.qm).filter((x) => x != null);
+  const bez = new Set(treffer.map((o) => o.plz)).size;
+  const satz = treffer.length
+    ? `${treffer.length} ${treffer.length === 1 ? "Objekt" : "Objekte"} zum Kauf in ${bez} ${bez === 1 ? "Wiener Bezirk" : "Wiener Bezirken"}.` +
+      (preise.length ? ` Kaufpreise von ${sEur(Math.min(...preise))} bis ${sEur(Math.max(...preise))}.` : "") +
+      (qms.length ? ` Wohnflächen von ${sQm(Math.min(...qms))} bis ${sQm(Math.max(...qms))}.` : "") + ` Stand ${S_STAND}.`
+    : "";
+  const eurQm = (o) => (o.preis && o.qm && !o.projekt ? "€ " + sZahl(o.preis / o.qm) : "");
+  const zusatz = (o) => (o.projekt ? [o.einheiten ? o.einheiten + " Einheiten" : null, o.frei != null ? o.frei + " frei" : null] : o.m).filter(Boolean).join(", ");
+  if (mob) return (
+    <div>
+      <p style={{ margin: "0 0 20px", font: "400 15px/1.6 " + SG, color: "var(--text-muted)" }}>{satz}</p>
+      <ol style={{ listStyle: "none", margin: 0, padding: 0, borderTop: "2px solid var(--ink)" }}>
+        {treffer.map((o) => (
+          <li key={o.id} style={{ borderBottom: "1px solid var(--hairline-dark)" }}>
+            <article>
+              <a href={sLink(o)} style={{ display: "grid", gridTemplateColumns: "96px minmax(0, 1fr)", gap: 14, padding: "14px 0", textDecoration: "none", color: "var(--ink)" }}>
+                <span style={{ position: "relative", aspectRatio: "4 / 3", borderRadius: 10, overflow: "hidden", background: "var(--paper-2)" }}><img src={sBild(o.img, 384)} alt="" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /></span>
+                <span style={{ minWidth: 0 }}>
+                  <span style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "baseline" }}><h3 style={{ margin: 0, font: "500 16px/1.25 " + SG }}>{sUeberschrift(o)}</h3><span style={{ flex: "none", font: "500 15px " + SG }}>{o.projekt && o.preis ? "ab " : ""}{sEur(o.preis)}</span></span>
+                  <span style={{ display: "block", marginTop: 4, font: "400 14px/1.4 " + SG, color: "var(--text-muted)" }}>{sFakten(o)}</span>
+                  <span className="s-klemm" style={{ marginTop: 4, font: "400 13.5px/1.4 " + SG, color: "var(--text-muted)" }}>{o.t}</span>
+                </span>
+              </a>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+  const raster = `${sSp(5)} ${sSp(2)} ${sSp(1)} ${sSp(1)} minmax(0, 1fr) minmax(0, 1fr)`;
+  const zeile = { display: "grid", gridTemplateColumns: raster, columnGap: 24, alignItems: "center" };
+  const kopf = { display: "block", padding: "0 0 12px", textAlign: "left", fontWeight: 400 };
+  const sortKnopf = (t, auf, ab, rechts) => { const an = sort === auf || sort === ab; return (
+    <button type="button" onClick={() => setSort(sort === auf && ab ? ab : auf)} aria-label={t + " sortieren"} className="u-label" style={{ display: "inline-flex", alignItems: "center", gap: 6, height: 30, padding: 0, border: 0, background: "none", cursor: "pointer", fontSize: 10, color: an ? "var(--ink)" : "var(--text-muted)", marginLeft: rechts ? "auto" : 0 }}>
+      {t}<span aria-hidden="true" style={{ font: "12px " + SG, opacity: an ? 1 : 0.4 }}>{sort === ab ? "↓" : "↑"}</span>
+    </button>); };
+  const zelle = { display: "block", padding: 0, font: "400 15.5px/1.4 " + SG, color: "var(--ink)", minWidth: 0 };
+  return (
+    <div>
+      <p style={{ margin: "0 0 28px", maxWidth: 760, font: "400 16.5px/1.6 " + SG, color: "var(--text-muted)" }}>{satz}</p>
+      <table role="table" style={{ display: "block", width: "100%", borderCollapse: "collapse" }}>
+        <caption style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Immobilien zum Kauf bei UNIO, {treffer.length} Objekte, Stand {S_STAND}</caption>
+        <thead role="rowgroup" style={{ display: "block", borderBottom: "2px solid var(--ink)" }}>
+          <tr role="row" style={zeile}>
+            <th role="columnheader" scope="col" style={kopf}><span className="u-label" style={{ fontSize: 10, color: "var(--text-muted)" }}>Objekt</span></th>
+            <th role="columnheader" scope="col" style={kopf}><span className="u-label" style={{ fontSize: 10, color: "var(--text-muted)" }}>Lage</span></th>
+            <th role="columnheader" scope="col" style={kopf}><span className="u-label" style={{ fontSize: 10, color: "var(--text-muted)" }}>Zimmer</span></th>
+            <th role="columnheader" scope="col" style={kopf}>{sortKnopf("Fläche", "qm-ab")}</th>
+            <th role="columnheader" scope="col" style={{ ...kopf, textAlign: "right", display: "flex" }}>{sortKnopf("Preis pro m²", "eurqm", null, true)}</th>
+            <th role="columnheader" scope="col" style={{ ...kopf, textAlign: "right", display: "flex" }}>{sortKnopf("Preis", "preis-auf", "preis-ab", true)}</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup" style={{ display: "block" }}>
+          {treffer.map((o) => (
+            <tr key={o.id} role="row" className="s-zeile" data-sflip={"l" + o.id} style={{ ...zeile, padding: "14px 0", borderBottom: "1px solid var(--hairline-dark)" }}>
+              <td role="cell" style={zelle}>
+                <a href={sLink(o)} style={{ display: "grid", gridTemplateColumns: "128px minmax(0, 1fr)", gap: 20, alignItems: "center", textDecoration: "none", color: "var(--ink)" }}>
+                  <span style={{ position: "relative", aspectRatio: "4 / 3", borderRadius: 12, overflow: "hidden", background: "var(--paper-2)" }}>
+                    <img src={sBild(o.img, 384)} alt={o.t} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+                  </span>
+                  <span style={{ minWidth: 0 }}>
+                    <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      <span style={{ font: "500 18px/1.2 " + SG, letterSpacing: "-0.015em", whiteSpace: "nowrap" }}>{sUeberschrift(o)}</span>
+                      {o.neu && <span className="u-label" style={{ fontSize: 9.5, padding: "4px 8px", borderRadius: 6, background: "var(--signal)", color: "var(--ink)" }}>Neu</span>}
+                      {o.projekt && <span className="u-label" style={{ fontSize: 9.5, padding: "4px 8px", borderRadius: 6, background: "var(--ink)", color: "var(--paper)" }}>Projekt</span>}
+                    </span>
+                    <span className="s-klemm" style={{ marginTop: 5, font: "400 14px/1.4 " + SG, color: "var(--text-muted)" }}>{o.t}</span>
+                    {zusatz(o) && <span style={{ display: "block", marginTop: 5, font: "400 13.5px/1.4 " + SG, color: "var(--ink-2)" }}>{zusatz(o)}</span>}
+                  </span>
+                </a>
+              </td>
+              <td role="cell" style={zelle}>{o.plz} Wien<span style={{ display: "block", font: "400 14px " + SG, color: "var(--text-muted)" }}>{o.bez}</span></td>
+              <td role="cell" style={zelle}>{o.zi ? String(o.zi).replace(".", ",") : ""}</td>
+              <td role="cell" style={zelle}>{sQm(o.qm) || ""}</td>
+              <td role="cell" style={{ ...zelle, textAlign: "right", color: "var(--text-muted)" }}>{eurQm(o)}</td>
+              <td role="cell" style={{ ...zelle, textAlign: "right", font: "500 17px/1.3 " + SG, whiteSpace: "nowrap" }}>{o.projekt && o.preis ? "ab " : ""}{sEur(o.preis)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/* ---------- Ansicht Feed: ein Objekt je Bildschirm, lernt mit ----------
+   Uebernommen aus dem Explore-Prototyp (ui_kits/explore2): Gewichte je Merkmal, Herz zaehlt dreifach, Gesehenes kommt
+   nicht wieder, etwas Entdecken bleibt immer dabei. Neu: auch Verweildauer und "Weniger davon" zaehlen.
+   Merkmale eines Objekts: Art, Bezirk, Ausstattung, Zimmerklasse, Preisklasse, Baualter.
+   Signale: Herz +3, Details geoeffnet +2, laenger als 5 Sekunden angesehen +1, in unter 1,5 Sekunden weiter -0,5,
+   "Weniger davon" -3. Das naechste Objekt ist das mit der hoechsten Summe seiner Merkmal-Gewichte.
+   Jeder vierte Platz zeigt bewusst etwas, das bisher kaum vorkam, damit der Feed nicht einseitig wird.
+   Gespeichert wird nur im Browser der Person (localStorage), nichts geht an einen Server. */
+const S_LS = "unio_feed_v1";
+const sProfilLaden = () => { try { const p = JSON.parse(localStorage.getItem(S_LS) || "null"); if (p && p.w) return p; } catch (e) { /* kein Speicher */ } return { w: {}, gesehen: {}, herz: [] }; };
+const sProfilSpeichern = (p) => { try { localStorage.setItem(S_LS, JSON.stringify(p)); } catch (e) { /* kein Speicher */ } };
+function sAttr(o) {
+  const a = [["typ:" + (o.projekt ? "Projekt" : o.typ), o.projekt ? "Projekte" : o.typ], ["bez:" + o.plz, o.bez]];
+  o.m.forEach((m) => a.push(["m:" + m, m]));
+  if (o.zi >= 4) a.push(["zi:gross", "ab 4 Zimmern"]); else if (o.zi && o.zi <= 2) a.push(["zi:klein", "bis 2 Zimmer"]);
+  if (o.preis != null) a.push(o.preis < 300000 ? ["p:1", "bis € 300.000"] : o.preis < 700000 ? ["p:2", "€ 300.000 bis 700.000"] : ["p:3", "ab € 700.000"]);
+  if (o.bj && o.bj < 1945) a.push(["bau:alt", "Altbau"]);
+  if (o.bj && o.bj >= 2010) a.push(["bau:neu", "Neubau"]);
+  return a;
+}
+const S_ATTR_NAME = {}; SD.forEach((o) => sAttr(o).forEach(([k, t]) => { S_ATTR_NAME[k] = t; }));
+function sFeedWahl(pool, schon, profil, platz) {
+  const kand = pool.filter((o) => !schon.includes(o.id));
+  if (!kand.length) return null;
+  const hatSignal = Object.values(profil.w).some((v) => Math.abs(v) >= 1);
+  if (!hatSignal || platz % 4 === 3) {
+    const gezeigt = {}; pool.filter((o) => schon.includes(o.id)).forEach((o) => sAttr(o).forEach(([k]) => { gezeigt[k] = (gezeigt[k] || 0) + 1; }));
+    const bekannt = (o) => { const a = sAttr(o); return a.reduce((s, [k]) => s + (gezeigt[k] || 0), 0) / a.length; };
+    const o = kand.slice().sort((a, b) => bekannt(a) - bekannt(b))[0];
+    return { id: o.id, grund: hatSignal ? "Zum Entdecken" : null };
+  }
+  const wert = (o) => { const a = sAttr(o); return a.reduce((s, [k]) => s + (profil.w[k] || 0), 0) / Math.sqrt(a.length); };
+  const o = kand.slice().sort((a, b) => wert(b) - wert(a))[0];
+  const top = sAttr(o).map(([k, t]) => [profil.w[k] || 0, t]).sort((a, b) => b[0] - a[0])[0];
+  return { id: o.id, grund: top && top[0] >= 1 ? "Mehr davon: " + top[1] : null };
+}
+const SIcon = ({ d, fuell }) => <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill={fuell ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{d}</svg>;
+const S_HERZ = <path d="M10 16.5s-6-3.7-6-8.1A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6 2.1c0 4.4-6 8.1-6 8.1z" />;
+const S_WENIGER = <React.Fragment><circle cx="10" cy="10" r="7" /><path d="M7 10h6" /></React.Fragment>;
+const S_KETTE = <path d="M8.2 11.8l3.6-3.6M9 6l1.3-1.3a3 3 0 0 1 4.3 4.3L13.2 10.4M11 14l-1.3 1.3a3 3 0 0 1-4.3-4.3L6.8 9.6" />;
+
+function SFeed({ pool, f, setF, setAnsicht, zu, oeffneFilter, zahlFilter }) {
+  const mob = sMob();
+  const profil = React.useRef(sProfilLaden());
+  const [, neuZeichnen] = React.useReducer((x) => x + 1, 0);
+  const [folge, setFolge] = React.useState([]);
+  const [idx, setIdx] = React.useState(0);
+  const [bild, setBild] = React.useState(0);
+  const [meldung, setMeldung] = React.useState("");
+  const rolle = React.useRef(null), tStart = React.useRef(performance.now()), weit = React.useRef(0);
+  const folgeRef = React.useRef(folge), idxRef = React.useRef(idx);
+  folgeRef.current = folge; idxRef.current = idx;
+  const obj = (id) => SD.find((o) => o.id === id);
+  const poolKey = pool.map((o) => o.id).join(",");
+  const melde = (t) => { setMeldung(t); clearTimeout(melde.t); melde.t = setTimeout(() => setMeldung(""), 2400); };
+
+  const start = () => {
+    const a = sFeedWahl(pool, [], profil.current, 0);
+    const b = a && sFeedWahl(pool, [a.id], profil.current, 1);
+    setFolge(a ? (b ? [a, b] : [a]) : []); setIdx(0); setBild(0); weit.current = 0; tStart.current = performance.now();
+    if (rolle.current) rolle.current.scrollTop = 0;
+  };
+  React.useEffect(start, [poolKey]);
+  React.useEffect(() => { const alt = document.documentElement.style.overflow; document.documentElement.style.overflow = "hidden"; return () => { document.documentElement.style.overflow = alt; }; }, []);
+
+  /* alles hinter dem weitesten gesehenen Platz neu waehlen (immer genau ein Objekt voraus) */
+  const plane = (fl) => { const kopf = fl.slice(0, weit.current + 1); const n = sFeedWahl(pool, kopf.map((x) => x.id), profil.current, kopf.length); return n ? kopf.concat(n) : kopf; };
+  const signal = (o, betrag) => { sAttr(o).forEach(([k]) => { profil.current.w[k] = Math.max(-6, Math.min(12, (profil.current.w[k] || 0) + betrag)); }); sProfilSpeichern(profil.current); neuZeichnen(); };
+  const wechsel = (i) => {
+    const fl = folgeRef.current, vor = idxRef.current, a = fl[vor] && obj(fl[vor].id);
+    if (a) {
+      const dt = performance.now() - tStart.current, g = profil.current.gesehen, alt = g[a.id] || {};
+      if (dt >= 5000 && !alt.lang) signal(a, 1); else if (dt < 1500 && i > vor && !alt.n) signal(a, -0.5);
+      g[a.id] = { n: (alt.n || 0) + 1, lang: alt.lang || dt >= 5000 }; sProfilSpeichern(profil.current);
+    }
+    tStart.current = performance.now(); setIdx(i); setBild(0);
+    if (i < fl.length && i > weit.current) weit.current = i;
+    if (i >= fl.length - 1) setFolge(plane(fl));
+  };
+  const onScroll = () => { const el = rolle.current; if (!el || !el.clientHeight) return; const i = Math.round(el.scrollTop / el.clientHeight); if (i !== idxRef.current) wechsel(i); };
+  const geh = (d) => { const el = rolle.current; if (el) el.scrollTo({ top: (idxRef.current + d) * el.clientHeight, behavior: S_RUHIG ? "auto" : "smooth" }); };
+
+  const aktiv = folge[idx] ? obj(folge[idx].id) : null;
+  const fertig = folge.length >= pool.length;
+  const gemerkt = aktiv && profil.current.herz.includes(aktiv.id);
+  const herz = () => { if (!aktiv) return; const h = profil.current.herz; if (gemerkt) { profil.current.herz = h.filter((x) => x !== aktiv.id); signal(aktiv, -3); } else { h.push(aktiv.id); signal(aktiv, 3); melde("Gemerkt. Der Feed zeigt dir mehr davon."); } setFolge(plane(folgeRef.current)); };
+  const weniger = () => { if (!aktiv) return; signal(aktiv, -3); melde("Verstanden, weniger davon."); setFolge(plane(folgeRef.current)); setTimeout(() => geh(1), 250); };
+  const teilen = async () => { if (!aktiv) return; try { await navigator.clipboard.writeText(sLink(aktiv)); melde("Link kopiert"); } catch (e) { melde(sLink(aktiv)); } };
+  const zuruecksetzen = () => { profil.current = { w: {}, gesehen: {}, herz: [] }; sProfilSpeichern(profil.current); start(); neuZeichnen(); melde("Feed neu gestartet"); };
+
+  /* Bilder des aktiven Objekts laufen wie eine Story durch */
+  const anzahl = aktiv ? aktiv.bilder.length : 0;
+  React.useEffect(() => { if (S_RUHIG || anzahl < 2) return; const t = setTimeout(() => setBild((b) => (b + 1) % anzahl), 3800); return () => clearTimeout(t); }, [idx, bild, anzahl]);
+  React.useEffect(() => {
+    const t = (e) => {
+      if (/input|select|textarea/i.test((e.target.tagName || ""))) return;
+      if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); geh(1); }
+      if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); geh(-1); }
+      if (e.key === "ArrowRight" && anzahl > 1) setBild((b) => (b + 1) % anzahl);
+      if (e.key === "ArrowLeft" && anzahl > 1) setBild((b) => (b - 1 + anzahl) % anzahl);
+      if (e.key === "Escape") zu();
+    };
+    document.addEventListener("keydown", t); return () => document.removeEventListener("keydown", t);
+  }, [anzahl]);
+
+  const interessen = Object.entries(profil.current.w).filter(([, v]) => v >= 1).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const maxW = interessen.length ? interessen[0][1] : 1;
+  const rund = (aktivAn) => ({ width: 48, height: 48, borderRadius: "50%", border: 0, cursor: "pointer", display: "inline-grid", placeItems: "center", background: aktivAn ? "var(--signal)" : "rgba(247,245,241,0.14)", color: aktivAn ? "var(--ink)" : "var(--text-inverse)", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" });
+  const hell = "rgba(247,245,241,0.72)";
+  const spalte = mob ? "1fr" : `${sSp(3)} minmax(0, 1fr) ${sSp(3)}`;
+
+  return (
+    <div role="dialog" aria-modal="true" aria-label="Feed" style={{ position: "fixed", inset: 0, zIndex: 110, display: "flex", flexDirection: "column", background: "var(--ink)", color: "var(--text-inverse)", animation: S_RUHIG ? "none" : "sDunkel 260ms ease both" }}>
+      {/* Kopf */}
+      <div style={{ flex: "none", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: mob ? "10px 4vw" : "18px 6vw" }}>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 12, minWidth: 0 }}>
+          <span style={{ font: `500 ${mob ? 20 : 24}px/1 ` + SG, letterSpacing: "-0.02em" }}>Feed</span>
+          <span className="u-label" style={{ fontSize: 10, color: hell, whiteSpace: "nowrap" }}>{pool.length ? Math.min(idx + 1, pool.length) + " von " + pool.length : "0 Objekte"}</span>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <button type="button" onClick={oeffneFilter} aria-label={"Filter" + (zahlFilter ? ", " + zahlFilter + " aktiv" : "")} style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 44, padding: mob ? "0 12px" : "0 16px", border: 0, borderRadius: 12, background: "rgba(247,245,241,0.12)", color: "var(--text-inverse)", cursor: "pointer", font: "500 14.5px " + SG }}>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M2 5h8M14 5h2M2 13h2M8 13h8" /><circle cx="12" cy="5" r="2" /><circle cx="6" cy="13" r="2" /></svg>
+            {!mob && "Filter"}{zahlFilter > 0 && <span style={{ minWidth: 20, height: 20, padding: "0 5px", borderRadius: 999, background: "var(--signal)", color: "var(--ink)", display: "inline-grid", placeItems: "center", font: "500 12px " + SG }}>{zahlFilter}</span>}
+          </button>
+          <div style={{ padding: 4, borderRadius: 16, background: "rgba(247,245,241,0.12)" }}><SAnsichtWahl wert="feed" setze={setAnsicht} dunkel text={!mob} hoehe={36} /></div>
+          <button type="button" aria-label="Feed schließen" onClick={zu} style={{ width: 44, height: 44, borderRadius: 12, border: 0, background: "rgba(247,245,241,0.12)", color: "var(--text-inverse)", cursor: "pointer", font: "17px " + SG }}>✕</button>
+        </div>
+      </div>
+
+      {/* Buehne */}
+      <div style={{ flex: 1, minHeight: 0, display: "grid", gridTemplateColumns: spalte, columnGap: 24, padding: mob ? 0 : "0 6vw 28px" }}>
+        {!mob && (
+          <aside style={{ alignSelf: "center", minWidth: 0 }}>
+            <span className="u-label" style={{ fontSize: 10, color: hell }}>Dein Feed</span>
+            <p style={{ margin: "12px 0 0", font: "500 clamp(24px, 2.2vw, 34px)/1.08 " + SG, letterSpacing: "-0.025em" }}>Lernt mit jedem Objekt.</p>
+            <p style={{ margin: "14px 0 0", font: "400 15px/1.6 " + SG, color: hell }}>Herz, längeres Ansehen oder ein Blick in die Details zeigen, was dich interessiert. Der Feed zeigt dir dann mehr davon.</p>
+            <div style={{ marginTop: 26, borderTop: "1px solid rgba(247,245,241,0.18)" }}>
+              {interessen.length === 0 && <p style={{ margin: "16px 0 0", font: "400 14.5px/1.5 " + SG, color: hell }}>Noch keine Signale. Scroll einfach los.</p>}
+              {interessen.map(([k, v]) => (
+                <div key={k} style={{ padding: "12px 0", borderBottom: "1px solid rgba(247,245,241,0.12)" }}>
+                  <div style={{ font: "500 15px " + SG, whiteSpace: "nowrap" }}>{S_ATTR_NAME[k] || k}</div>
+                  <div aria-hidden="true" style={{ marginTop: 8, height: 3, borderRadius: 2, background: "rgba(247,245,241,0.14)" }}><span style={{ display: "block", height: "100%", width: Math.max(8, (v / maxW) * 100) + "%", borderRadius: 2, background: "var(--signal)", transition: "width 500ms " + S_KURVE }}></span></div>
+                </div>
+              ))}
+            </div>
+            {(interessen.length > 0 || Object.keys(profil.current.gesehen).length > 0) && <button type="button" onClick={zuruecksetzen} style={{ marginTop: 18, height: 44, padding: 0, border: 0, background: "none", cursor: "pointer", font: "500 14.5px " + SG, color: "var(--text-inverse)", textDecoration: "underline", textUnderlineOffset: 4 }}>Feed neu starten</button>}
+          </aside>
+        )}
+
+        <div style={{ position: "relative", minHeight: 0, display: "flex", justifyContent: "center" }}>
+          <div ref={rolle} className="s-feed" onScroll={onScroll} tabIndex={0} aria-label="Objekte, nach oben und unten scrollen" style={{ height: "100%", width: mob ? "100%" : "auto", aspectRatio: mob ? "auto" : "9 / 16", maxWidth: "100%", overflowY: "auto", borderRadius: mob ? 0 : 24, background: "#0B0A09", outline: "none" }}>
+            {folge.map((x, i) => { const o = obj(x.id); const nah = Math.abs(i - idx) <= 1; const b = i === idx ? bild : 0; return (
+              <section key={x.id} aria-label={o.t} style={{ position: "relative", height: "100%", scrollSnapAlign: "start", scrollSnapStop: "always", overflow: "hidden", background: "#0B0A09" }}>
+                {nah && o.bilder.slice(0, i === idx ? o.bilder.length : 1).map((u, k) => (
+                  <img key={u} src={sBild(u, 1080)} alt={k === 0 ? o.t : ""} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: b === k ? 1 : 0, transition: "opacity 600ms ease", animation: i === idx && b === k && !S_RUHIG ? "sKen 6s ease-out both" : "none" }} />
+                ))}
+                <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(11,10,9,0.5), rgba(11,10,9,0) 22%, rgba(11,10,9,0) 52%, rgba(11,10,9,0.82))" }}></div>
+                {i === idx && o.bilder.length > 1 && (
+                  <div aria-hidden="true" style={{ position: "absolute", left: 14, right: 14, top: 12, display: "flex", gap: 4 }}>
+                    {o.bilder.map((u, k) => <span key={u} style={{ flex: 1, height: 3, borderRadius: 2, background: "rgba(247,245,241,0.3)", overflow: "hidden" }}><span key={k + "-" + b} style={{ display: "block", height: "100%", background: "var(--paper)", transformOrigin: "left", transform: k < b ? "none" : "scaleX(0)", animation: k === b && !S_RUHIG ? "sLauf 3800ms linear both" : "none" }}></span></span>)}
+                  </div>
+                )}
+                {i === idx && o.bilder.length > 1 && <React.Fragment>
+                  <button type="button" aria-label="Vorheriges Bild" onClick={() => setBild((v) => (v - 1 + o.bilder.length) % o.bilder.length)} style={{ position: "absolute", left: 0, top: "14%", bottom: "38%", width: "30%", border: 0, background: "none", cursor: "w-resize" }}></button>
+                  <button type="button" aria-label="Nächstes Bild" onClick={() => setBild((v) => (v + 1) % o.bilder.length)} style={{ position: "absolute", right: 0, top: "14%", bottom: "38%", width: "30%", border: 0, background: "none", cursor: "e-resize" }}></button>
+                </React.Fragment>}
+                {x.grund && <span className="u-label" style={{ position: "absolute", left: 14, top: 28, fontSize: 10, padding: "8px 12px", borderRadius: 8, background: x.grund === "Zum Entdecken" ? "rgba(247,245,241,0.9)" : "var(--signal)", color: "var(--ink)" }}>{x.grund}</span>}
+                <div style={{ position: "absolute", left: 18, right: mob ? 78 : 18, bottom: mob ? 22 : 20 }}>
+                  <div style={{ font: "500 clamp(26px, 3.4vh, 34px)/1.05 " + SG, letterSpacing: "-0.025em", whiteSpace: "nowrap" }}>{o.projekt && o.preis ? "ab " : ""}{sEur(o.preis)}</div>
+                  <div style={{ marginTop: 8, font: "500 17px/1.25 " + SG }}>{sUeberschrift(o)}</div>
+                  <div style={{ marginTop: 4, font: "400 14.5px/1.4 " + SG, color: "rgba(247,245,241,0.84)" }}>{sFakten(o)}</div>
+                  {mob && <a href={sLink(o)} onClick={() => signal(o, 2)} style={{ display: "inline-flex", alignItems: "center", height: 44, marginTop: 14, padding: "0 20px", borderRadius: 999, background: "var(--paper)", color: "var(--ink)", textDecoration: "none", font: "500 15px " + SG }}>Objekt ansehen</a>}
+                </div>
+                {mob && i === idx && (
+                  <div style={{ position: "absolute", right: 14, bottom: 26, display: "flex", flexDirection: "column", gap: 12 }}>
+                    <button type="button" aria-label={gemerkt ? "Nicht mehr merken" : "Merken"} aria-pressed={!!gemerkt} onClick={herz} style={rund(gemerkt)}><SIcon d={S_HERZ} fuell={gemerkt} /></button>
+                    <button type="button" aria-label="Weniger davon" onClick={weniger} style={rund(false)}><SIcon d={S_WENIGER} /></button>
+                    <button type="button" aria-label="Link kopieren" onClick={teilen} style={rund(false)}><SIcon d={S_KETTE} /></button>
+                  </div>
+                )}
+              </section>); })}
+            {fertig && (
+              <section style={{ height: "100%", scrollSnapAlign: "start", display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 28px", background: "#0B0A09" }}>
+                <p style={{ margin: 0, font: "500 28px/1.1 " + SG, letterSpacing: "-0.02em" }}>{pool.length ? "Das waren alle " + pool.length + "." : "Kein Objekt passt zu diesen Filtern."}</p>
+                <p style={{ margin: "12px 0 22px", font: "400 15.5px/1.6 " + SG, color: hell }}>{pool.length ? "Neue Objekte erscheinen hier zuerst. Du kannst von vorn beginnen oder die Filter öffnen." : "Lockere einen Filter, dann geht es weiter."}</p>
+                <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                  {pool.length > 0 && <button type="button" onClick={() => { profil.current.gesehen = {}; sProfilSpeichern(profil.current); start(); }} style={{ height: 44, padding: "0 20px", border: 0, borderRadius: 999, background: "var(--paper)", color: "var(--ink)", cursor: "pointer", font: "500 15px " + SG }}>Von vorn</button>}
+                  <button type="button" onClick={oeffneFilter} style={{ height: 44, padding: "0 20px", borderRadius: 999, border: "1px solid rgba(247,245,241,0.4)", background: "none", color: "var(--text-inverse)", cursor: "pointer", font: "500 15px " + SG }}>Filter öffnen</button>
+                </div>
+              </section>
+            )}
+          </div>
+        </div>
+
+        {!mob && (
+          <aside style={{ alignSelf: "center", minWidth: 0 }}>
+            {aktiv ? (
+              <React.Fragment>
+                <div style={{ font: "500 clamp(28px, 2.6vw, 40px)/1.02 " + SG, letterSpacing: "-0.03em", whiteSpace: "nowrap" }}>{aktiv.projekt && aktiv.preis ? "ab " : ""}{sEur(aktiv.preis)}</div>
+                {aktiv.preis && aktiv.qm && !aktiv.projekt && <div style={{ marginTop: 6, font: "400 14.5px " + SG, color: hell }}>€ {sZahl(aktiv.preis / aktiv.qm)} pro m²</div>}
+                <div style={{ marginTop: 18, font: "500 19px/1.25 " + SG }}>{sUeberschrift(aktiv)}</div>
+                <div style={{ marginTop: 4, font: "400 15px/1.5 " + SG, color: hell }}>{sFakten(aktiv)}</div>
+                <p className="s-klemm2" style={{ margin: "12px 0 0", font: "400 14px/1.5 " + SG, color: hell }}>{aktiv.t}</p>
+                {aktiv.m.length > 0 && <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 16 }}>{aktiv.m.map((m) => <span key={m} style={{ height: 30, padding: "0 12px", borderRadius: 999, display: "inline-flex", alignItems: "center", boxShadow: "inset 0 0 0 1px rgba(247,245,241,0.3)", font: "500 13px " + SG }}>{m}</span>)}</div>}
+                <div style={{ display: "flex", gap: 10, marginTop: 24 }}>
+                  <button type="button" aria-label={gemerkt ? "Nicht mehr merken" : "Merken"} title="Merken, mehr davon" aria-pressed={!!gemerkt} onClick={herz} style={rund(gemerkt)}><SIcon d={S_HERZ} fuell={gemerkt} /></button>
+                  <button type="button" aria-label="Weniger davon" title="Weniger davon" onClick={weniger} style={rund(false)}><SIcon d={S_WENIGER} /></button>
+                  <button type="button" aria-label="Link kopieren" title="Link kopieren" onClick={teilen} style={rund(false)}><SIcon d={S_KETTE} /></button>
+                </div>
+                <div style={{ marginTop: 18 }}><SBtn variant="signal" size="lg" knob onClick={() => { signal(aktiv, 2); window.open(sLink(aktiv), "_blank"); }}>Objekt ansehen</SBtn></div>
+                <div style={{ display: "flex", gap: 8, marginTop: 30 }}>
+                  <button type="button" aria-label="Vorheriges Objekt" onClick={() => geh(-1)} disabled={idx === 0} style={{ ...rund(false), opacity: idx === 0 ? 0.35 : 1, font: "17px " + SG }}>↑</button>
+                  <button type="button" aria-label="Nächstes Objekt" onClick={() => geh(1)} style={{ ...rund(false), font: "17px " + SG }}>↓</button>
+                  <span style={{ alignSelf: "center", marginLeft: 6, font: "400 13.5px " + SG, color: hell }}>oder Pfeiltasten</span>
+                </div>
+              </React.Fragment>
+            ) : null}
+          </aside>
+        )}
+      </div>
+      {meldung && <div role="status" style={{ position: "absolute", left: "50%", bottom: mob ? 96 : 34, transform: "translateX(-50%)", padding: "13px 20px", borderRadius: 999, background: "var(--paper)", color: "var(--ink)", font: "500 14.5px " + SG, whiteSpace: "nowrap", animation: S_RUHIG ? "none" : `sAuf 220ms ${S_KURVE} both` }}>{meldung}</div>}
+    </div>
+  );
+}
+
+/* ---------- Seite ---------- */
 function SucheNeu() {
   const mob = sMob();
-  const [f, setFroh] = React.useState(sLiesAdresse);
-  const setF = (g) => setFroh(g);
+  const [f, setF] = React.useState(sLiesAdresse);
   React.useEffect(() => { sSchreibAdresse(f); }, [f]);
+  const ansicht = f.ansicht;
+  const vorFeed = React.useRef(f.ansicht === "feed" ? "karte" : f.ansicht);
+  const setAnsicht = (a) => { if (a !== "feed") vorFeed.current = a; setF((x) => ({ ...x, ansicht: a })); };
   const [feld, setFeld] = React.useState(null);
   const [alle, setAlle] = React.useState(false);
   const [an, setAn] = React.useState(null);
-  const [karteMob, setKarteMob] = React.useState(false);
   const [hinweis, setHinweis] = React.useState("");
-  const leiste = React.useRef(null);
-  const [haftet, setHaftet] = React.useState(false);
-  const [leisteH, setLeisteH] = React.useState(170);
-  React.useEffect(() => {
-    const el = leiste.current; if (!el) return;
-    const mess = () => { setLeisteH(el.offsetHeight); setHaftet(el.getBoundingClientRect().top <= (mob ? 71 : 83) && scrollY > 40); };
-    mess(); addEventListener("scroll", mess, { passive: true }); addEventListener("resize", mess);
-    return () => { removeEventListener("scroll", mess); removeEventListener("resize", mess); };
-  }, [mob]);
+  const [weite, setWeite] = React.useState(() => window.innerWidth);
+  React.useEffect(() => { const on = () => setWeite(window.innerWidth); addEventListener("resize", on); return () => removeEventListener("resize", on); }, []);
+  const eng = mob || weite < 1040;
   const treffer = React.useMemo(() => sSortiert(SD.filter((o) => sPasst(o, f)), f.sort), [f]);
   const n = useZahlLauf(treffer.length);
-  const zahlFilter = (f.p ? 1 : 0) + (f.qm ? 1 : 0) + (f.zi ? 1 : 0) + f.art.length + f.bez.length + f.m.length + f.bau.length;
+  const zahlMehr = (f.qm ? 1 : 0) + (f.zi ? 1 : 0) + f.bez.length + f.m.length + f.bau.length;
+  const zahlFilter = zahlMehr + (f.p ? 1 : 0) + f.art.length;
+
+  /* Leiste haftet oben. Beim Scrollen nach unten gleitet die Navigation weg, die Leiste rueckt ganz nach oben:
+     dann steht nur noch eine Ebene im Bild. Beim Scrollen nach oben kommt die Navigation zurueck. Ueber der haftenden
+     Leiste liegt eine deckende Flaeche, damit dahinter keine Objekte durchscheinen. */
+  const NAVH = mob ? 78 : 80;
+  const waechter = React.useRef(null), band = React.useRef(null);
+  const [haftet, setHaftet] = React.useState(false);
+  const [navDa, setNavDa] = React.useState(true);
+  const [bandH, setBandH] = React.useState(88);
+  React.useEffect(() => {
+    let letzt = window.scrollY, raf = 0, da = true;
+    const lauf = () => {
+      raf = 0; const w = waechter.current, b = band.current; if (!w || !b) return;
+      const y = window.scrollY, natur = w.getBoundingClientRect().bottom;
+      if (natur > NAVH) da = true; else if (Math.abs(y - letzt) > 6) da = y < letzt;
+      if (Math.abs(y - letzt) > 6) letzt = y;
+      setNavDa(da); setHaftet(natur <= (da ? NAVH : 0) + 1); setBandH(b.offsetHeight);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(lauf); };
+    lauf(); addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
+    return () => { removeEventListener("scroll", on); removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); document.documentElement.classList.remove("u-nav-weg"); };
+  }, [mob]);
+  React.useEffect(() => { document.documentElement.classList.toggle("u-nav-weg", !navDa && ansicht !== "feed"); }, [navDa, ansicht]);
+  const oben = (navDa ? NAVH : 0) + bandH;
 
   /* Karten gleiten beim Filtern an ihren neuen Platz (Objektkonstanz) */
   const liste = React.useRef(null), alt = React.useRef({});
   React.useLayoutEffect(() => {
-    const box = liste.current; if (!box) return;
+    const box = liste.current; if (!box) { alt.current = {}; return; }
     const b0 = box.getBoundingClientRect(); const neu = {}; const hatte = Object.keys(alt.current).length > 0;
     box.querySelectorAll("[data-sflip]").forEach((el) => {
       const r = el.getBoundingClientRect(), k = el.getAttribute("data-sflip"); neu[k] = [r.left - b0.left, r.top - b0.top];
@@ -407,11 +801,10 @@ function SucheNeu() {
       else if (hatte) el.animate([{ opacity: 0, transform: "scale(0.96)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: S_KURVE });
     });
     alt.current = neu;
-  }, [treffer.map((o) => o.id).join(",")]);
+  }, [treffer.map((o) => o.id).join(","), ansicht]);
 
-  /* aktive Filter als Chips */
+  /* aktive Filter als Chips (ausser Thema, das steht in derselben Reihe) */
   const chips = [];
-  if (f.k !== "alle") chips.push([S_SCHNELL.find((s) => s[0] === f.k)[1], () => setF({ ...f, k: "alle" })]);
   if (f.q) chips.push(["„" + f.q + "“", () => setF({ ...f, q: "" })]);
   if (f.p) chips.push([sEur(f.p[0]) + " bis " + sEur(f.p[1]), () => setF({ ...f, p: null })]);
   if (f.qm) chips.push([sQm(f.qm[0]) + " bis " + sQm(f.qm[1]), () => setF({ ...f, qm: null })]);
@@ -421,7 +814,6 @@ function SucheNeu() {
   f.m.forEach((m) => chips.push([m, () => setF({ ...f, m: f.m.filter((x) => x !== m) })]));
   f.bau.forEach((b) => chips.push([S_BAU.find((x) => x[0] === b)[1], () => setF({ ...f, bau: f.bau.filter((x) => x !== b) })]));
 
-  /* Leerer Zustand: welcher eine Filter bringt die meisten Treffer zurueck? */
   const vorschlaege = treffer.length ? [] : [
     ["k", f.k !== "alle" && "Ohne „" + (S_SCHNELL.find((s) => s[0] === f.k) || [])[1] + "“", { k: "alle" }], ["q", f.q && "Ohne Suchwort", { q: "" }], ["p", f.p && "Ohne Preisgrenze", { p: null }],
     ["qm", f.qm && "Ohne Flächengrenze", { qm: null }], ["zi", f.zi && "Ohne Zimmerzahl", { zi: 0 }], ["art", f.art.length && "Jede Objektart", { art: [] }],
@@ -429,128 +821,160 @@ function SucheNeu() {
   ].filter((v) => v[1]).map(([k, t, aend]) => [t, sZaehl({ ...f, ...aend }), aend]).filter((v) => v[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3);
 
   const teilen = async () => { try { await navigator.clipboard.writeText(location.href); setHinweis("Link zur Suche kopiert"); } catch (e) { setHinweis("Link: " + location.href); } setTimeout(() => setHinweis(""), 2600); };
-  const sortWahl = (
-    <label style={{ position: "relative", display: "inline-flex", alignItems: "center", height: 44, padding: "0 38px 0 16px", borderRadius: 999, boxShadow: "inset 0 0 0 1px var(--hairline-dark)", background: "var(--surface-raised)", font: "500 14.5px " + SG, color: "var(--ink)", cursor: "pointer", whiteSpace: "nowrap" }}>
-      {!mob && <span className="u-label" style={{ fontSize: 10, color: "var(--text-muted)", marginRight: 8 }}>Sortierung</span>}{S_SORT.find((s) => s[0] === f.sort)[1]}
-      <span aria-hidden="true" style={{ position: "absolute", right: 15, font: "11px " + SG, color: "var(--text-muted)" }}>▾</span>
-      <select value={f.sort} aria-label="Sortierung" onChange={(e) => setF({ ...f, sort: e.target.value })} style={{ position: "absolute", inset: 0, opacity: 0, cursor: "pointer" }}>{S_SORT.map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select>
-    </label>
-  );
-  const bild = (pr) => { const o = SD.find(pr); return o ? o.img : null; };
+  const bild = (pr) => { const o = SD.find(pr); return o ? sBild(o.img, 256) : null; };
   const vorschlagOrte = f.q.length < 1 ? [] : [...new Set(SD.map((o) => o.plz + " " + o.bez))].filter((x) => sNorm(x).includes(sNorm(f.q))).slice(0, 5);
   const artWert = f.art.length ? f.art.join(", ") : "Alle Arten";
   const preisWert = f.p ? sKurz(f.p[0]) + " bis " + sKurz(f.p[1]) : "Jedes Budget";
-
-  return (
-    <section id="suche" data-screen-label="Suche" style={{ background: "var(--paper)", padding: mob ? "104px 0 90px" : "128px 0 120px" }}>
-      <style dangerouslySetInnerHTML={{ __html: SSTIL }} />
-      {/* Kopf: Ueberschrift links, Trefferzahl rechts */}
-      <div style={{ padding: "0 6vw", display: "grid", gridTemplateColumns: mob ? "1fr" : `${sSp(7)} minmax(0, 1fr)`, gap: mob ? 10 : 24, alignItems: "end" }}>
-        <h1 style={{ margin: 0, font: `500 ${mob ? "clamp(38px, 10vw, 52px)" : "clamp(48px, 5.2vw, 88px)"}/0.98 ` + SG, letterSpacing: "-0.035em", color: "var(--ink)" }}>Immobilien in Wien<span style={{ color: "var(--signal)" }}>.</span></h1>
-        <p style={{ margin: 0, maxWidth: 420, font: "400 16.5px/1.6 " + SG, color: "var(--text-muted)" }}>Jedes Objekt wird von einem Menschen aus dem CIRCLE betreut. Filter so fein, wie du willst, und du siehst sofort, wie viele passen.</p>
-      </div>
-
-      {/* Suchleiste: bleibt beim Scrollen oben stehen, mit festem Grund und feiner Linie, sobald sie haftet */}
-      <div ref={leiste} style={{ position: "sticky", top: mob ? 70 : 82, zIndex: 50, padding: mob ? "22px 6vw 12px" : "36px 6vw 14px", background: "var(--paper)", boxShadow: haftet ? "0 1px 0 var(--hairline-dark), 0 12px 24px -18px rgba(11,10,9,0.25)" : "none", transition: "box-shadow var(--dur-fast) var(--ease-unio)" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: mob ? 8 : 4, padding: mob ? 6 : 6, borderRadius: 999, background: mob ? "var(--surface-raised)" : "var(--paper-2)", boxShadow: "inset 0 0 0 1px var(--hairline-dark), 0 10px 30px rgba(11,10,9,0.06)", maxWidth: mob ? "none" : sSp(9) }}>
-          {/* Wo: freies Feld mit Vorschlaegen */}
-          <div style={{ position: "relative", flex: mob ? "1 1 auto" : "1.5 1 0", minWidth: 0 }}>
-            <label style={{ display: "block", height: mob ? 52 : 64, padding: mob ? "8px 18px" : "13px 22px", borderRadius: 999, background: feld === "wo" ? "var(--surface-raised)" : "transparent", boxShadow: feld === "wo" ? "0 6px 22px rgba(11,10,9,0.12)" : "none", cursor: "text", boxSizing: "border-box" }}>
-              <span className="u-label" style={{ display: "block", fontSize: 10, color: "var(--text-muted)" }}>Wo</span>
-              <input value={f.q} onFocus={() => setFeld("wo")} onBlur={() => setTimeout(() => setFeld((x) => (x === "wo" ? null : x)), 150)} onChange={(e) => setF({ ...f, q: e.target.value })} placeholder="Bezirk, Lage oder Stichwort" aria-label="Wo suchst du?"
-                style={{ display: "block", width: "100%", marginTop: 3, border: 0, outline: "none", background: "none", padding: 0, font: "500 15.5px " + SG, color: "var(--ink)" }} />
-            </label>
-            {feld === "wo" && vorschlagOrte.length > 0 && (
-              <div style={{ position: "absolute", top: "calc(100% + 12px)", left: 0, zIndex: 60, width: 360, maxWidth: "88vw", padding: 10, borderRadius: 22, background: "var(--surface-raised)", boxShadow: "0 0 0 1px var(--hairline-dark), 0 24px 60px rgba(11,10,9,0.18)", animation: S_RUHIG ? "none" : `sAuf 200ms ${S_KURVE} both` }}>
-                {vorschlagOrte.map((x) => { const plz = x.slice(0, 4); const anz = SD.filter((o) => o.plz === plz).length; return (
-                  <button key={x} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { setF({ ...f, q: "", bez: f.bez.includes(plz) ? f.bez : f.bez.concat(plz) }); setFeld(null); }} style={{ display: "flex", width: "100%", alignItems: "center", justifyContent: "space-between", gap: 12, height: 48, padding: "0 14px", border: 0, borderRadius: 14, background: "none", cursor: "pointer", font: "500 15px " + SG, color: "var(--ink)", textAlign: "left" }}>
-                    <span>{x}</span><SAnzahl n={anz + (anz === 1 ? " Objekt" : " Objekte")} />
-                  </button>); })}
-              </div>
-            )}
-          </div>
-          {!mob && <span aria-hidden="true" style={{ width: 1, height: 30, background: "var(--hairline-dark)" }}></span>}
-          {!mob && <SFeld titel="Objektart" wert={artWert} offen={feld === "art"} setOffen={(o) => setFeld(o ? "art" : null)}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-              {S_ARTEN.filter((a) => SD.some((o) => sArtVon(o).includes(a))).map((a) => { const gew = f.art.includes(a); const anz = sZaehl({ ...f, art: [a] }, null); return (
-                <button key={a} type="button" aria-pressed={gew} disabled={!gew && anz === 0} onClick={() => setF({ ...f, art: gew ? f.art.filter((x) => x !== a) : f.art.concat(a) })}
-                  style={{ display: "flex", alignItems: "center", gap: 12, height: 60, padding: "0 10px 0 6px", borderRadius: 16, border: 0, cursor: "pointer", background: gew ? "var(--ink)" : "var(--paper)", color: gew ? "var(--paper)" : "var(--ink)", opacity: !gew && anz === 0 ? 0.38 : 1, boxShadow: gew ? "none" : "inset 0 0 0 1px var(--hairline-dark)", textAlign: "left" }}>
-                  <span style={{ width: 48, height: 48, flex: "none", borderRadius: 12, overflow: "hidden", background: "var(--paper-2)" }}>{bild((o) => sArtVon(o).includes(a)) && <img src={bild((o) => sArtVon(o).includes(a))} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />}</span>
-                  <span style={{ minWidth: 0, flex: 1 }}><span style={{ display: "block", font: "500 14.5px " + SG }}>{a}</span><SAnzahl n={anz + " Treffer"} an={gew} /></span>
-                </button>); })}
-            </div>
-          </SFeld>}
-          {!mob && <span aria-hidden="true" style={{ width: 1, height: 30, background: "var(--hairline-dark)" }}></span>}
-          {!mob && <SFeld titel="Budget" wert={preisWert} breit ende offen={feld === "preis"} setOffen={(o) => setFeld(o ? "preis" : null)}>
-            <div style={{ font: "500 17px " + SG, color: "var(--ink)", marginBottom: 6 }}>Preis</div>
-            <div style={{ font: "400 14px " + SG, color: "var(--text-muted)", marginBottom: 12 }}>Die Balken zeigen, wo die passenden Objekte liegen.</div>
-            <SVerteilung werte={SD.filter((o) => sPasst(o, f, "p") && o.preis != null).map((o) => o.preis)} min={P_MIN} max={P_MAX} wert={f.p} setze={(p) => setF({ ...f, p })} format={sEur} lies={sLiesBetrag} einheit="Preis" />
-          </SFeld>}
-          <button type="button" onClick={() => setAlle(true)} aria-label={"Alle Filter" + (zahlFilter ? ", " + zahlFilter + " aktiv" : "")} style={{ position: "relative", flex: "none", display: "inline-flex", alignItems: "center", gap: 10, height: mob ? 52 : 56, padding: mob ? "0 18px" : "0 22px", marginLeft: mob ? 0 : 4, border: 0, borderRadius: 999, background: "var(--ink)", color: "var(--paper)", cursor: "pointer", font: "500 15px " + SG }}>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M2 5h8M14 5h2M2 13h2M8 13h8" /><circle cx="12" cy="5" r="2" /><circle cx="6" cy="13" r="2" /></svg>
-            {mob ? "" : "Filter"}
-            {zahlFilter > 0 && <span style={{ minWidth: 22, height: 22, padding: "0 6px", borderRadius: 999, background: "var(--signal)", color: "var(--ink)", display: "inline-grid", placeItems: "center", font: "500 12px " + SG }}>{zahlFilter}</span>}
-          </button>
-        </div>
-
-        {/* Schnellfilter mit Bild und Zahl */}
-        <div className="s-reihe" role="tablist" aria-label="Schnellfilter" style={{ display: "flex", gap: 8, overflowX: "auto", margin: mob ? "12px -6vw 0" : "14px 0 0", padding: mob ? "2px 6vw" : "2px 0" }}>
-          {S_SCHNELL.map(([k, t, pr]) => { const gew = f.k === k; const anz = sZaehl({ ...f, k }, null); const b = k === "alle" ? null : bild(pr); if (!gew && anz === 0 && k !== "alle") return null; return (
-            <button key={k} type="button" role="tab" aria-selected={gew} onClick={() => setF({ ...f, k })} style={{ ...sChip(gew, false), flex: "none", padding: b ? "0 16px 0 5px" : "0 16px" }}>
-              {b && <img src={b} alt="" style={{ width: 34, height: 34, borderRadius: "50%", objectFit: "cover", flex: "none" }} />}{t}<SAnzahl n={anz} an={gew} />
+  const filterIcon = <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M2 5h8M14 5h2M2 13h2M8 13h8" /><circle cx="12" cy="5" r="2" /><circle cx="6" cy="13" r="2" /></svg>;
+  const leisteStil = { position: "relative", height: mob ? 56 : 64, borderRadius: 16, background: "var(--surface-raised)", boxShadow: "inset 0 0 0 1px var(--hairline-dark), 0 8px 30px rgba(11,10,9,0.06)" };
+  const woFeld = (
+    <div style={{ position: "relative", minWidth: 0 }}>
+      <label className="s-seg" style={{ display: "block", height: mob ? 44 : 52, margin: "6px 0 6px 6px", padding: mob ? "5px 12px" : "9px 14px", borderRadius: 12, cursor: "text", boxSizing: "border-box" }}>
+        <span className="u-label" style={{ display: "block", fontSize: 10, color: "var(--text-muted)" }}>Wo</span>
+        <input className="u-suchfeld" value={f.q} onFocus={() => setFeld("wo")} onBlur={() => setTimeout(() => setFeld((x) => (x === "wo" ? null : x)), 150)} onChange={(e) => setF({ ...f, q: e.target.value })} placeholder="Bezirk, Lage oder Stichwort" aria-label="Wo suchst du?"
+          style={{ display: "block", width: "100%", marginTop: mob ? 1 : 3, border: 0, outline: "none", background: "none", padding: 0, font: "500 15px " + SG, color: "var(--ink)" }} />
+      </label>
+      {feld === "wo" && vorschlagOrte.length > 0 && (
+        <div style={{ position: "absolute", top: "calc(100% + 10px)", left: 0, zIndex: 60, width: 360, maxWidth: "88vw", padding: 10, borderRadius: 20, background: "var(--surface-raised)", boxShadow: "0 0 0 1px var(--hairline-dark), 0 24px 60px rgba(11,10,9,0.18)", animation: S_RUHIG ? "none" : `sAuf 200ms ${S_KURVE} both` }}>
+          {vorschlagOrte.map((x) => { const plz = x.slice(0, 4); const anz = SD.filter((o) => o.plz === plz).length; return (
+            <button key={x} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { setF({ ...f, q: "", bez: f.bez.includes(plz) ? f.bez : f.bez.concat(plz) }); setFeld(null); }} style={{ display: "flex", width: "100%", alignItems: "center", justifyContent: "space-between", gap: 12, height: 48, padding: "0 14px", border: 0, borderRadius: 12, background: "none", cursor: "pointer", font: "500 15px " + SG, color: "var(--ink)", textAlign: "left" }}>
+              <span>{x}</span><SAnzahl n={anz + (anz === 1 ? " Objekt" : " Objekte")} />
             </button>); })}
         </div>
+      )}
+    </div>
+  );
+  const sortWahl = (
+    <label style={{ position: "relative", flex: "none", display: "inline-flex", alignItems: "center", height: 40, padding: "0 36px 0 14px", borderRadius: 999, boxShadow: "inset 0 0 0 1px var(--hairline-dark)", background: "var(--surface-raised)", font: "500 14.5px " + SG, color: "var(--ink)", cursor: "pointer", whiteSpace: "nowrap" }}>
+      {S_SORT.find((s) => s[0] === f.sort)[1]}
+      <span aria-hidden="true" style={{ position: "absolute", right: 14, font: "11px " + SG, color: "var(--text-muted)" }}>▾</span>
+      <select value={f.sort} aria-label="Sortierung" onChange={(e) => setF({ ...f, sort: e.target.value })} style={{ position: "absolute", inset: 0, opacity: 0, cursor: "pointer" }}>{S_SORT.map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select>
+    </label>
+  );
+  const themen = (
+    <div className="s-reihe" style={{ flex: "1 1 0", minWidth: 0, display: "flex", gap: 8, overflowX: "auto", padding: "2px 0", WebkitMaskImage: "linear-gradient(90deg, #000 calc(100% - 48px), transparent)", maskImage: "linear-gradient(90deg, #000 calc(100% - 48px), transparent)" }}>
+      {chips.map(([t, weg]) => (
+        <button key={t} type="button" onClick={weg} aria-label={t + " entfernen"} style={{ ...sChip(true, false, 40), flex: "none", padding: "0 8px 0 14px", font: "500 14px " + SG }}>
+          {t}<span aria-hidden="true" style={{ display: "inline-grid", placeItems: "center", width: 22, height: 22, borderRadius: "50%", background: "rgba(247,245,241,0.18)", font: "11px " + SG }}>✕</span>
+        </button>
+      ))}
+      {chips.length > 1 && <button type="button" onClick={() => setF(sLeeren(f))} style={{ flex: "none", height: 40, border: 0, background: "none", cursor: "pointer", font: "500 14px " + SG, color: "var(--signal-deep)", padding: "0 8px", whiteSpace: "nowrap" }}>Alle entfernen</button>}
+      {S_SCHNELL.filter(([k]) => k !== "alle").map(([k, t, pr]) => { const gew = f.k === k; const anz = sZaehl({ ...f, k }, null); const b = bild(pr); if (!gew && anz === 0) return null; return (
+        <button key={k} type="button" aria-pressed={gew} onClick={() => setF({ ...f, k: gew ? "alle" : k })} style={{ ...sChip(gew, false, 40), flex: "none", padding: b ? "0 14px 0 4px" : "0 14px", font: "500 14px " + SG }}>
+          {b && <img src={b} alt="" style={{ width: 32, height: 32, borderRadius: "50%", objectFit: "cover", flex: "none" }} />}{t}<SAnzahl n={anz} an={gew} />
+        </button>); })}
+      <span aria-hidden="true" style={{ flex: "none", width: 40 }}></span>
+    </div>
+  );
+  const leer = (
+    <div style={{ gridColumn: "1 / -1", padding: mob ? "28px 24px" : "40px", borderRadius: 20, background: "var(--surface-raised)", boxShadow: "inset 0 0 0 1px var(--hairline-dark)" }}>
+      <div style={{ font: "500 26px/1.15 " + SG, letterSpacing: "-0.02em", color: "var(--ink)" }}>Kein Objekt passt zu dieser Suche.</div>
+      <p style={{ margin: "10px 0 20px", maxWidth: 460, font: "400 16px/1.6 " + SG, color: "var(--text-muted)" }}>Ein Filter weniger, und es sieht anders aus:</p>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        {vorschlaege.map(([t, anz, aend]) => <button key={t} type="button" onClick={() => setF({ ...f, ...aend })} style={sChip(false, false, 40)}>{t}<SAnzahl n={anz} /></button>)}
+        <button type="button" onClick={() => location.assign("kontakt.html")} style={sChip(false, false, 40)}>Suche beschreiben</button>
+      </div>
+    </div>
+  );
+
+  return (
+    <section id="suche" data-screen-label="Suche" style={{ background: "var(--paper)", padding: mob ? "124px 0 120px" : "176px 0 140px" }}>
+      <style dangerouslySetInnerHTML={{ __html: SSTIL }} />
+      <SStruktur treffer={treffer} />
+      {/* Kopf */}
+      <div style={{ padding: "0 6vw", display: "grid", gridTemplateColumns: mob ? "1fr" : `${sSp(7)} minmax(0, 1fr)`, gap: mob ? 12 : 24, alignItems: "end" }}>
+        <h1 style={{ margin: 0, font: `500 ${mob ? "clamp(40px, 11vw, 54px)" : "clamp(52px, 5.6vw, 96px)"}/0.98 ` + SG, letterSpacing: "-0.035em", color: "var(--ink)" }}>Immobilien<span style={{ color: "var(--signal)" }}>.</span></h1>
+        <p style={{ margin: 0, maxWidth: 420, font: "400 16.5px/1.6 " + SG, color: "var(--text-muted)" }}>Jedes Objekt wird von einem Menschen aus dem CIRCLE betreut. Such auf der Karte, in der Liste oder im Feed, der mitlernt.</p>
       </div>
 
-      {/* Zeile mit Trefferzahl, aktiven Filtern, Sortierung */}
-      <div style={{ padding: "6px 6vw 0", display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", minHeight: 52 }}>
-        <span style={{ font: "500 17px " + SG, color: "var(--ink)", marginRight: 6, whiteSpace: "nowrap" }}><span style={{ display: "inline-block", minWidth: "2ch", textAlign: "right" }}>{n}</span> {treffer.length === 1 ? "Objekt" : "Objekte"}</span>
-        {chips.map(([t, weg]) => (
-          <button key={t} type="button" onClick={weg} aria-label={t + " entfernen"} style={{ ...sChip(false, false), height: 38, padding: "0 10px 0 14px", font: "500 14px " + SG }}>
-            {t}<span aria-hidden="true" style={{ display: "inline-grid", placeItems: "center", width: 20, height: 20, borderRadius: "50%", background: "var(--paper-2)", font: "11px " + SG }}>✕</span>
-          </button>
-        ))}
-        {chips.length > 1 && <button type="button" onClick={() => setF({ ...LEER, sort: f.sort })} style={{ height: 38, border: 0, background: "none", cursor: "pointer", font: "500 14px " + SG, color: "var(--signal-deep)", padding: "0 6px" }}>Alle entfernen</button>}
-        <span style={{ marginLeft: "auto", display: "flex", gap: 8, alignItems: "center", flexWrap: "nowrap", maxWidth: "100%" }}>
-          <button type="button" onClick={teilen} aria-label="Suche teilen" style={{ ...sChip(false, false), height: 44, padding: mob ? "0 13px" : "0 16px" }}>
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.6 2.6 0 0 1 3.7 3.7L10.7 8.2M9 11.5l-1.2 1.2a2.6 2.6 0 0 1-3.7-3.7L5.3 7.8" /></svg>{mob ? "" : "Suche teilen"}</button>
-          {sortWahl}
-        </span>
-      </div>
-      {hinweis && <div role="status" style={{ position: "fixed", left: "50%", bottom: 28, transform: "translateX(-50%)", zIndex: 130, padding: "14px 22px", borderRadius: 999, background: "var(--ink)", color: "var(--paper)", font: "500 15px " + SG, animation: S_RUHIG ? "none" : `sAuf 220ms ${S_KURVE} both` }}>{hinweis}</div>}
-
-      {/* Liste und Karte */}
-      <div style={{ padding: "18px 6vw 0", display: "grid", gridTemplateColumns: mob ? "1fr" : `${sSp(7)} minmax(0, 1fr)`, gap: 24, alignItems: "start" }}>
-        <div ref={liste} style={{ display: mob && karteMob ? "none" : "grid", gridTemplateColumns: mob ? "1fr" : "repeat(2, minmax(0, 1fr))", gap: mob ? 28 : "36px 24px" }}>
-          {treffer.map((o, i) => (
-            <React.Fragment key={o.id}>
-              <SKarte o={o} an={an === o.id} setAn={setAn} />
-              {i === 3 && treffer.length > 6 && <div data-sflip="stoerer-a" style={{ gridColumn: mob ? "auto" : "span 2" }}><SStoerBreit /></div>}
-              {i === 8 && treffer.length > 11 && <div data-sflip="stoerer-b"><SStoerKarte /></div>}
-            </React.Fragment>
-          ))}
-          {treffer.length === 0 && (
-            <div style={{ gridColumn: mob ? "auto" : "span 2", padding: mob ? "28px 24px" : "40px", borderRadius: 24, background: "var(--surface-raised)", boxShadow: "inset 0 0 0 1px var(--hairline-dark)" }}>
-              <div style={{ font: "500 26px/1.15 " + SG, letterSpacing: "-0.02em", color: "var(--ink)" }}>Kein Objekt passt zu dieser Suche.</div>
-              <p style={{ margin: "10px 0 20px", maxWidth: 460, font: "400 16px/1.6 " + SG, color: "var(--text-muted)" }}>Ein Filter weniger, und es sieht anders aus:</p>
-              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                {vorschlaege.map(([t, anz, aend]) => <button key={t} type="button" onClick={() => setF({ ...f, ...aend })} style={sChip(false, false)}>{t}<SAnzahl n={anz} /></button>)}
-                <SBtn variant="ghost" onClick={() => location.assign("kontakt.html")}>Suche beschreiben</SBtn>
+      {/* Filterleiste: eine Ebene, auf dem Raster */}
+      <div ref={waechter} aria-hidden="true" style={{ height: mob ? 28 : 60 }}></div>
+      <div ref={band} style={{ position: "sticky", top: navDa ? NAVH : 0, zIndex: 50, padding: mob ? "8px 6vw" : "12px 6vw", background: "var(--paper)", boxShadow: haftet ? "0 1px 0 var(--hairline-dark)" : "none", transition: `top 380ms ${S_KURVE}, box-shadow 200ms ease` }}>
+        {haftet && <div aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: "100%", height: 160, background: "var(--paper)" }}></div>}
+        {eng ? (
+          <div style={{ ...leisteStil, display: "grid", gridTemplateColumns: mob ? "minmax(0, 1fr) auto" : "minmax(0, 1fr) auto auto", alignItems: "center", columnGap: 8, paddingRight: 6 }}>
+            {woFeld}
+            <button type="button" onClick={() => setAlle(true)} aria-label={"Alle Filter" + (zahlFilter ? ", " + zahlFilter + " aktiv" : "")} style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 44, padding: "0 14px", border: 0, borderRadius: 12, background: "var(--ink)", color: "var(--paper)", cursor: "pointer", font: "500 14.5px " + SG }}>
+              {filterIcon}{!mob && "Filter"}{zahlFilter > 0 && <span style={{ minWidth: 20, height: 20, padding: "0 5px", borderRadius: 999, background: "var(--signal)", color: "var(--ink)", display: "inline-grid", placeItems: "center", font: "500 12px " + SG }}>{zahlFilter}</span>}
+            </button>
+            {!mob && <SAnsichtWahl wert={ansicht} setze={setAnsicht} text={false} hoehe={44} />}
+          </div>
+        ) : (
+          <div style={{ ...leisteStil, display: "grid", gridTemplateColumns: `${sSp(3)} ${sSp(2)} ${sSp(2)} ${sSp(2)} minmax(0, 1fr)`, columnGap: 24 }}>
+            {[3, 5, 7, 9].map((k) => <span key={k} aria-hidden="true" style={{ position: "absolute", top: 16, bottom: 16, left: `calc(${sSp(k)} + 12px)`, width: 1, background: "var(--hairline-dark)" }}></span>)}
+            {woFeld}
+            <SFeld titel="Objektart" wert={artWert} aktiv={f.art.length > 0} offen={feld === "art"} setOffen={(o) => setFeld(o ? "art" : null)}>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                {S_ARTEN.filter((a) => SD.some((o) => sArtVon(o).includes(a))).map((a) => { const gew = f.art.includes(a); const anz = sZaehl({ ...f, art: [a] }, null); const b = bild((o) => sArtVon(o).includes(a)); return (
+                  <button key={a} type="button" aria-pressed={gew} disabled={!gew && anz === 0} onClick={() => setF({ ...f, art: gew ? f.art.filter((x) => x !== a) : f.art.concat(a) })}
+                    style={{ display: "flex", alignItems: "center", gap: 12, height: 60, padding: "0 10px 0 6px", borderRadius: 12, border: 0, cursor: "pointer", background: gew ? "var(--ink)" : "var(--paper)", color: gew ? "var(--paper)" : "var(--ink)", opacity: !gew && anz === 0 ? 0.38 : 1, boxShadow: gew ? "none" : "inset 0 0 0 1px var(--hairline-dark)", textAlign: "left" }}>
+                    <span style={{ width: 48, height: 48, flex: "none", borderRadius: 8, overflow: "hidden", background: "var(--paper-2)" }}>{b && <img src={b} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />}</span>
+                    <span style={{ minWidth: 0, flex: 1 }}><span style={{ display: "block", font: "500 14.5px " + SG }}>{a}</span><SAnzahl n={anz + " Treffer"} an={gew} /></span>
+                  </button>); })}
               </div>
+            </SFeld>
+            <SFeld titel="Budget" wert={preisWert} aktiv={!!f.p} breite={420} offen={feld === "preis"} setOffen={(o) => setFeld(o ? "preis" : null)}>
+              <div style={{ font: "500 17px " + SG, color: "var(--ink)", marginBottom: 6 }}>Preis</div>
+              <div style={{ font: "400 14px " + SG, color: "var(--text-muted)", marginBottom: 12 }}>Die Balken zeigen, wo die passenden Objekte liegen.</div>
+              <SVerteilung werte={SD.filter((o) => sPasst(o, f, "p") && o.preis != null).map((o) => o.preis)} min={P_MIN} max={P_MAX} wert={f.p} setze={(p) => setF({ ...f, p })} format={sEur} lies={sLiesBetrag} einheit="Preis" />
+            </SFeld>
+            <div style={{ position: "relative", minWidth: 0 }}>
+              <button type="button" className="s-seg" onClick={() => setAlle(true)} aria-label={"Alle Filter" + (zahlMehr ? ", " + zahlMehr + " aktiv" : "")} style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", height: 52, margin: "6px 0", padding: "0 16px", border: 0, borderRadius: 12, cursor: "pointer", textAlign: "left", color: "var(--ink)" }}>
+                <span style={{ minWidth: 0, flex: 1 }}>
+                  <span className="u-label" style={{ display: "block", fontSize: 10, color: "var(--text-muted)" }}>Mehr Filter</span>
+                  <span style={{ display: "block", marginTop: 4, font: "500 15px " + SG, color: zahlMehr ? "var(--ink)" : "var(--text-muted)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{zahlMehr ? zahlMehr + " aktiv" : "Zimmer, Fläche, Bezirk"}</span>
+                </span>
+                {filterIcon}
+              </button>
             </div>
-          )}
-        </div>
-        <div style={{ display: mob && !karteMob ? "none" : "block", position: mob ? "relative" : "sticky", top: mob ? "auto" : 82 + leisteH + 12, height: mob ? "70svh" : `calc(100svh - ${82 + leisteH + 36}px)`, minHeight: 420, borderRadius: 24, overflow: "hidden", background: "var(--paper-2)", boxShadow: "inset 0 0 0 1px var(--hairline-dark)" }}>
-          <SKarteWien liste={treffer} an={an} setAn={setAn} sichtbar={!mob || karteMob} />
-        </div>
+            <div style={{ minWidth: 0, padding: "6px 6px 6px 0" }}><SAnsichtWahl wert={ansicht} setze={setAnsicht} text={weite >= 1240} /></div>
+          </div>
+        )}
       </div>
-      <div style={{ padding: "40px 6vw 0" }}>
+
+      {/* Eine ruhige Zeile: Zahl, Themen und aktive Filter, Sortierung */}
+      <div style={{ padding: "0 6vw", marginTop: mob ? 14 : 20, display: "flex", alignItems: "center", gap: mob ? 10 : 16, flexWrap: mob ? "wrap" : "nowrap", minHeight: 44 }}>
+        <span style={{ flex: "none", font: "500 17px " + SG, color: "var(--ink)", whiteSpace: "nowrap" }}><span style={{ display: "inline-block", minWidth: "2ch", textAlign: "right" }}>{n}</span> {treffer.length === 1 ? "Objekt" : "Objekte"}</span>
+        {!mob && themen}
+        {mob && <span style={{ flex: 1 }}></span>}
+        <button type="button" onClick={teilen} aria-label="Suche teilen" title="Suche teilen" style={{ ...sChip(false, false, 40), flex: "none", width: 40, padding: 0, justifyContent: "center" }}><SIcon d={S_KETTE} /></button>
+        {sortWahl}
+        {mob && <div style={{ flex: "none", width: "100vw", minWidth: 0, margin: "0 -6vw", padding: "0 6vw", boxSizing: "border-box", display: "flex", overflow: "hidden" }}>{themen}</div>}
+      </div>
+      {hinweis && <div role="status" style={{ position: "fixed", left: "50%", bottom: 28, transform: "translateX(-50%)", zIndex: 130, padding: "14px 22px", borderRadius: 999, background: "var(--ink)", color: "var(--paper)", font: "500 15px " + SG, whiteSpace: "nowrap", animation: S_RUHIG ? "none" : `sAuf 220ms ${S_KURVE} both` }}>{hinweis}</div>}
+
+      {/* Ansicht Karte: Kacheln links, Lagekarte rechts */}
+      {ansicht !== "liste" && (
+        <div style={{ padding: mob ? "24px 6vw 0" : "40px 6vw 0", display: "grid", gridTemplateColumns: mob ? "1fr" : `${sSp(7)} minmax(0, 1fr)`, gap: 24, alignItems: "start" }}>
+          <div ref={liste} style={{ order: mob ? 2 : 1, display: "grid", gridTemplateColumns: mob ? "1fr" : "repeat(2, minmax(0, 1fr))", gap: mob ? 32 : "48px 24px" }}>
+            {treffer.map((o, i) => (
+              <React.Fragment key={o.id}>
+                <SKarte o={o} an={an === o.id} setAn={setAn} />
+                {i === 3 && treffer.length > 6 && <div data-sflip="stoerer-a" style={{ gridColumn: mob ? "auto" : "span 2" }}><SStoerBreit /></div>}
+                {i === 8 && treffer.length > 11 && <div data-sflip="stoerer-b"><SStoerKarte /></div>}
+              </React.Fragment>
+            ))}
+            {treffer.length === 0 && leer}
+          </div>
+          <div style={{ order: mob ? 1 : 2, position: mob ? "relative" : "sticky", top: mob ? "auto" : oben + 12, height: mob ? "42svh" : `calc(100svh - ${NAVH + bandH + 36}px)`, minHeight: mob ? 280 : 420, borderRadius: 20, overflow: "hidden", isolation: "isolate", zIndex: 0, background: "var(--paper-2)", boxShadow: "inset 0 0 0 1px var(--hairline-dark)", transition: `top 380ms ${S_KURVE}` }}>
+            <SKarteWien liste={treffer} an={an} setAn={setAn} sichtbar={ansicht !== "liste"} />
+          </div>
+        </div>
+      )}
+      {/* Ansicht Liste: strukturiert, ohne Karte */}
+      {ansicht === "liste" && (
+        <div ref={liste} style={{ padding: mob ? "24px 6vw 0" : "40px 6vw 0" }}>
+          {treffer.length ? <SListe treffer={treffer} sort={f.sort} setSort={(s) => setF({ ...f, sort: s })} mob={mob} /> : leer}
+        </div>
+      )}
+      <div style={{ padding: "48px 6vw 0" }}>
         <a href={window.UNIO_SEARCH_URL} className="u-ziel" style={{ font: "500 15px " + SG, color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 4 }}>Alle Objekte in der UNIO App öffnen</a>
       </div>
 
-      {/* Handy: Umschalter Liste und Karte, unten mittig */}
-      {mob && <button type="button" onClick={() => { setKarteMob(!karteMob); window.scrollTo({ top: 0 }); }} style={{ position: "fixed", left: "50%", bottom: 22, transform: "translateX(-50%)", zIndex: 90, height: 50, padding: "0 22px", border: 0, borderRadius: 999, background: "var(--ink)", color: "var(--paper)", font: "500 15px " + SG, boxShadow: "0 10px 30px rgba(11,10,9,0.3)", cursor: "pointer" }}>{karteMob ? "Liste" : "Karte"}</button>}
+      {/* Handy: Umschalter der Ansichten unten mittig */}
+      {mob && ansicht !== "feed" && <div style={{ position: "fixed", left: "50%", bottom: 18, transform: "translateX(-50%)", width: "max-content", zIndex: 90, padding: 4, borderRadius: 16, background: "var(--ink)", boxShadow: "0 10px 30px rgba(11,10,9,0.3)" }}><SAnsichtWahl wert={ansicht} setze={setAnsicht} dunkel hoehe={44} frei /></div>}
 
+      {ansicht === "feed" && <SFeed pool={treffer} f={f} setF={setF} setAnsicht={setAnsicht} zu={() => setAnsicht(vorFeed.current)} oeffneFilter={() => setAlle(true)} zahlFilter={zahlFilter} />}
       {alle && <SAlleFilter f={f} setF={setF} zu={() => setAlle(false)} treffer={treffer.length} />}
     </section>
   );

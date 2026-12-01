@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 01.12.2026, Version 19 (zusätzlich: neue Immobilien-Suche mit echten Objekten und Filtern) |
+| Stand dieses Dokuments | 01.12.2026, Version 20 (zusätzlich: Suche mit einer Filterleiste auf dem Raster, drei Ansichten Karte, Liste, Feed, lernender Feed) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -182,6 +182,37 @@ Startseite:
 CIRCLE-Seite:
 - Links über sieben Spalten Überschrift, Absatz, Knöpfe und drei Aussagen als Zeile mit Haarlinien (kein Glas mehr).
 - Rechts über fünf Spalten eine Karte im Format 4:5, in der die Makler nacheinander als Film erscheinen (alle fünf Sekunden, weiche Überblendung), mit Name, Region und Zähler im Bild.
+
+### MP-33 Suche: eine Filterleiste, drei Ansichten, lernender Feed (Version 20)
+
+Status: Entwurf, gebaut auf `/immobilien2` (auch `/immobilien3`, `/immobilien4`), 01.12.2026, ersetzt die Leiste und den Titel aus MP-32. Quelle: `ui_kits/homepage/suche-neu.jsx`.
+
+**Rückmeldung Daniel und Umsetzung.**
+
+| Rückmeldung | Umsetzung |
+|---|---|
+| Titel nicht "Immobilien in Wien" | Titel "Immobilien." |
+| Mehr Weißraum | Mehr Abstand über dem Titel, zwischen Titel und Leiste, zwischen Leiste und Treffern, zwischen den Kartenreihen (48 statt 36 Pixel) |
+| Objekte tauchen zwischen Navigation und Filter wieder auf, wirkt wie ein Fehler | Über der haftenden Leiste liegt eine deckende Fläche. Beim Scrollen nach unten gleitet die Navigation weg und die Leiste rückt ganz nach oben, es steht nur noch eine Ebene im Bild. Beim Scrollen nach oben kommt die Navigation zurück (Attribut `data-sitenav` an der Navigation, Klasse `u-nav-weg` am Dokument) |
+| Verschieden große Pillen, drei Ebenen | Eine Leiste in der Form der Navigation (Rundung 16, Höhe 64), Segmente auf dem Seitenraster: Wo (3 Spalten), Objektart (2), Budget (2), Mehr Filter (2), Ansicht (3). Die Schnellfilter sind keine eigene Ebene mehr, sie stehen zusammen mit den aktiven Filtern in der Zeile der Trefferzahl. Rundungen jetzt einheitlich: 16 für Leisten, 12 für Segmente, rund nur für Chips |
+| Strukturierte Liste ohne Karte, wählbar | Ansicht "Liste": echte Tabelle (`table`, Kopfzeile, eine Zeile je Objekt) mit Bild, Kurzbezeichnung, Originaltitel, Lage, Zimmer, Fläche, Preis pro m², Preis. Sortieren über die Spaltenköpfe. Darüber ein Satz mit Anzahl, Bezirken, Preis- und Flächenspanne und Stand. Dazu strukturierte Daten `ItemList` nach schema.org im Quelltext (je Objekt Art, Adresse, Fläche, Zimmer, Angebot mit Preis) |
+| Reel-Funktion als dritte Art zu scrollen, lernt mit | Ansicht "Feed": ein Objekt je Bildschirm, senkrecht einrastend, Bilder laufen wie eine Story durch (bis zu fünf je Objekt von der Detailseite) |
+| Zwischen den Darstellungen wählen | Umschalter Karte, Liste, Feed rechts in der Leiste, am Handy schwebend unten. Die Wahl steht in der Adresse (`?ansicht=liste`, `?ansicht=feed`) |
+
+**Logik des Feeds** (übernommen und erweitert aus dem Explore-Prototyp `ui_kits/explore2`):
+
+- Jedes Objekt hat Merkmale: Art, Bezirk, Ausstattung, Zimmerklasse, Preisklasse (bis 300.000, bis 700.000, darüber), Baualter.
+- Signale ändern das Gewicht aller Merkmale des Objekts: Herz +3, Details geöffnet +2, länger als 5 Sekunden angesehen +1, in unter 1,5 Sekunden weitergescrollt -0,5, "Weniger davon" -3. Gewichte sind auf -6 bis 12 begrenzt.
+- Das nächste Objekt ist das noch nicht gezeigte mit der höchsten Summe seiner Merkmal-Gewichte (geteilt durch die Wurzel der Merkmal-Anzahl, damit Objekte mit vielen Merkmalen nicht bevorzugt werden). Es wird immer nur ein Objekt vorausgeplant, ein Signal wirkt also sofort auf das nächste.
+- Jeder vierte Platz zeigt bewusst etwas, dessen Merkmale bisher am seltensten vorkamen ("Zum Entdecken"), damit der Feed nicht einseitig wird. Ohne Signale läuft der ganze Feed so.
+- Am Objekt steht der Grund ("Mehr davon: Dachgeschoss"). Links zeigt "Dein Feed" die stärksten Interessen als Balken, mit "Feed neu starten".
+- Der Feed respektiert die gesetzten Filter. Gespeichert wird nur im Browser (`localStorage`, Schlüssel `unio_feed_v1`), nichts geht an einen Server.
+
+**Für die Plattform.**
+
+- Die Liste braucht eine eigene, vom Server gerenderte Adresse (zum Beispiel `/immobilien/liste` oder je Bezirk `/immobilien/1130-hietzing`), sonst sehen Suchmaschinen und KI-Dienste sie nicht verlässlich. Im Entwurf wird sie im Browser erzeugt, die strukturierten Daten stehen aber schon im vorgerenderten Quelltext der Seite.
+- Der Feed kann die Signale später an die Plattform melden (angemeldete Nutzer), dann lernt er geräteübergreifend und LENS sieht, welche Merkmale gefragt sind.
+- Bilder laufen im Entwurf über den Bild-Optimierer der Plattform (`/_next/image`), nicht über die Originale.
 
 ### MP-32 Neue Immobilien-Suche mit Filtern (Version 19)
 
@@ -625,3 +656,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 23.11.2026 | 17a | Prinzipien aus vier weiteren Reels: ausgeglichene Zeilen, getönte Schatten, Platzhalter beim Laden, leerer Zustand der Suche, Karten gleiten beim Filtern, gleich breite Ziffern. Karte in Variante 2 und 3 auf OpenStreetMap, weil CARTO einen Schlüssel verlangt. |
 | 23.11.2026 | 18 | Kürzere Bewegungsdauern und stärkerer Knopf-Druck zurückgenommen. Feststehende Heroes verschwinden, wenn sie verdeckt sind, ihr Film pausiert. Kein Bildtausch beim Laden in Variante 3, kein Aufblitzen des falschen Heros bei `?hero=`. Neu: Variante 4 mit Bewegung aus 2 und Farben aus 3 (MP-31). |
 | 01.12.2026 | 19 | Neue Immobilien-Suche auf `/immobilien2` mit den echten Live-Objekten: Suchleiste mit Feldern, Schnellfilter mit Bild, Preis- und Flächenverteilung, Zahlen an allen Optionen, Filterblatt, Chips, Karte mit Preis-Pins und Gruppen, Vorschläge bei null Treffern, teilbare Adresse (MP-32). |
+| 01.12.2026 | 20 | Suche überarbeitet: Titel "Immobilien.", mehr Weißraum, eine Filterleiste auf dem Raster statt drei Ebenen, Navigation gleitet beim Scrollen weg. Drei wählbare Ansichten: Karte, strukturierte Liste mit schema.org-Daten, lernender Feed (MP-33). |

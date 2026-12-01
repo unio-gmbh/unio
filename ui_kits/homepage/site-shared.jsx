@@ -162,7 +162,7 @@ function SiteNav({ active, cta }) {
           </div>
         </div>
         {/* Leiste */}
-        <div style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 60, padding: pill ? "10px 14px" : "14px 16px", transition: "padding .55s var(--ease-unio)" }}>
+        <div data-sitenav="" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 60, padding: pill ? "10px 14px" : "14px 16px", transition: "padding .55s var(--ease-unio)" }}>
           <div style={{
             display: "flex", alignItems: "center", justifyContent: "space-between",
             padding: "9px 9px 9px 18px", borderRadius: pill ? 12 : 14,
@@ -192,7 +192,7 @@ function SiteNav({ active, cta }) {
   return (
     <React.Fragment>
     {skipLink}
-    <div style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 60, padding: pill ? "16px 40px" : "22px 40px", transition: "padding .65s var(--ease-unio)" }}>
+    <div data-sitenav="" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 60, padding: pill ? "16px 40px" : "22px 40px", transition: "padding .65s var(--ease-unio)" }}>
       <div style={{
         width: "100%", maxWidth: pill ? 760 : 2200, margin: "0 auto", /* Zahl statt "none": max-width ist sonst nicht animierbar */
         display: "flex", alignItems: "center",
