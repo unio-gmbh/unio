@@ -250,12 +250,14 @@ function VerkaufenIm() {
 }
 
 function App() {
+  const projektSlug = window.IST_V2 ? new URLSearchParams(location.search).get("projekt") : null;
   /* Variante 2: kein Hero und kein zweiter Abschnitt, nur die Suche (Vorgabe Daniel, 20.11.2026) */
   if (window.IST_V2) return (
     <div style={{ fontFamily: "var(--font-display)" }}>
       <SiteNav active="immobilien.html" />
-      {/* Neue Suche mit den echten Objekten der Live-Suche (suche-neu.jsx). Die bisherige Variante-2-Suche: ?suche=alt */}
-      {/[?&]suche=alt(&|$)/.test(location.search) ? <SucheIm /> : <window.SucheNeu />}
+      {/* Neue Suche mit den echten Objekten der Live-Suche (suche-neu.jsx). Die bisherige Variante-2-Suche: ?suche=alt.
+          Mit ?projekt={slug} erscheint die Projektseite (projekt-neu.jsx), im Betrieb die Adresse /project/{slug}. */}
+      {projektSlug ? <window.ProjektSeite slug={projektSlug} /> : /[?&]suche=alt(&|$)/.test(location.search) ? <SucheIm /> : <window.SucheNeu />}
       <SiteFooter />
     </div>
   );

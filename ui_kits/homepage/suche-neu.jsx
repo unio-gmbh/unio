@@ -38,7 +38,11 @@ const sFakten = (o) => (o.projekt
   : [sQm(o.qm), o.zi ? String(o.zi).replace(".", ",") + (o.zi === 1 ? " Zimmer" : " Zimmer") : null, o.plz + " Wien"]).filter(Boolean).join(", ");
 /* Bilder ueber den Bild-Optimierer der Plattform (liefert passende Groessen statt der Originale) */
 const sBild = (u, w) => "https://app.unio.at/_next/image?url=" + encodeURIComponent(u.replace("https://app.unio.at/api/", "/api/")) + "&w=" + w + "&q=75";
-const sLink = (o) => "https://app.unio.at/" + (o.projekt ? "project/" : "property/") + o.slug;
+const sLinkLive = (o) => "https://app.unio.at/" + (o.projekt ? "project/" : "property/") + o.slug;
+/* Projekte oeffnen die Projektseite des Entwurfs (projekt-neu.jsx), Objekte die Detailseite der Live-Plattform */
+const sLink = (o) => (o.projekt ? "immobilien.html?projekt=" + o.slug : sLinkLive(o));
+const sVonBis = (a, b, f) => (a == null ? null : a === b || b == null ? f(a) : f(a).replace(/ m²$/, "") + " bis " + f(b));
+const sRund = (v) => Math.round(v) + " m²";
 
 /* ---------- Filter ---------- */
 const S_SCHNELL = [
@@ -334,7 +338,7 @@ function SAnsichtWahl({ wert, setze, dunkel, text = true, hoehe = 52, frei }) {
 }
 
 /* Makler eines Objekts: echte Zuordnung laut Detailseite der Live-Plattform (Feld Kontaktdaten).
-   Aus MAKLER_DB mit Foto, sonst nur der Name (Kreis mit Initialen). Projekte nennen live keinen Makler. */
+   Aus MAKLER_DB mit Foto, sonst nur der Name (Kreis mit Initialen). Bei Projekten ist es die Ansprechperson der Projektseite. */
 const S_TITEL = /^((Dipl\.-Ing\.|Dipl\.-Kfm\.|Mag\.|Dr\.|Ing\.)\s+)+/;
 function sMakler(o) {
   const m = o.mk && window.MAKLER_DB && window.MAKLER_DB[o.mk];
@@ -354,7 +358,7 @@ function SKachel({ o, an, setAn }) {
   const hoch = an || h;
   /* Preis pro m² wird bewusst nicht gezeigt (Vorgabe Daniel, 01.12.2026) */
   const fakten = (o.projekt
-    ? [o.einheiten ? o.einheiten + " Einheiten" : null, o.frei != null ? o.frei + " frei" : null]
+    ? [o.einheiten ? o.einheiten + " Einheiten" : null, o.frei != null ? o.frei + " frei" : null, sVonBis(o.qmVon, o.qmBis, sRund)]
     : [sQm(o.qm), o.zi ? String(o.zi).replace(".", ",") + " Zimmer" : null, o.bj ? "Baujahr " + o.bj : null]).filter(Boolean);
   const rein = () => { setH(true); if (setAn) setAn(o.id); }, raus = () => { setH(false); if (setAn) setAn(null); };
   return (
@@ -372,7 +376,7 @@ function SKachel({ o, an, setAn }) {
         <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "16px 10px 8px" }}>
           <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12 }}>
             <span style={{ font: "500 22px/1.1 " + SG, letterSpacing: "-0.02em", whiteSpace: "nowrap" }}>{sPreis(o)}{o.miete && <span style={{ font: "400 14px " + SG, letterSpacing: 0, color: "var(--text-muted)" }}> pro Monat</span>}</span>
-            <span className="u-label" style={{ flex: "none", fontSize: 10, color: "var(--text-muted)" }}>{o.projekt ? "Projekt" : o.typ}</span>
+            <span className="u-label" style={{ flex: "none", fontSize: 10, color: "var(--text-muted)" }}>{o.projekt ? o.art || "Projekt" : o.typ}</span>
           </div>
           <h3 className="s-klemm2" style={{ margin: "10px 0 0", minHeight: "2.6em", font: "500 16.5px/1.3 " + SG, letterSpacing: "-0.01em", color: "var(--ink)" }}>{o.t}</h3>
           <div style={{ display: "flex", alignItems: "center", gap: 7, marginTop: 10, font: "400 14.5px/1.3 " + SG, color: "var(--text-muted)" }}>
@@ -460,10 +464,10 @@ function SStruktur({ treffer, miete }) {
   const daten = {
     "@context": "https://schema.org", "@type": "ItemList", name: miete ? "Immobilien zur Miete bei UNIO" : "Immobilien zum Kauf bei UNIO", numberOfItems: treffer.length,
     itemListElement: treffer.map((o, i) => { const m = sMakler(o); return {
-      "@type": "ListItem", position: i + 1, url: sLink(o),
+      "@type": "ListItem", position: i + 1, url: sLinkLive(o),
       item: Object.assign({
         "@type": o.projekt ? "ApartmentComplex" : o.kat === "Haus" ? "House" : o.kat === "Wohnung" ? "Apartment" : "Accommodation",
-        name: o.t, url: sLink(o), image: o.img,
+        name: o.t, url: sLinkLive(o), image: o.img,
         address: { "@type": "PostalAddress", postalCode: o.plz, addressLocality: "Wien", addressRegion: o.bez, addressCountry: "AT" },
       }, o.qm ? { floorSize: { "@type": "QuantitativeValue", value: o.qm, unitCode: "MTK" } } : {}, o.zi ? { numberOfRooms: o.zi } : {},
       o.preis != null ? { offers: Object.assign({ "@type": "Offer", price: o.preis, priceCurrency: "EUR", availability: "https://schema.org/InStock", businessFunction: o.miete ? "http://purl.org/goodrelations/v1#LeaseOut" : "http://purl.org/goodrelations/v1#Sell" },
@@ -473,16 +477,24 @@ function SStruktur({ treffer, miete }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(daten) }} />;
 }
 function SListe({ treffer, mob, spalten, miete }) {
-  const preise = treffer.map((o) => o.preis).filter((x) => x != null), qms = treffer.map((o) => o.qm).filter((x) => x != null);
+  /* Projekte zaehlen als Projekte, nicht als Objekte: ihr Preisrahmen reicht von der guenstigsten bis zur teuersten Einheit */
+  const pr = treffer.filter((o) => o.projekt), ob = treffer.filter((o) => !o.projekt);
+  const preise = treffer.flatMap((o) => [o.preis, o.projekt ? o.preisBis : null]).filter((x) => x != null);
+  const qms = treffer.flatMap((o) => (o.projekt ? [o.qmVon, o.qmBis] : [o.qm])).filter((x) => x != null);
   const bez = new Set(treffer.map((o) => o.plz)).size;
-  const satz = `${treffer.length} ${treffer.length === 1 ? "Objekt" : "Objekte"} ${miete ? "zur Miete" : "zum Kauf"} in ${bez} ${bez === 1 ? "Wiener Bezirk" : "Wiener Bezirken"}.` +
+  const was = [ob.length ? ob.length + (ob.length === 1 ? " Objekt" : " Objekte") : null, pr.length ? pr.length + (pr.length === 1 ? " Projekt" : " Projekte") : null].filter(Boolean).join(" und ");
+  const einh = pr.reduce((a, o) => a + (o.einheiten || 0), 0), frei = pr.reduce((a, o) => a + (o.frei || 0), 0);
+  const satz = `${was} ${miete ? "zur Miete" : "zum Kauf"} in ${bez} ${bez === 1 ? "Wiener Bezirk" : "Wiener Bezirken"}.` +
+    (pr.length && !ob.length ? ` Zusammen ${einh} Einheiten, ${frei} davon frei.` : "") +
     (preise.length ? ` ${miete ? "Mieten" : "Kaufpreise"} von ${sEur(Math.min(...preise))} bis ${sEur(Math.max(...preise))}${miete ? " pro Monat" : ""}.` : "") +
     (qms.length ? ` Wohnflächen von ${sQm(Math.min(...qms))} bis ${sQm(Math.max(...qms))}.` : "") + ` Stand ${S_STAND}.`;
+  /* Nur Projekte im Ergebnis (Thema Projekte): jedes Projekt als breite Karte mit Preisrahmen, Verfuegbarkeit und den ersten Einheiten */
+  const breit = pr.length > 0 && !ob.length && window.ProjektKarte;
   return (
     <div>
       <p style={{ margin: mob ? "0 0 20px" : "0 0 28px", maxWidth: 760, font: `400 ${mob ? 15 : 16.5}px/1.6 ` + SG, color: "var(--text-muted)" }}>{satz}</p>
-      <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: `repeat(${spalten}, minmax(0, 1fr))`, gap: mob ? 20 : 24 }}>
-        {treffer.map((o) => <li key={o.id} style={{ minWidth: 0 }}><SKachel o={o} /></li>)}
+      <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: breit ? "minmax(0, 1fr)" : `repeat(${spalten}, minmax(0, 1fr))`, gap: mob ? 20 : 24 }}>
+        {treffer.map((o) => <li key={o.id} style={{ minWidth: 0 }}>{breit ? <window.ProjektKarte o={o} /> : <SKachel o={o} />}</li>)}
       </ol>
     </div>
   );
@@ -1024,7 +1036,7 @@ function SucheNeu() {
       {/* Eine ruhige Zeile: Zahl, Themen und aktive Filter, Sortierung */}
       <div style={{ padding: "0 6vw", marginTop: mob ? 14 : 20, display: "flex", alignItems: "center", gap: mob ? 10 : 16, flexWrap: mob ? "wrap" : "nowrap", minHeight: 44 }}>
         {!mob && typWahl}
-        <span style={{ flex: "none", font: "500 17px " + SG, color: "var(--ink)", whiteSpace: "nowrap" }}><span style={{ display: "inline-block", minWidth: "2ch", textAlign: "right" }}>{n}</span> {treffer.length === 1 ? "Objekt" : "Objekte"}</span>
+        <span style={{ flex: "none", font: "500 17px " + SG, color: "var(--ink)", whiteSpace: "nowrap" }}><span style={{ display: "inline-block", minWidth: "2ch", textAlign: "right" }}>{n}</span> {treffer.length && treffer.every((o) => o.projekt) ? (treffer.length === 1 ? "Projekt" : "Projekte") : treffer.length === 1 ? "Objekt" : "Objekte"}</span>
         {!mob && themen}
         {mob && <span style={{ flex: 1 }}></span>}
         <button type="button" onClick={teilen} aria-label="Suche teilen" title="Suche teilen" style={{ ...sChip(false, false, 40), flex: "none", width: 40, padding: 0, justifyContent: "center" }}><SIcon d={S_KETTE} /></button>
@@ -1070,3 +1082,5 @@ function SucheNeu() {
   );
 }
 window.SucheNeu = SucheNeu;
+/* Bausteine fuer die Projektseite und die breite Projektkarte (projekt-neu.jsx) */
+window.SUCHE_TEILE = { sZahl, sEur, sQm, sBild, sLink, sLinkLive, sMakler, sTag, sVonBis, sRund, S_PIN, S_KURVE, S_RUHIG, S_STAND, SSTIL, SKachel };

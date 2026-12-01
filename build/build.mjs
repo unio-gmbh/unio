@@ -104,7 +104,7 @@ const V2_PAGES = PAGES.filter((p) => /^(index|makler|bautraeger|immobilien|story
 /* Wissens-Hub: statische Seiten unter /wissen (werden separat gepflegt) */
 const WISSEN_DIR = join(ROOT, "wissen");
 
-const JSX_FILES = ["site-shared.jsx", "hero-neu.jsx", "bento.jsx", "strecke.jsx", "bt-system.jsx", "homepage.jsx", "page-makler.jsx", "page-bautraeger.jsx", "suche-daten.jsx", "suche-neu.jsx", "page-immobilien.jsx", "page-story.jsx", "page-kontakt.jsx", "page-partner.jsx", "page-vorlagen.jsx"];
+const JSX_FILES = ["site-shared.jsx", "hero-neu.jsx", "bento.jsx", "strecke.jsx", "bt-system.jsx", "homepage.jsx", "page-makler.jsx", "page-bautraeger.jsx", "suche-daten.jsx", "suche-neu.jsx", "projekt-daten.jsx", "projekt-neu.jsx", "page-immobilien.jsx", "page-story.jsx", "page-kontakt.jsx", "page-partner.jsx", "page-vorlagen.jsx"];
 
 /* interne Links + Asset-Pfade auf saubere URLs umschreiben */
 /* v2 = Variante 2: gleiche Seiten unter Adressen mit einer 2 am Ende
@@ -320,9 +320,13 @@ async function main() {
     s = s.replace(/<meta name="robots"[^>]*>\n?/g, "");
     s = s.replace("</head>", metaBlock(p) + "\n<script>window.UNIO_V2=true;</script>\n" + SYMBOL_STIL + "\n" + BEWEGUNG_STIL + "\n</head>");
     /* Vorgerendert ist der voreingestellte Hero. Ist per Adresse ein anderer gewaehlt (?hero=alt, a, d ...), wird der
-       vorgerenderte Inhalt vor dem ersten Zeichnen geleert, sonst blitzt kurz der falsche Hero auf. */
+       vorgerenderte Inhalt vor dem ersten Zeichnen geleert, sonst blitzt kurz der falsche Hero auf.
+       Dasselbe gilt fuer die Projektseite (?projekt=...): vorgerendert ist die Suche.
+       Der Beobachter startet sofort (nicht erst bei DOMContentLoaded): React zeichnet oft frueher, dann blieb die Seite
+       bis zum Sicherheitsnetz von drei Sekunden leer. Er merkt sich das erste Kind des Wurzelknotens (der vorgerenderte
+       Inhalt) und gibt frei, sobald React es ersetzt hat. */
     s = s.replace("</head>", `<style>.u-hero-anders #root{visibility:hidden}</style>
-<script>(function(){var d=document.documentElement;if(!/[?&]hero=(?!film(&|$)|schnell(&|$))/.test(location.search))return;d.classList.add("u-hero-anders");var frei=function(){d.classList.remove("u-hero-anders")};setTimeout(frei,3000);addEventListener("DOMContentLoaded",function(){var r=document.getElementById("root");if(!r)return frei();var erst=r.firstElementChild;new MutationObserver(function(m,o){if(r.firstElementChild!==erst){frei();o.disconnect()}}).observe(r,{childList:true})})})();</script>
+<script>(function(){var d=document.documentElement;if(!/[?&]hero=(?!film(&|$)|schnell(&|$))/.test(location.search)&&!/[?&]projekt=/.test(location.search))return;d.classList.add("u-hero-anders");var erst=null,o=null;var frei=function(){d.classList.remove("u-hero-anders");if(o)o.disconnect()};setTimeout(frei,3000);o=new MutationObserver(function(){var r=document.getElementById("root");if(!r)return;var k=r.firstElementChild;if(!erst){erst=k;return}if(k!==erst)frei()});o.observe(d,{childList:true,subtree:true})})();</script>
 </head>`);
     s = ohneStriche(s);
     writeFileSync(join(DIST, p.out), s);

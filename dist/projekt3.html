@@ -403,7 +403,7 @@ div:has(> .u-suchfeld:focus-visible){box-shadow:0 0 0 2px var(--signal), var(--s
 @media (prefers-reduced-motion: reduce){[role=alert]{animation:none;}}
 </style>
 <style>.u-hero-anders #root{visibility:hidden}</style>
-<script>(function(){var d=document.documentElement;if(!/[?&]hero=(?!film(&|$)|schnell(&|$))/.test(location.search))return;d.classList.add("u-hero-anders");var frei=function(){d.classList.remove("u-hero-anders")};setTimeout(frei,3000);addEventListener("DOMContentLoaded",function(){var r=document.getElementById("root");if(!r)return frei();var erst=r.firstElementChild;new MutationObserver(function(m,o){if(r.firstElementChild!==erst){frei();o.disconnect()}}).observe(r,{childList:true})})})();</script>
+<script>(function(){var d=document.documentElement;if(!/[?&]hero=(?!film(&|$)|schnell(&|$))/.test(location.search)&&!/[?&]projekt=/.test(location.search))return;d.classList.add("u-hero-anders");var erst=null,o=null;var frei=function(){d.classList.remove("u-hero-anders");if(o)o.disconnect()};setTimeout(frei,3000);o=new MutationObserver(function(){var r=document.getElementById("root");if(!r)return;var k=r.firstElementChild;if(!erst){erst=k;return}if(k!==erst)frei()});o.observe(d,{childList:true,subtree:true})})();</script>
 </head>
 <body>
 

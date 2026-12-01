@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 01.12.2026, Version 22b (zusätzlich: seitliche Reihen ohne senkrechtes Spiel) |
+| Stand dieses Dokuments | 01.12.2026, Version 23 (zusätzlich: Projektseite neu geordnet, Projekte in der Suche) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -183,6 +183,62 @@ CIRCLE-Seite:
 - Links über sieben Spalten Überschrift, Absatz, Knöpfe und drei Aussagen als Zeile mit Haarlinien (kein Glas mehr).
 - Rechts über fünf Spalten eine Karte im Format 4:5, in der die Makler nacheinander als Film erscheinen (alle fünf Sekunden, weiche Überblendung), mit Name, Region und Zähler im Bild.
 
+### MP-36 Projektseite: Galerie zuerst, Einheiten als Preisliste, Projekte in der Suche (Version 23)
+
+Status: Entwurf, gebaut in den Varianten 2 bis 4, 01.12.2026. Vorschau: `/immobilien2?ansicht=liste&k=projekte`, von dort jede Projektkarte, zum Beispiel `/immobilien2?projekt=ruban`. Quelle: `ui_kits/homepage/projekt-neu.jsx` (`ProjektSeite`, `ProjektKarte`), Daten `projekt-daten.jsx`. Auf der Plattform entspricht die Seite `/project/{slug}`.
+
+**Anlass (Daniel, 01.12.2026, mit Bildschirmaufnahme):** Auf der Live-Projektseite steht vor der Galerie ein Block, der dort keinen Sinn ergibt, die Seite ist insgesamt ungewohnt geordnet.
+
+**Was live heute passiert** (gemessen auf `/project/ruban`, 1440 Pixel breit):
+
+| Reihenfolge live | Befund |
+|---|---|
+| 1 Pfad, Etiketten "Wohnbau" und "Aktiv", Titel, Kurztext, drei Zahlenfelder, rechts Übersichtskarte mit denselben Zahlen, Ansprechperson und Formular mit fünf Feldern | Alles vor dem ersten Bild. Die Zahlen stehen dreimal auf der Seite (Zahlenfelder, Übersichtskarte, "Auf einen Blick") |
+| 2 Galerie | Erst nach rund 1.100 Pixeln. Bei drei Bildern bleiben zwei Felder des Bildrasters leer (Projekt Erstbezug 1030) |
+| 3 Über das Projekt, Lage, Auf einen Blick | Text in einer Karte, daneben noch einmal die Zahlen |
+| 4 Einheiten | 17 große Karten mit Bild, langem Titel und Beschreibung, drei je Reihe. Kein Filter, keine Sortierung, Vergleich nur durch Scrollen |
+| 5 Umgebung | Vier Werte, danach jede Arztpraxis und jedes Lokal einzeln mit Link zu Google Maps |
+| Länge | 8.756 Pixel am Schreibtisch, rund 18.800 am Handy |
+
+**Vorbilder** (Scripted-Browsing dieser Plattformen ist in meiner Umgebung gesperrt, daher aus Suchergebnissen und veröffentlichten Analysen):
+
+| Element | Vorbild | Quelle |
+|---|---|---|
+| Bilder zuerst, alle direkt erreichbar, am Handy Zähler | Baymard: Vorschaubilder statt Punkten, keine abgeschnittene Bildleiste | baymard.com/blog/always-use-thumbnails-additional-images, baymard.com/blog/truncating-product-gallery-thumbnails |
+| Bildraster oben, Karte mit dem einen Knopf haftet rechts, am Handy Leiste unten | Airbnb, Objektseite | baymard.com/ecommerce-design-examples/41-product-page/19299-airbnb |
+| Gebäudeseite: Zahl der freien Einheiten im Kopf, Einheiten als Liste mit Zimmern, Fläche, Preis | StreetEasy, Gebäudeseiten | streeteasy.com/building/one-manhattan-square |
+
+**Neue Reihenfolge** (die eines Menschen, der ein Projekt prüft):
+
+| Nr. | Abschnitt | Gestaltung |
+|---|---|---|
+| 1 | Galerie | Direkt unter der Navigation, darüber nur "Alle Projekte" und "Teilen". Schreibtisch: ein großes Bild auf acht Spalten, daneben zwei auf vier, Knopf "Alle 5 Bilder". Bei einem oder zwei Bildern passt sich das Raster an, es bleibt nie ein Feld leer. Handy: randlos zum Wischen mit Zähler "1 / 5". Klick öffnet die Bildansicht (Pfeile, Tasten, Wischen, Escape) |
+| 2 | Kopf | Etikett "Projekt, Wohnbau", Name (kurze Namen groß, lange Titel kleiner und ausgeglichen umbrochen, nie abgeschnitten), Lage, Kurztext |
+| 3 | Eckdaten | Eine Zeile zwischen zwei Haarlinien, jede Zahl genau einmal: Preisrahmen, Einheiten (mit "13 frei, 3 reserviert"), Wohnfläche (mit Zimmern) |
+| 4 | Einheiten | Preisliste statt Karten: eine Zeile je Einheit mit kleinem Bild, Top, Zimmer, Fläche, Preis, Status. Filter nach Zimmern mit Zahl, Gewerbe eigens. Sortieren über die Spaltenköpfe, am Handy über ein Auswahlfeld. Acht Zeilen, dann "Alle 17 Einheiten zeigen". Reservierte Einheiten bleiben sichtbar und gedämpft. Jede Zeile führt zur Einheit |
+| 5 | Über das Projekt | Zwei Absätze, der Rest über "Weiterlesen" (steht trotzdem im Quelltext). Merkmale als zweispaltige Liste |
+| 6 | Lage | Text, Karte mit Kreis von 500 Metern (nur mit Zustimmung "Externe Karten"), die vier Umgebungswerte, darunter je Gruppe nur Anzahl und nächste Entfernung ("Gastronomie, 8 Orte, unter 100 m") statt der Einzelliste |
+| 7 | Weitere Projekte | Drei Karten, am Handy als seitliche Reihe |
+| fix | Ansprechperson | Schreibtisch: eine Karte in den rechten vier Spalten, sie haftet beim Scrollen. Foto, Name, Bezeichnung (Founder nur "Founder"), ein Knopf "Unterlagen anfordern", darunter "Anrufen" und "E-Mail". Handy: dieselbe Karte nach den Eckdaten, dazu unten eine feste Leiste mit "ab € 197.000", "17 von 17 frei" und "Anfragen" |
+| auf Wunsch | Anfrage | Blatt von rechts, am Handy von unten. Dieselben Pflichtfelder wie live (Anrede, Vorname, Nachname, E-Mail, Telefon), Hinweistext der Plattform in Du-Form. In der Vorschau wird nichts versendet, das steht nach dem Absenden auch da |
+
+Die Seite ist damit bei RUBAN 5.172 statt 8.756 Pixel lang (Schreibtisch) und 5.802 statt rund 18.800 (Handy), ohne dass eine Information fehlt außer der Einzelliste der Orte.
+
+**Projekte in der Suche.**
+
+- Der Satz über der Liste zählte Projekte als Objekte und nannte als Preisspanne nur die Ab-Preise ("4 Objekte, Kaufpreise von € 197.000 bis € 357.000"). Neu: "4 Projekte zum Kauf in 3 Wiener Bezirken. Zusammen 55 Einheiten, 41 davon frei. Kaufpreise von € 197.000 bis € 3.250.000." Auch der Zähler neben "Kaufen, Mieten" sagt dann "4 Projekte".
+- Thema "Projekte" in der Liste: jedes Projekt als breite Karte (`ProjektKarte`). Links das Bild mit Status, Zahl der Bilder und Ansprechperson oben rechts, rechts Lage, Name, Preisrahmen, ein Balken für frei und reserviert, die drei günstigsten freien Wohnungen als Zeilen (direkt zur Einheit) und "Alle 17 Einheiten ansehen". Die ganze Karte führt zur Projektseite.
+- In gemischten Ergebnissen und in der Kartenansicht bleibt die normale Objektkarte, mit "ab"-Preis, Einheiten, freien Einheiten und Wohnflächen. Das Wort "Projekt" steht nur noch einmal (im Bild), daneben die Art ("Wohnbau").
+- Strukturierte Daten: Liste weiter als `ItemList`, die Projektseite als `ApartmentComplex` mit `AggregateOffer` (Preisrahmen, Zahl der freien Einheiten) und den Einheiten unter `containsPlace`.
+
+**Für die Plattform.**
+
+1. Reihenfolge der Abschnitte auf `/project/{slug}` wie oben, Zahlen nur einmal.
+2. Bildraster ohne leere Felder (1, 2 oder ab 3 Bilder).
+3. Einheiten als Liste mit Filter und Sortierung. Die Daten liefert `/api/listing/search` schon mit (`properties[]` mit `unitNumber`, `rooms`, `areaSqm`, `price.price`, `marketingStatus`, `coverMedia`). Verkaufte Einheiten fehlen dort (27 gesamt, 16 geliefert), daher der Satz "Hier stehen die, die gerade im Verkauf sind".
+4. Die Anrede im Formular ist im Entwurf "Frau, Herr, Keine Angabe". Bitte mit den Werten des Auswahlfelds der Plattform abgleichen.
+5. Titel der Einheiten: zwei Projekte geben jeder Einheit den Projekttitel. Der Entwurf zeigt den Titel einer Einheit nur, wenn er sich vom Projekt unterscheidet.
+
 ### MP-35 Cookie-Hinweis im UNIO Design, Firmierung, Einladung auf der Partner-Seite (Version 22)
 
 Status: gebaut in den Varianten 2 bis 4, 01.12.2026. Quelle: `CookieHinweis`, `KarteGesperrt`, `useCookies` in `ui_kits/homepage/site-shared.jsx`.
@@ -210,7 +266,7 @@ Wirkung in der Vorschau: Die Wahl liegt in `localStorage` (`unio_cookie_v1`, 180
 
 Status: Entwurf, gebaut auf `/immobilien2` (auch `/immobilien3`, `/immobilien4`), 01.12.2026. Quelle: `ui_kits/homepage/suche-neu.jsx`, Daten `suche-daten.jsx`.
 
-**Makler oben rechts im Objektbild.** Jede Objektkarte (Karte, Liste) und der Feed zeigen den Makler als Kreis oben rechts im Bild (Baustein `MaklerMarke`, Name fährt beim Überfahren aus, Klick führt auf die Maklerseite). Die Zuordnung ist echt: Sie stammt aus dem Feld "Kontaktdaten" der jeweiligen Detailseite auf app.unio.at, weil die Such-Schnittstelle `agents: []` weiterhin leer liefert. 32 von 37 Objekten haben so einen Makler. Die vier Projekte und ein Objekt nennen live keinen. Sieben Makler stehen in `MAKLER_DB` (mit Foto), drei weitere (David Schorr, Laurenz Horn, Amy Agboatwala) erscheinen als Kreis mit Initialen. **Für die Plattform: `agents[]` in `/api/listing/search` befüllen (MP-01), dann braucht es den Umweg über die Detailseite nicht.**
+**Makler oben rechts im Objektbild.** Jede Objektkarte (Karte, Liste) und der Feed zeigen den Makler als Kreis oben rechts im Bild (Baustein `MaklerMarke`, Name fährt beim Überfahren aus, Klick führt auf die Maklerseite). Die Zuordnung ist echt: Sie stammt aus dem Feld "Kontaktdaten" der jeweiligen Detailseite auf app.unio.at, weil die Such-Schnittstelle `agents: []` weiterhin leer liefert. 36 von 37 Einträgen haben so einen Makler, nur ein Objekt nennt live keinen. Berichtigt in Version 23: Projekte nennen ihre Person unter "Ihre Ansprechperson" (nicht unter "Kontaktdaten"), das hatte ich zuerst übersehen. RUBAN: Johannes Lindner, Erstbezug 1030: Philipp Trattner, die beiden Hietzinger Projekte: Laurenz Horn. Sieben Makler stehen in `MAKLER_DB` (mit Foto), drei weitere (David Schorr, Laurenz Horn, Amy Agboatwala) erscheinen als Kreis mit Initialen. **Für die Plattform: `agents[]` in `/api/listing/search` befüllen (MP-01), dann braucht es den Umweg über die Detailseite nicht.**
 
 **Kauf und Miete.** Die Live-Suche hat auch drei Mietobjekte, der Entwurf lädt jetzt beide. Umschalter "Kaufen, Mieten" mit Zahl am Anfang der Zeile unter der Leiste (`?typ=miete`). Preisfilter und Verteilung beziehen sich auf die gewählte Art, bei Miete auf die Gesamtmiete brutto pro Monat. Karten tragen "Zum Verkauf" oder "Zur Miete".
 
@@ -629,6 +685,11 @@ Nicht Teil der Makler-Präsenz, aber beim Prüfen gesehen:
 6. Maklerseite Marcus: Titel "Villengrundstück ... mit Zwei Häusern4" (Tippfehler im Objekttitel), Claim "Verläßlich auf den Weg" (Rechtschreibung), Name im Kopf überlagert das Porträt bei 1440 Pixel Breite stark.
 7. Verkaufte Objekte auf Maklerseiten haben keinen Link. Als Leistungsnachweis wären sie mit einer einfachen Ansicht wertvoller.
 8. Objektseite: Fußzeile "© 2026 Unio" in gemischter Schreibweise, sonst "UNIO".
+9. Projektseite RUBAN (Kaiserstraße, 1070): Umgebungswert "Transit Score 25, Wenige Treffer". In der Liste darunter fehlt die Gruppe "Öffentlicher Verkehr" ganz, die Abfrage liefert dort offenbar nichts. Der Wert wirkt dadurch falsch schlecht. Der Entwurf zeigt ihn unverändert.
+10. Projektseite: Namen der Orte kommen ungeprüft aus der Quelle, darunter einer in arabischer Schrift, den die Marken-Schriften nicht enthalten (Ersatzschrift). Der Entwurf zeigt je Gruppe nur Anzahl und Entfernung.
+11. Projektseite Erstbezug 1030: Bildraster mit zwei leeren Feldern (drei Bilder, fünf Plätze).
+12. Projektseite: Telefonnummer einer Ansprechperson ohne Leerzeichen ("+436508822048"), die anderen mit.
+13. Projekt "Charaktervoller Jahrhundertwende-Altbau ..." (1130): unter "Grundrisse" steht ein Dateiname ("Vermessungsplan Maxingstraße 72 (1).pdf") als Überschrift.
 
 ## 7. Wo man die Entwürfe ansieht: Variante 2
 
@@ -640,6 +701,7 @@ Die Entwürfe liegen als Variante 2 auf der Vorschau-Seite des Repos, `unio-vers
 | CIRCLE-Seite mit Gesichtern | `/makler` | `/makler2` |
 | Objektsuche mit Makler-Kreis auf den Karten | `/immobilien` (leitet in die App) | `/immobilien2` |
 | Objektseite mit Makler-Zeile | `/projekt` | `/projekt2` |
+| Projektseite (Bauprojekt mit Einheiten) | gibt es nicht (live: `app.unio.at/project/{slug}`) | `/immobilien2?projekt={slug}`, zum Beispiel `/immobilien2?projekt=ruban` |
 | Explore-Feed (Passwort wie bisher) | `/ux/explore` | `/ux/explore2` |
 | Objektseite mit Chat (Passwort wie bisher) | `/ux/objekt` | `/ux/objekt2` |
 | Übersicht aller Partner | gibt es nicht | `/partner2` |
@@ -707,3 +769,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 01.12.2026 | 22 | Cookie-Hinweis im UNIO Design mit Einstellungen, gleich großen Knöpfen und Karten-Platzhalter. Firmierung UNIO-VERSE GmbH laut Impressum. Einladung "Dein Platz im CIRCLE." auf `/partner2` neu formatiert, Raster dort unter 1100 Pixel dreispaltig (MP-35). |
 | 01.12.2026 | 22a | Bezeichnung der Founder: überall nur "Founder", ohne Zusatz. Betrifft das Makler-Register `MAKLER_DB` (CIRCLE-Streifen, Übersicht `/partner2`, Film im Hero der CIRCLE-Seite), die Ansprechpartner-Kachel im System-Bereich und die Makler-Angaben zu Wenzel Wächter auf den Objektseiten `/projekt2` und `/ux/objekt2` samt Chat. Für die Plattform: bei Foundern als Rolle nur "Founder" ausgeben. Die Disziplinen (Vertrieb, Marketing, Technologie) stehen weiter nur auf der Story-Seite. |
 | 01.12.2026 | 22b | Seitliche Scroll-Reihen (zuerst aufgefallen bei den Schnellfiltern der Suche am Handy) ließen sich beim Wischen 5 Pixel nach oben und unten schieben. Ursache: die unsichtbaren Klickflächen um Knöpfe (MP-30) ragen über die Reihe hinaus, und eine Reihe mit `overflow-x: auto` scrollt dann auch senkrecht. Behoben mit `overflow-y: hidden` an der Reihe und als allgemeine Regel für alle Reihen mit `overflow-x: auto` im Stilblock der Varianten 2 bis 4. Für die Plattform: seitliche Reihen immer mit `overflow-y: hidden` anlegen. |
+| 01.12.2026 | 23 | Projektseite neu geordnet (MP-36): Galerie zuerst und ohne leere Felder, Kopf mit Preisrahmen und Eckdaten, Einheiten als Preisliste mit Filter und Sortierung, Ansprechperson als haftende Karte mit einem Knopf, Anfrage als Blatt, Lage mit Karte und Umgebungswerten. Suche: Projekte zählen als Projekte, Thema Projekte zeigt breite Projektkarten mit Preisrahmen, Verfügbarkeit und den günstigsten freien Wohnungen. Berichtigung: Projekte nennen live eine Ansprechperson, sie steht jetzt auf jeder Projektkarte. Fünf neue Befunde in Abschnitt 6. |

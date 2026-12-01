@@ -4,7 +4,7 @@
    (Aufzug) abgeleitet. miete: Mietobjekt, preis ist dann die Gesamtmiete brutto pro Monat.
    bilder: bis zu fuenf Galeriebilder von der jeweiligen Detailseite (fuer den Feed).
    mk, mkName: der Makler laut Feld Kontaktdaten der Detailseite. mk verweist auf MAKLER_DB, mkName steht bei Maklern,
-   die dort nicht gefuehrt sind. Projekte und ein Objekt nennen live keinen Makler.
+   die dort nicht gefuehrt sind. Bei Projekten ist es die Ansprechperson der Projektseite. Ein Objekt nennt live keinen Makler.
    Nicht von Hand bearbeiten: im Betrieb kommen die Daten direkt aus der Schnittstelle. */
 window.SUCHE_DATEN = [
 {
@@ -969,8 +969,19 @@ window.SUCHE_DATEN = [
 "m": [],
 "neu": false,
 "bilder": [
-"https://fra1.digitaloceanspaces.com/unio-prod/project-draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad/media/fcffb350-bf78-4f85-b27a-429b18b79823-c_2023-zoomvp_crownd-kaiserstrasse-52_c01.jpg"
-]
+"https://fra1.digitaloceanspaces.com/unio-prod/project-draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad/media/fcffb350-bf78-4f85-b27a-429b18b79823-c_2023-zoomvp_crownd-kaiserstrasse-52_c01.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/project-draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad/media/8aab4f51-8fa5-4073-9343-fcfd8697a42a-c_2023-zoomvp_crownd-kaiserstrasse-52_c02.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/project-draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad/media/c3ce9416-641e-4e76-a238-e3f7aff52d93-c_2023-zoomvp_crownd-kaiserstrasse-52_c03.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/project-draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad/media/247e899e-de2f-496a-bb05-df4c289fe9fb-c_2023-zoomvp_crownd-kaiserstrasse-52_c05_drone.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/project-draft-upload/2192a495-75de-48d5-8392-0be1b3fbb3ad/media/d8309e6e-e691-4959-a5dd-bfcb37150b9d-c_2023-zoomvp_crownd-kaiserstrasse-52_c04_drone.jpg"
+],
+"art": "Wohnbau",
+"reserviert": 0,
+"qmVon": 40.22,
+"qmBis": 197.54,
+"ziVon": 1,
+"ziBis": 5,
+"mk": "johannes-lindner"
 },
 {
 "id": "p11",
@@ -998,7 +1009,14 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/project/11/media/justimmo/d297fe4a6274fe42-vorabzug_shg13_exteriorhof_06022026.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/project/11/media/justimmo/ab69d7a2f9ea3766-vorabzug_shg13_exterior1_06022026.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/project/11/media/justimmo/0048037f53c5b5dd-vorabzug_shg13_top23_dt_06022026.jpg"
-]
+],
+"art": "Wohnbau",
+"reserviert": 3,
+"qmVon": 41.23,
+"qmBis": 141.17,
+"ziVon": 2,
+"ziBis": 4,
+"mk": "philipp-trattner"
 },
 {
 "id": "p6",
@@ -1024,8 +1042,17 @@ window.SUCHE_DATEN = [
 "neu": false,
 "bilder": [
 "https://fra1.digitaloceanspaces.com/unio-prod/uploads/50961f5d-0c8f-48f7-86e1-f31f80c82745-cam04241g0-pr0308-still001.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/uploads/4c99b47a-b52a-421a-aaca-7e6ac783a919-cam04241g0-pr0308-still006.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/uploads/069a4a24-994a-4a33-b441-1767c99f5677-cam04241g0-pr0308-still004.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/project/6/media/45b36f15-51a7-4c08-9335-9ba349006007-e3de9617974b4b5da229a8accddf8370_100_cam04241g0-pr0351-still012.jpg"
-]
+],
+"art": "Wohnbau",
+"reserviert": 0,
+"qmVon": 74.63,
+"qmBis": 162.09,
+"ziVon": 3,
+"ziBis": 6,
+"mkName": "Dipl.-Ing. Laurenz Horn"
 },
 {
 "id": "p5",
@@ -1051,11 +1078,18 @@ window.SUCHE_DATEN = [
 "neu": false,
 "bilder": [
 "https://fra1.digitaloceanspaces.com/unio-prod/project-draft-upload/2611c3f8-0b3c-44c5-a65b-14d411cc56ec/media/aa2f10d9-76e2-4082-9670-fec658757d2c-c9cd19042c0746c8b77238c65d6e150b_100_cam04241g0-pr0313-still006.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/project-draft-upload/2611c3f8-0b3c-44c5-a65b-14d411cc56ec/media/217f551e-1dfd-4932-b387-d871a27f7e75-58d7c102b1aa4fc69526d58e4876bce8_100_cam04241g0-pr0308-still004.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/project/5/media/5ca8b462-4374-4c92-a7eb-823d98a0fa4b-f8b8716373db443f878d881622a2fbfa_100_cam04241g0-pr0310-still001.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/project/5/media/a90fe60f-35ab-4725-a742-d15b12657f64-e825cb010df64c009e03dce7add5018e_100_cam04241g0-pr0310-still012.jpg",
-"https://fra1.digitaloceanspaces.com/unio-prod/project/5/media/48018c07-e347-4f2b-9bb4-97bb6178d523-474691cc343c4a658e68c3c640e27693_100_cam04241g0-pr0311-still002.jpg",
-"https://fra1.digitaloceanspaces.com/unio-prod/project/5/media/77477996-4001-47b6-af75-c4f57e38e77f-f628a7e3915e4ebd9def079d7b1ab64a_100_cam04241g0-pr0311-still006.jpg"
-]
+"https://fra1.digitaloceanspaces.com/unio-prod/project/5/media/48018c07-e347-4f2b-9bb4-97bb6178d523-474691cc343c4a658e68c3c640e27693_100_cam04241g0-pr0311-still002.jpg"
+],
+"art": "Wohnbau",
+"reserviert": 0,
+"qmVon": 72.84,
+"qmBis": 76.67,
+"ziVon": 3,
+"ziBis": 3,
+"mkName": "Dipl.-Ing. Laurenz Horn"
 },
 {
 "id": 220,
