@@ -17,6 +17,7 @@ Vorgabe von Daniel, 20.11.2026: Bevor ein Element gestaltet wird, immer zuerst a
 - Keine Trennpunkte (Mittelpunkt als Trenner zwischen Angaben). Stattdessen Komma oder eigene Zeile. Vorgabe von Daniel, 22.11.2026. Der Bau-Schritt ersetzt sie in Variante 2 und 3 als Sicherheitsnetz, neue Texte kommen trotzdem ohne aus.
 - Nur die Marken-Schriften Power Grotesk und Outfit (über `var(--font-display)` und `var(--font-mono)`), keine anderen Schriften. Symbole, die beiden fehlen, kommen in Variante 2 und 3 aus "UNIO Symbole" (`assets/fonts/symbole`). Knöpfe und Felder erben die Seitenschrift.
 - Firmierung: Die Marke heißt UNIO (immer in Großbuchstaben). Das Unternehmen heißt laut Impressum UNIO-VERSE GmbH, Kärntner Straße 12/6-9, 1010 Wien, FN 678047 d. In Rechtstexten, im Cookie-Hinweis und überall, wo die Firma genannt wird, genau so schreiben (Quelle im Code: `UNIO_FIRMA` in `site-shared.jsx`).
+- Founder tragen überall, wo sie bei den Maklern oder an einem Objekt gezeigt werden, nur die Bezeichnung "Founder", ohne Zusatz (keine Disziplin, kein Ort, kein "Makler"). Vorgabe von Daniel, 01.12.2026. Founder sind: Wenzel Wächter, Nikita Neznamov, Johannes Lindner, Florian Hörmann, Fabian Fuhrmann, Jacob Kapsch, Daniel Hayden, Marcin Fituch.
 - Keine erfundenen Namen, Zahlen oder Stimmen. Echte Partner aus `MAKLER_DB` in `ui_kits/homepage/site-shared.jsx`.
 
 ## Bauen

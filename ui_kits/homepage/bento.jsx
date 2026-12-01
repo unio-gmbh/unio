@@ -265,7 +265,7 @@ function AnsprechTile() {
         </span>
         <div>
           <div style={{ font: "500 15px var(--font-display)", color: "#FFFFFF" }}>Nikita Neznamov</div>
-          <span className="u-label" style={{ fontSize: 10, color: "rgba(255,245,239,0.88)" }}>Founder · Wien</span>
+          <span className="u-label" style={{ fontSize: 10, color: "rgba(255,245,239,0.88)" }}>{window.IST_V2 ? "Founder" : "Founder · Wien"}</span>
         </div>
       </div>
     </BCard>

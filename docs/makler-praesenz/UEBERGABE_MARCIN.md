@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 01.12.2026, Version 22 (zusätzlich: Cookie-Hinweis im UNIO Design, Firmierung UNIO-VERSE GmbH, Einladung auf der Partner-Seite neu formatiert) |
+| Stand dieses Dokuments | 01.12.2026, Version 22a (zusätzlich: Founder tragen nur die Bezeichnung "Founder") |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -705,3 +705,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 01.12.2026 | 21 | Suche: Makler oben rechts im Objektbild mit echter Zuordnung von den Detailseiten, Mietobjekte ergänzt, Liste als Kartenraster statt Tabelle, Feed links mit Lagekarte und Preisvergleich statt Lern-Hinweis, Feed am Handy vollflächig mit Seitennavigation und unterer Leiste (MP-34). |
 | 01.12.2026 | 21a | Suche: Preis pro m² überall entfernt. Feed: ganzer Textblock führt auf die Detailseite, nach dem Zurückgehen steht der Feed wieder beim selben Objekt. |
 | 01.12.2026 | 22 | Cookie-Hinweis im UNIO Design mit Einstellungen, gleich großen Knöpfen und Karten-Platzhalter. Firmierung UNIO-VERSE GmbH laut Impressum. Einladung "Dein Platz im CIRCLE." auf `/partner2` neu formatiert, Raster dort unter 1100 Pixel dreispaltig (MP-35). |
+| 01.12.2026 | 22a | Bezeichnung der Founder: überall nur "Founder", ohne Zusatz. Betrifft das Makler-Register `MAKLER_DB` (CIRCLE-Streifen, Übersicht `/partner2`, Film im Hero der CIRCLE-Seite), die Ansprechpartner-Kachel im System-Bereich und die Makler-Angaben zu Wenzel Wächter auf den Objektseiten `/projekt2` und `/ux/objekt2` samt Chat. Für die Plattform: bei Foundern als Rolle nur "Founder" ausgeben. Die Disziplinen (Vertrieb, Marketing, Technologie) stehen weiter nur auf der Story-Seite. |
