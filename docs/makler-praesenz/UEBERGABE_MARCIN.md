@@ -1,6 +1,6 @@
 # Makler-Präsenz: Übergabe an die Plattform
 
-Für: Marcin · Von: Daniel (Ad Boutique) · Laufendes Dokument
+Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
@@ -105,7 +105,7 @@ Regeln:
 
 ### MP-01 Makler-Daten bereitstellen
 
-Status: Entwurf · Aufwand: klein bis mittel · Voraussetzung für alles Weitere
+Status: Entwurf, Aufwand: klein bis mittel, Voraussetzung für alles Weitere
 
 - `agents` in der Such-Antwort füllen (Felder siehe Abschnitt 4).
 - Eine Bildquelle je Person für Objektseite, Karte und Maklerseite.
@@ -118,7 +118,7 @@ Abnahme:
 
 ### MP-02 Makler-Kreis auf der Objektkarte
 
-Status: Entwurf · Aufwand: klein · Referenz gebaut (Version 2)
+Status: Entwurf, Aufwand: klein, Referenz gebaut (Version 2)
 
 Wo live: Karten auf der Startseite (Abschnitt "Finde dein nächstes Zuhause") und in `/listing`. Später auch Merkliste und Objekte auf Projektseiten.
 
@@ -150,7 +150,7 @@ Abnahme:
 
 ### MP-20 Objektkarte: Status und Projekt (Version 5)
 
-Status: Entwurf · Referenz gebaut: `/immobilien2` (`PropCard` in `ui_kits/homepage/site-shared.jsx`)
+Status: Entwurf, Referenz gebaut: `/immobilien2` (`PropCard` in `ui_kits/homepage/site-shared.jsx`)
 
 Rückmeldung Daniel: Die Marke "Aktiv" mit Punkt wirkt wie aus einem Baukasten, die Nachfrage-Zahl soll vorerst weg, und ein Projekt muss sofort als Projekt erkennbar sein.
 
@@ -168,7 +168,7 @@ Bestandsaufnahme aller Animationen und Vorschläge je Element liegen als Auswahl
 
 ### MP-22 Hero Startseite und Hero CIRCLE (Version 6)
 
-Status: Entwurf · Referenz gebaut: `/2` und `/makler2` (`ui_kits/homepage/hero-neu.jsx`). Der bisherige Hero bleibt zum Vergleich unter `/2?hero=alt` und `/makler2?hero=alt`.
+Status: Entwurf, Referenz gebaut: `/2` und `/makler2` (`ui_kits/homepage/hero-neu.jsx`). Der bisherige Hero bleibt zum Vergleich unter `/2?hero=alt` und `/makler2?hero=alt`.
 
 Vorbilder, am 20.11.2026 selbst im Browser angesehen: rivian.com (Bild als eingerückte Karte mit runden Ecken), apple.com/macbook-air (eine ruhige große Zeile, Inhalte in Karten), aman.com (ein Bild, kaum Text), landonorris.com (der Mensch als Hero, Porträt wird beim Scrollen zur Karte), linear.app (Zeilen steigen aus einer Maske).
 
@@ -185,7 +185,7 @@ CIRCLE-Seite:
 
 ### MP-32 Neue Immobilien-Suche mit Filtern (Version 19)
 
-Status: Entwurf, gebaut auf `/immobilien2` (auch `/immobilien3`, `/immobilien4`) · 01.12.2026 · bisherige Variante-2-Suche unter `/immobilien2?suche=alt`
+Status: Entwurf, gebaut auf `/immobilien2` (auch `/immobilien3`, `/immobilien4`), 01.12.2026, bisherige Variante-2-Suche unter `/immobilien2?suche=alt`
 
 **Ausgangslage live (`app.unio.at/listing`).** Links eine Formularspalte (Kaufen oder Mieten, Ort, Objekttyp als Auswahl, Preis von und bis als freie Felder, Zimmer mindestens, Fläche von und bis), in der Mitte die Google-Karte mit Preis-Pins und Sammel-Pin, rechts zwei Kartenspalten, Sortierung "Neueste". Am Handy öffnet "Filter" ein Blatt mit "34 Ergebnisse anzeigen". Funktional, aber formularlastig: Man sieht nicht, wo die Preise liegen, keine Schnellfilter, keine Zahlen an den Optionen, man kann in leere Ergebnisse laufen.
 
@@ -214,7 +214,7 @@ Störer: "Du willst verkaufen?" nach dem 4. Treffer (ab 7 Treffern), "Zuerst bei
 
 ### MP-31 Zurückgenommen, Hero ohne Durchblitzen, Variante 4 (Version 18)
 
-Status: umgesetzt · 23.11.2026
+Status: umgesetzt, 23.11.2026
 
 **Zurückgenommen.** Die verkürzten Bewegungsdauern aus MP-30 (180, 560 und 420 ms) und der stärkere Knopf-Druck (0,96) sind wieder raus. Laut Daniel liefen damit das Laufband im Abschnitt "Marke" der CIRCLE-Seite und der Reiterwechsel der Produkt-Karten auf der Startseite schlechter. Es gelten wieder 450, 800 und 1100 ms aus `tokens/materials.css`. Alles andere aus MP-30 bleibt (Klickflächen, Rütteln bei Fehlern, Suche, leerer Zustand, Karte).
 
@@ -226,7 +226,7 @@ Status: umgesetzt · 23.11.2026
 
 ### MP-30 Bewegung und Bedienung nach "20 Principles of UX & Animation" (Version 17)
 
-Status: umgesetzt in Variante 2 und 3 · Grundlage: Video von Daniel vom 23.11.2026 (charles.unemployed, "20 Principles of UX & Animation")
+Status: umgesetzt in Variante 2 und 3, Grundlage: Video von Daniel vom 23.11.2026 (charles.unemployed, "20 Principles of UX & Animation")
 
 | Prinzip | Befund | Umsetzung |
 |---|---|---|
@@ -265,7 +265,7 @@ Technik: Stilblock `BEWEGUNG_STIL` in `build/build.mjs`, nur für die Homepage-S
 
 ### MP-29 Schriften: nur Marken-Schriften, eigene Symbol-Schrift (Version 16)
 
-Status: umgesetzt in Variante 2 und 3 · geprüft am 22.11.2026
+Status: umgesetzt in Variante 2 und 3, geprüft am 22.11.2026
 
 **Prüfung.** Daniel wollte wissen, ob irgendwo Claude- oder Anthropic-Schriften verwendet werden. Ergebnis: nein. Im Repo liegen nur Power Grotesk (`assets/fonts/PowerGrotesk-*`), Outfit (`assets/fonts/outfit/`) und eine alte, nicht mehr eingebundene JetBrains Mono. Keine Styrene, Tiempos, Copernicus, Anthropic Sans/Serif oder ähnliches, auch nicht über Google Fonts oder andere externe Quellen. Gemessen wurde im Browser über Chrome (`CSS.getPlatformFontsForNode`), welche Schrift je Textstelle wirklich gezeichnet wird: 32 Seitenzustände von Variante 2 und 3, rund 131.000 Zeichen.
 
@@ -282,9 +282,9 @@ Nach der Änderung: 0 Zeichen in Systemschrift. Für die Plattform: dieselbe Sym
 
 ### MP-28 Keine Trennpunkte, weitere Formen für Highlight-Objekte (Version 15)
 
-Status: Trennpunkte umgesetzt in Variante 2 und 3 · Highlight-Formen zur Auswahl auf `/vorlagen2`
+Status: Trennpunkte umgesetzt in Variante 2 und 3, Highlight-Formen zur Auswahl auf `/vorlagen2`
 
-**Keine Trennpunkte.** Vorgabe von Daniel vom 22.11.2026: Der Mittelpunkt als Trenner ("Verfügbar · 131 m² · 4 Zi.") wird nirgends mehr verwendet. In Variante 2 und 3 ersetzt der Bau-Schritt ihn überall durch ein Komma ("Verfügbar, 131 m², 4 Zi."): Funktion `ohneStriche` in `build/build.mjs`, sie greift für Seiten, Skripte, das Designsystem-Bundle (eigene bereinigte Kopie unter `assets/js2/`) und die UX-Vorschauen `explore2` und `objekt2`. Seitentitel nutzen einen senkrechten Strich. Die Lagedaten der Objektseite (`assets/data/lage/*.json`) werden beim Laden bereinigt. Geprüft: 29 Seitenzustände im Browser, kein Fund. Für die Plattform heißt das: in allen Aufzählungen Komma oder eigene Zeile statt Mittelpunkt, auch in Karten, Etiketten, Fußzeile und Seitentiteln. Variante 1 ist unverändert.
+**Keine Trennpunkte.** Vorgabe von Daniel vom 22.11.2026: Der Mittelpunkt als Trenner ("Verfügbar, 131 m², 4 Zi.") wird nirgends mehr verwendet. In Variante 2 und 3 ersetzt der Bau-Schritt ihn überall durch ein Komma ("Verfügbar, 131 m², 4 Zi."): Funktion `ohneStriche` in `build/build.mjs`, sie greift für Seiten, Skripte, das Designsystem-Bundle (eigene bereinigte Kopie unter `assets/js2/`) und die UX-Vorschauen `explore2` und `objekt2`. Seitentitel nutzen einen senkrechten Strich. Die Lagedaten der Objektseite (`assets/data/lage/*.json`) werden beim Laden bereinigt. Geprüft: 29 Seitenzustände im Browser, kein Fund. Für die Plattform heißt das: in allen Aufzählungen Komma oder eigene Zeile statt Mittelpunkt, auch in Karten, Etiketten, Fußzeile und Seitentiteln. Variante 1 ist unverändert.
 
 **Highlight-Objekte auf der Startseite**, fünf weitere Formen (Vorlagen 1D bis 1H, Quelle `page-vorlagen.jsx`):
 
@@ -298,7 +298,7 @@ Status: Trennpunkte umgesetzt in Variante 2 und 3 · Highlight-Formen zur Auswah
 
 ### MP-27 Bewegte Bilder: Störer in der Suche, Startscreens, Teaser (Version 12)
 
-Status: Störer gebaut auf `/immobilien2` · übrige Vorlagen zur Auswahl auf `/vorlagen2#effekt` · Aufwand: klein
+Status: Störer gebaut auf `/immobilien2`, übrige Vorlagen zur Auswahl auf `/vorlagen2#effekt`, Aufwand: klein
 
 Prinzip: echte Straßenansichten, in denen das Haus still steht und nur die Menschen gehen. Die erste Fassung mit künstlichen Gestalten (Version 10) ist verworfen und entfernt.
 
@@ -335,21 +335,21 @@ Auf Bauträger und Story bleibt der Startscreen am Desktop stehen und der nächs
 
 ### MP-26 Vorlagen-Seite und Seitenstruktur (Version 9)
 
-Status: Entwurf, Auswahl durch Daniel offen · Referenz: `/vorlagen2` (`ui_kits/homepage/page-vorlagen.jsx`)
+Status: Entwurf, Auswahl durch Daniel offen, Referenz: `/vorlagen2` (`ui_kits/homepage/page-vorlagen.jsx`)
 
 Alle zehn Vorschläge aus MP-25 sind als echte Bausteine gebaut, je in zwei bis drei Varianten, mit Kennungen wie 1A oder 3B. Reiter: Startseite, CIRCLE, Bauträger, Story, Struktur.
 
 | Kennung | Baustein | Varianten |
 |---|---|---|
-| 1 | Objekte in Reihen | A drei Reihen mit Pfeilen · B eine Reihe mit Themen als Reiter · C ein großes und vier kleine Objekte |
-| 2 | Zahlenzeile | A drei Spalten mit Linien · B Zeilen auf dem Raster · C ein Satz |
-| 3 | Aussage-Abschnitt | A mittig mit Bild darunter · B Satz links, Bild rechts · C Satz im Bild |
+| 1 | Objekte in Reihen | A drei Reihen mit Pfeilen, B eine Reihe mit Themen als Reiter, C ein großes und vier kleine Objekte |
+| 2 | Zahlenzeile | A drei Spalten mit Linien, B Zeilen auf dem Raster, C ein Satz |
+| 3 | Aussage-Abschnitt | A mittig mit Bild darunter, B Satz links, Bild rechts, C Satz im Bild |
 | 4 | Objekt im Fokus | A helle, B dunkle, C Akzentfläche |
-| 5 | System mit Reitern | A Reiter über dem Bild · B Liste links, Bild rechts |
-| 6 | Navigation | A Form bleibt, Grund blendet ein · B volle Breite mit Linie · Alt wie heute |
-| 7 | Verwaltung (CIRCLE) | A Tafeln zum Schieben · B Überschrift bleibt stehen, Schritte laufen |
-| 8 | Zuerst bei UNIO | A dunkle Reihe · B Liste mit Vormerken |
-| 9 und 10 | Schalter Bewegung, Fuß der Seite | A heller Fuß, Schalter als Text · B dunkler Fuß, Schalter als Schieber |
+| 5 | System mit Reitern | A Reiter über dem Bild, B Liste links, Bild rechts |
+| 6 | Navigation | A Form bleibt, Grund blendet ein, B volle Breite mit Linie, Alt wie heute |
+| 7 | Verwaltung (CIRCLE) | A Tafeln zum Schieben, B Überschrift bleibt stehen, Schritte laufen |
+| 8 | Zuerst bei UNIO | A dunkle Reihe, B Liste mit Vormerken |
+| 9 und 10 | Schalter Bewegung, Fuß der Seite | A heller Fuß, Schalter als Text, B dunkler Fuß, Schalter als Schieber |
 | BH, SH | Hero Bauträger, Hero Story | je A und B in der Form der neuen Startseite |
 
 Hero-Auswahl der Startseite: B, C und G sind entfernt, es bleiben A, D, E, F und der bisherige Hero.
@@ -389,7 +389,7 @@ Status: Entwurf, Auswahl durch Daniel offen
 
 ### MP-24 Hero-Vorschläge Startseite und geschnittener Film (Version 7)
 
-Status: Entwurf, Auswahl durch Daniel offen · Referenz: `/2?hero=a`, `b`, `c`, `d` (`ui_kits/homepage/hero-neu.jsx`, Umschalter unten links)
+Status: Entwurf, Auswahl durch Daniel offen, Referenz: `/2?hero=a`, `b`, `c`, `d` (`ui_kits/homepage/hero-neu.jsx`, Umschalter unten links)
 
 - **A, Film wird zur Karte:** wie MP-22.
 - **B, Mensch und Raum:** links Überschrift, Absatz und Knöpfe über sieben Spalten, rechts über fünf Spalten ein hoher Film, in dem der Makler selbst durch ein Objekt führt (Rundgang Wenzel Wächter, Jardin Hermes).
@@ -400,15 +400,15 @@ Geschnittener Film (`assets/team/editorial/circle-schnitt.mp4`, 10,4 Sekunden, S
 
 ### MP-23 Makler auf der Objektseite: Zeile und Karte (Version 6)
 
-Status: Entwurf, von Daniel ausgewählt (Wege A und B zusammen) · Referenz: `/projekt2` und `/ux/objekt2`
+Status: Entwurf, von Daniel ausgewählt (Wege A und B zusammen), Referenz: `/projekt2` und `/ux/objekt2`
 
 - Zeile unter dem Titel wie MP-04.
-- Zusätzlich in der rechten Spalte direkt unter dem Preis eine Karte (`.mkk`): Kreis 56 mit dem natürlichen Foto, Name, "Immobilienberater · UNIO Partner", ein Satz in Ich-Form ("Ich kenne dieses Penthouse, das Haus und die Lage. Fragen zu Preis, Finanzierung und Ablauf beantworte ich persönlich, auch vor einer Besichtigung."), Knopf "Frag {Vorname}", darunter Textlinks Anrufen und E-Mail.
+- Zusätzlich in der rechten Spalte direkt unter dem Preis eine Karte (`.mkk`): Kreis 56 mit dem natürlichen Foto, Name, "Immobilienberater, UNIO Partner", ein Satz in Ich-Form ("Ich kenne dieses Penthouse, das Haus und die Lage. Fragen zu Preis, Finanzierung und Ablauf beantworte ich persönlich, auch vor einer Besichtigung."), Knopf "Frag {Vorname}", darunter Textlinks Anrufen und E-Mail.
 - Der Satz kommt je Objekt vom Makler (Feld in der Objektanlage). Ohne Satz entfällt der Absatz.
 
 ### MP-03 Link von der Objektseite zur Maklerseite
 
-Status: Entwurf · Aufwand: sehr klein
+Status: Entwurf, Aufwand: sehr klein
 
 Im heutigen Feld "Kontaktdaten" (später in der Makler-Zeile, MP-04) Name und Kreis mit `profileUrl` verlinken und eine Zeile "Profil und weitere Objekte" ergänzen. Nur wenn `profileUrl` gesetzt ist.
 
@@ -416,7 +416,7 @@ Abnahme: Von der Objektseite eines Objekts von Lara Jonas kommt man mit einem Kl
 
 ### MP-04 Makler-Zeile unter dem Titel (ersetzt "Kontaktdaten")
 
-Status: Entwurf · Aufwand: klein · Referenz gebaut (Version 2)
+Status: Entwurf, Aufwand: klein, Referenz gebaut (Version 2)
 
 Wo live: `/property/{slug}`, direkt unter Titel und Ortszeile, vor Preis und Kennzahlen. Das Feld "Kontaktdaten" in der rechten Spalte entfällt.
 
@@ -437,19 +437,19 @@ Status: verworfen in Version 2 (zu viele Ebenen). Die Nummer bleibt reserviert.
 
 ### MP-06 Begleitende Leiste mobil
 
-Status: Entwurf · Aufwand: klein · Referenz noch nicht gebaut
+Status: Entwurf, Aufwand: klein, Referenz noch nicht gebaut
 
 Die feste Leiste unten zeigt links Kreis 32 und Vorname, rechts den Hauptknopf "{Vorname} fragen". Ersetzt "Kontakt & Anfrage".
 
 ### MP-07 Wording
 
-Status: Entwurf · Aufwand: sehr klein · Texte in [PLAN.md](PLAN.md), Abschnitt 7
+Status: Entwurf, Aufwand: sehr klein, Texte in [PLAN.md](PLAN.md), Abschnitt 7
 
 Vor der Umsetzung offen: Du oder Sie, Rollenbezeichnung, juristische Prüfung.
 
 ### MP-14 CIRCLE-Gesichter
 
-Status: Entwurf · Aufwand: klein bis mittel · Referenz gebaut (Fassung 3)
+Status: Entwurf, Aufwand: klein bis mittel, Referenz gebaut (Fassung 3)
 
 Wo live: Startseite direkt nach der Objekt-Vorschau, und `/makler` nach dem Abschnitt zur eigenen Marke.
 
@@ -470,8 +470,8 @@ Verhalten:
 Dateien je Person: Standbild 928 mal 1152 Pixel (JPG, rund 70 KB) und Film 720 Pixel breit, 5 Sekunden, ohne Ton (MP4, rund 0,5 bis 0,7 MB). Vorlagen in `assets/team/editorial/`, Originale im Drive-Ordner von Daniel.
 
 Texte:
-- Startseite: "Hinter jedem Objekt steht ein Mensch." · "Die Makler im CIRCLE kennen ihre Objekte und ihr Grätzl. Sie beraten persönlich, von der ersten Frage bis zum Notar." · Knopf "CIRCLE entdecken"
-- CIRCLE-Seite: "Der CIRCLE wächst." · "Im CIRCLE steht deine Person vorn: mit eigener Seite, eigenem Auftritt und sichtbar bei jedem deiner Objekte." · Knopf "Platz im CIRCLE anfragen"
+- Startseite: "Hinter jedem Objekt steht ein Mensch.", "Die Makler im CIRCLE kennen ihre Objekte und ihr Grätzl. Sie beraten persönlich, von der ersten Frage bis zum Notar.", Knopf "CIRCLE entdecken"
+- CIRCLE-Seite: "Der CIRCLE wächst.", "Im CIRCLE steht deine Person vorn: mit eigener Seite, eigenem Auftritt und sichtbar bei jedem deiner Objekte.", Knopf "Platz im CIRCLE anfragen"
 
 Daten: Partner mit Editorial-Material und Freigabe für die öffentliche Darstellung. Reihenfolge nicht nach Leistung. Braucht je Makler die Felder Standbild, Film und "öffentlich zeigen".
 
@@ -483,7 +483,7 @@ Abnahme:
 
 ### MP-15 Suchseite `/listing` beruhigen
 
-Status: Entwurf · Aufwand: mittel · Referenz für die Karte: `/immobilien2`
+Status: Entwurf, Aufwand: mittel, Referenz für die Karte: `/immobilien2`
 
 Befund am Live-Stand (Bildschirmfoto von Daniel, 20.11.2026): Die Seite wirkt unruhig, weil gleichartige Dinge verschieden aussehen und Karten verschieden hoch sind.
 
@@ -491,7 +491,7 @@ Befund am Live-Stand (Bildschirmfoto von Daniel, 20.11.2026): Die Seite wirkt un
 |---|---|---|
 | Kartenhöhe | Jede Karte ist so hoch wie ihr Text: mal mit Beschreibung, mal ohne, mal ein-, mal zweizeilig. Die Reihen springen | Feste Zeilen: Preis, Titel (eine Zeile), Ort, eine Datenzeile. Beschreibung raus aus der Karte |
 | Preis | "€ 1.900.000 - € 1.950.000" und an anderer Stelle "€ 499.000,00" mit Cent | Ohne Cent. Bei Projekten "ab € 349.800" statt Spanne |
-| Zusatzangaben | "2 EINHEITEN", "16/27 VERFÜGBAR", "7 EINHEITEN" stehen mal unter, mal neben dem Preis | Immer an derselben Stelle: eine Datenzeile unten, zum Beispiel "27 Einheiten · 16 verfügbar" |
+| Zusatzangaben | "2 EINHEITEN", "16/27 VERFÜGBAR", "7 EINHEITEN" stehen mal unter, mal neben dem Preis | Immer an derselben Stelle: eine Datenzeile unten, zum Beispiel "27 Einheiten, 16 verfügbar" |
 | Marken im Bild | Zwei Marken nebeneinander: "Projekt" (dunkel) und "Zum Verkauf" (hell). "Zum Verkauf" ist durch den Filter Kaufen ohnehin klar | Nur noch eine Marke und nur, wenn sie etwas sagt ("Projekt", "Neu", "Reserviert") |
 | Titel | Abgeschnitten mit drei Punkten, teils in Versalien | Eine Zeile, Schreibweise normalisieren, Länge schon bei der Anlage begrenzen |
 | Karten-Pins | Drei Sorten: schwarze Preis-Pille, orange Preis-Pille, orange Sammel-Pille. Sie überlappen sich | Eine Form. Ruhe: hell mit dunklem Text. Aktiv oder überfahren: dunkel. Sammel-Pins als Kreis mit Zahl |
@@ -509,7 +509,7 @@ Abnahme:
 
 ### MP-16 Übersicht aller Partner
 
-Status: Entwurf · Aufwand: klein · Referenz gebaut: `/partner2` (`ui_kits/homepage/page-partner.jsx`)
+Status: Entwurf, Aufwand: klein, Referenz gebaut: `/partner2` (`ui_kits/homepage/page-partner.jsx`)
 
 Eine Seite mit allen Partnern als Raster großer Porträts (4:5, vier Spalten, mobil zwei), Name im Bild, Klick zur Maklerseite. Die letzte Reihe wird immer gefüllt: Der freie Rest ist eine orange Fläche "Dein Platz im CIRCLE." mit Link zur Bewerbung. Erreichbar über "Alle Partner ansehen" im CIRCLE-Bereich. Vorschlag für die Adresse in der Plattform: `/partner` oder `/circle`.
 
@@ -517,7 +517,7 @@ Offen: Alexander Maurer hat kein Porträt aus der Editorial-Serie, sein Bild fä
 
 ### MP-17 Raster und Seitenrand
 
-Status: Entwurf · Aufwand: klein
+Status: Entwurf, Aufwand: klein
 
 Befund: Die Abschnitte der Marketingseiten nutzen gemischt 5, 6, 7 und 8 Prozent Seitenrand. Dadurch springen linke Kanten von Abschnitt zu Abschnitt. In Variante 2 sind alle auf 6 Prozent gezogen (im Build, Funktion `einRand` in `build/build.mjs`). Kopfzeilen neuer Abschnitte nutzen dasselbe Spaltenmaß wie die Komponente `Chapter`.
 
@@ -527,13 +527,13 @@ Für die Plattform: einen Rand und ein Spaltenmaß als feste Größen festlegen 
 
 ### MP-18 Story-Grafik
 
-Status: Entwurf · Aufwand: sehr klein · Referenz: `/story2`
+Status: Entwurf, Aufwand: sehr klein, Referenz: `/story2`
 
 In der Grafik "wie UNIO sich zusammensetzt" steht die Beschriftung des untersten Knotens ("Technologie & Automation") jetzt unter dem Knoten. Darüber liefen die Linien durch den Text.
 
 ### MP-19 Makler im Bewegtbild
 
-Status: Entwurf · Referenz: `/ux/explore2` (erster Film "Jardin Hermes")
+Status: Entwurf, Referenz: `/ux/explore2` (erster Film "Jardin Hermes")
 
 Im Feed erscheinen Filme, in denen der Makler selbst durch das Objekt führt (Material von Daniel: Rundgang mit Wenzel Wächter). Derselbe Film gehört später auf die Objektseite direkt zur Makler-Zeile.
 
@@ -605,7 +605,7 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 20.11.2026 | 4 | Makler-Kreise neutraler (weniger Orange). Neu: Partner-Übersicht `/partner2` (MP-16), einheitlicher Seitenrand und Raster-Werkzeug in Variante 2 (MP-17), Story-Grafik korrigiert (MP-18), Makler-Film im Feed (MP-19), Vorschläge für die Suchseite (MP-15). Kopfzeilen der neuen Abschnitte auf das Spaltenmaß von `Chapter` gelegt. |
 | 20.11.2026 | 5 | Objektkarte ohne "Aktiv" und ohne Nachfrage, Projekte klar markiert (MP-20). Übersicht `/partner2` zeigt alle elf Menschen, Porträt Alexander Maurer per Bild-KI in den Editorial-Stil übertragen (von Daniel freigegeben). Innenkanten in Variante 2 auf dem 12-Spalten-Raster (Helfer `spalten(n)`). Versionskennung an v2-Skripten und Makler-Bildern: Ohne sie zeigte der Browser nach Änderungen den alten Stand, weil `/assets` ein Jahr gehalten wird. Gedankenstriche in den Texten von Variante 2 ersetzt. Auswahlseite für Animationen erstellt (MP-21). |
 | 20.11.2026 | 6 | Kreise wieder mit natürlichen Originalfotos. Philipp Trattner ergänzt (verlinkt auf trattner-soehne.at), Film für Alexander Maurer erzeugt. Neue Heroes für Startseite und CIRCLE-Seite (MP-22). Objektseite mit Zeile und Karte (MP-23). Raster: zweispaltige Aufteilungen und Kartenreihen in allen Abschnitten von Variante 2 liegen auf ganzen Spalten (Funktion `aufRaster` im Build). Noch neben dem Raster: Hero Bauträger, Hero Story, die festgehaltenen Abschnitte Verwaltung und Bewegung auf der CIRCLE-Seite, die Listen Vorteile und Bewerbung. |
-| 20.11.2026 | 7 | Hero der CIRCLE-Seite mit geschnittenem Film: Die Person wechselt, wenn vorne jemand vorbeigeht. Vier Hero-Vorschläge für die Startseite mit Umschalter (MP-24). Founder tragen im CIRCLE-Bereich die Position von der Story-Seite ("Founder · Vertrieb" usw.). Raster: Hero-Karten von Bauträger und Story auf dem Seitenrand, Liste Vorteile exakt in Spalte 2, Einzug der festgehaltenen Tafeln auf Spalte 2. |
+| 20.11.2026 | 7 | Hero der CIRCLE-Seite mit geschnittenem Film: Die Person wechselt, wenn vorne jemand vorbeigeht. Vier Hero-Vorschläge für die Startseite mit Umschalter (MP-24). Founder tragen im CIRCLE-Bereich die Position von der Story-Seite ("Founder, Vertrieb" usw.). Raster: Hero-Karten von Bauträger und Story auf dem Seitenrand, Liste Vorteile exakt in Spalte 2, Einzug der festgehaltenen Tafeln auf Spalte 2. |
 | 20.11.2026 | 8 | Film neu geschnitten: zwölf Menschen, schneller, Gesichter deckungsgleich. Hero A angepasst (Knöpfe nebeneinander, Zeile darunter entfernt), neue Vorschläge E, F, G. Abschnitt Internationalisierung auf der CIRCLE-Seite. Zehn weitere Vorschläge mit Vorbildern (MP-25). |
 | 20.11.2026 | 9 | Vorlagen-Seite `/vorlagen2` mit zehn Bausteinen in je zwei bis drei Varianten, dazu Vorlagen für CIRCLE, Bauträger und Story und ein Vorschlag zur Seitenstruktur (MP-26). Hero-Vorschläge B, C und G aus der Auswahl genommen. |
 | 20.11.2026 | 9a | Mit dem bisherigen Hero (`/2?hero=alt`) stehen die CIRCLE-Gesichter weiter unten: nach dem System-Bereich, direkt vor den Zielgruppen. |
