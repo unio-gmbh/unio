@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 01.12.2026, Version 22a (zusätzlich: Founder tragen nur die Bezeichnung "Founder") |
+| Stand dieses Dokuments | 01.12.2026, Version 22b (zusätzlich: seitliche Reihen ohne senkrechtes Spiel) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -706,3 +706,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 01.12.2026 | 21a | Suche: Preis pro m² überall entfernt. Feed: ganzer Textblock führt auf die Detailseite, nach dem Zurückgehen steht der Feed wieder beim selben Objekt. |
 | 01.12.2026 | 22 | Cookie-Hinweis im UNIO Design mit Einstellungen, gleich großen Knöpfen und Karten-Platzhalter. Firmierung UNIO-VERSE GmbH laut Impressum. Einladung "Dein Platz im CIRCLE." auf `/partner2` neu formatiert, Raster dort unter 1100 Pixel dreispaltig (MP-35). |
 | 01.12.2026 | 22a | Bezeichnung der Founder: überall nur "Founder", ohne Zusatz. Betrifft das Makler-Register `MAKLER_DB` (CIRCLE-Streifen, Übersicht `/partner2`, Film im Hero der CIRCLE-Seite), die Ansprechpartner-Kachel im System-Bereich und die Makler-Angaben zu Wenzel Wächter auf den Objektseiten `/projekt2` und `/ux/objekt2` samt Chat. Für die Plattform: bei Foundern als Rolle nur "Founder" ausgeben. Die Disziplinen (Vertrieb, Marketing, Technologie) stehen weiter nur auf der Story-Seite. |
+| 01.12.2026 | 22b | Seitliche Scroll-Reihen (zuerst aufgefallen bei den Schnellfiltern der Suche am Handy) ließen sich beim Wischen 5 Pixel nach oben und unten schieben. Ursache: die unsichtbaren Klickflächen um Knöpfe (MP-30) ragen über die Reihe hinaus, und eine Reihe mit `overflow-x: auto` scrollt dann auch senkrecht. Behoben mit `overflow-y: hidden` an der Reihe und als allgemeine Regel für alle Reihen mit `overflow-x: auto` im Stilblock der Varianten 2 bis 4. Für die Plattform: seitliche Reihen immer mit `overflow-y: hidden` anlegen. |

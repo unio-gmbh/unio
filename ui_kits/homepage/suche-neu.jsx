@@ -162,7 +162,7 @@ const SSTIL = `
 .s-regler:active::-webkit-slider-thumb{transform:scale(1.12);cursor:grabbing}
 .s-regler:focus-visible{outline:none}
 .s-regler:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px var(--signal),0 4px 12px rgba(11,10,9,.18)}
-.s-reihe{scrollbar-width:none}.s-reihe::-webkit-scrollbar{display:none}
+.s-reihe{scrollbar-width:none;overflow-y:hidden;overscroll-behavior-x:contain}.s-reihe::-webkit-scrollbar{display:none}
 @keyframes sAuf{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes sSeite{from{transform:translateX(100%)}to{transform:none}}
 @keyframes sUnten{from{transform:translateY(100%)}to{transform:none}}
@@ -940,7 +940,7 @@ function SucheNeu() {
     </div>
   );
   const themen = (
-    <div className="s-reihe" style={{ flex: "1 1 0", minWidth: 0, display: "flex", alignItems: "center", gap: 8, overflowX: "auto", padding: "2px 0", WebkitMaskImage: "linear-gradient(90deg, #000 calc(100% - 48px), transparent)", maskImage: "linear-gradient(90deg, #000 calc(100% - 48px), transparent)" }}>
+    <div className="s-reihe" style={{ flex: "1 1 0", minWidth: 0, display: "flex", alignItems: "center", gap: 8, overflowX: "auto", overflowY: "hidden", padding: "6px 0", margin: "-4px 0", WebkitMaskImage: "linear-gradient(90deg, #000 calc(100% - 48px), transparent)", maskImage: "linear-gradient(90deg, #000 calc(100% - 48px), transparent)" }}>
       {mob && typWahl}
       {chips.map(([t, weg]) => (
         <button key={t} type="button" onClick={weg} aria-label={t + " entfernen"} style={{ ...sChip(true, false, 40), flex: "none", padding: "0 8px 0 14px", font: "500 14px " + SG }}>

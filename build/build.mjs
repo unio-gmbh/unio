@@ -168,12 +168,15 @@ const SYMBOL_STIL = `<style>
    zurueckgenommen: Laufband und Produkt-Karten liefen damit schlechter. Es gelten wieder die Dauern aus tokens/materials.css.
    Fitts und groessere Klickflaechen: Links in Navigation und Fuss sowie alle Knoepfe bekommen eine unsichtbare Flaeche
    rund um sich (Ziel mindestens 44 Pixel), sichtbar bleibt alles gleich.
+   Seitliche Scroll-Reihen (overflow-x auto) sind senkrecht gesperrt: Die unsichtbaren Klickflaechen ragen sonst ueber
+   die Reihe hinaus und die Reihe laesst sich beim Wischen ein paar Pixel nach oben und unten schieben.
    Exaggerated feedback: Fehlermeldungen (role=alert) erscheinen mit einem kurzen Ruetteln.
    Aus den Reels vom 23.11.2026: keine einzelnen Woerter am Absatzende (text-wrap pretty) und ausgeglichene Ueberschriften
    (balance), gleich breite Ziffern in Etiketten (Outfit kann das, Power Grotesk nicht).
    Nur fuer die Seiten der Homepage, nicht fuer die UX-Vorschauen (die haben eigene Zusatz-Ebenen). */
 const BEWEGUNG_STIL = `<style>
 :where(nav a, footer a, button){position:relative;}
+[style*="overflow-x: auto"],[style*="overflow-x:auto"]{overflow-y:hidden;}
 :where(nav a, footer a)::after,.u-ziel::after{content:"";position:absolute;inset:-14px -10px;}
 :where(button)::after{content:"";position:absolute;inset:-7px;}
 .u-ziel{position:relative;}
