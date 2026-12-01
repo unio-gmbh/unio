@@ -1,7 +1,10 @@
-/* Echte Objekte der Live-Suche app.unio.at (oeffentliche Schnittstelle /api/listing/search), Stand 01.12.2026.
-   Erzeugt fuer den Entwurf der neuen Suche in Variante 2. Titel unveraendert (nur Striche und senkrechte Striche durch Kommas ersetzt), Merkmale aus den
-   Feldern balcony, terrace, loggia, garden, parkingSpace, cooling und additionalFeatures (Aufzug) abgeleitet.
+/* Echte Objekte der Live-Suche app.unio.at (oeffentliche Schnittstelle /api/listing/search, Kauf und Miete), Stand 01.12.2026.
+   Erzeugt fuer den Entwurf der neuen Suche in Variante 2. Titel unveraendert (nur Striche und senkrechte Striche durch
+   Kommas ersetzt), Merkmale aus den Feldern balcony, terrace, loggia, garden, parkingSpace, cooling und additionalFeatures
+   (Aufzug) abgeleitet. miete: Mietobjekt, preis ist dann die Gesamtmiete brutto pro Monat.
    bilder: bis zu fuenf Galeriebilder von der jeweiligen Detailseite (fuer den Feed).
+   mk, mkName: der Makler laut Feld Kontaktdaten der Detailseite. mk verweist auf MAKLER_DB, mkName steht bei Maklern,
+   die dort nicht gefuehrt sind. Projekte und ein Objekt nennen live keinen Makler.
    Nicht von Hand bearbeiten: im Betrieb kommen die Daten direkt aus der Schnittstelle. */
 window.SUCHE_DATEN = [
 {
@@ -30,7 +33,8 @@ window.SUCHE_DATEN = [
 "https://app.unio.at/api/media-files/public/property/247/7095",
 "https://app.unio.at/api/media-files/public/property/247/7096",
 "https://app.unio.at/api/media-files/public/property/247/7097"
-]
+],
+"mk": "lara-jonas"
 },
 {
 "id": 245,
@@ -58,7 +62,8 @@ window.SUCHE_DATEN = [
 "https://app.unio.at/api/media-files/public/property/245/7105",
 "https://app.unio.at/api/media-files/public/property/245/7106",
 "https://app.unio.at/api/media-files/public/property/245/7107"
-]
+],
+"mk": "lara-jonas"
 },
 {
 "id": 242,
@@ -93,7 +98,8 @@ window.SUCHE_DATEN = [
 "https://app.unio.at/api/media-files/public/property/242/6959",
 "https://app.unio.at/api/media-files/public/property/242/6960",
 "https://app.unio.at/api/media-files/public/property/242/6961"
-]
+],
+"mk": "nikita-neznamov"
 },
 {
 "id": 241,
@@ -127,7 +133,8 @@ window.SUCHE_DATEN = [
 "https://app.unio.at/api/media-files/public/property/241/6944",
 "https://app.unio.at/api/media-files/public/property/241/6945",
 "https://app.unio.at/api/media-files/public/property/241/6946"
-]
+],
+"mk": "nikita-neznamov"
 },
 {
 "id": 235,
@@ -153,7 +160,8 @@ window.SUCHE_DATEN = [
 "https://app.unio.at/api/media-files/public/property/235/7052",
 "https://app.unio.at/api/media-files/public/property/235/7055",
 "https://app.unio.at/api/media-files/public/property/235/7056"
-]
+],
+"mk": "marcus-weiss"
 },
 {
 "id": 229,
@@ -184,7 +192,8 @@ window.SUCHE_DATEN = [
 "https://app.unio.at/api/media-files/public/property/229/6840",
 "https://app.unio.at/api/media-files/public/property/229/6836",
 "https://app.unio.at/api/media-files/public/property/229/6837"
-]
+],
+"mk": "marcus-weiss"
 },
 {
 "id": 223,
@@ -215,7 +224,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/223/media/4844c7e4-93ef-46ab-b4eb-e8cf373c68dd-schlafzimmer.jpg",
 "https://app.unio.at/api/media-files/public/property/223/7112",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/223/media/2244472d-e4e0-4a5e-a865-46d669111b19-wohnzimmer.jpg"
-]
+],
+"mk": "alexander-maurer"
 },
 {
 "id": 219,
@@ -243,7 +253,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/219/media/staging-29/0b51ab02-8b02-4667-bc4e-399de269a8d6.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/219/media/staging-30/fcab9465-48ff-4e77-b537-e1e99bf39805.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/219/media/staging-31/87178aee-5d6a-4dc7-9484-3952e94edc2e.jpg"
-]
+],
+"mk": "lara-jonas"
 },
 {
 "id": 218,
@@ -274,7 +285,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/218/media/69fd13a6-3fef-4d77-80ce-9dcdc2e22370-dsc04517.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/218/media/b77c6b0c-f954-478a-b5f6-bb7192745e6c-dsc04472.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/218/media/e4f40386-41df-481c-b0ac-38055377920e-dsc04542.jpg"
-]
+],
+"mk": "lara-jonas"
 },
 {
 "id": 216,
@@ -305,7 +317,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/216/media/63e9a05f-a2f1-4a36-87b0-29762b22b3a0-cam04241g0-pr0388-still004.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/216/media/7f1359cb-9bee-4d83-abee-8ee140fc0ecc-cam04241g0-pr0388-still003.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/216/media/46abfbb9-1a72-4287-b18a-6b3827a719db-cam04241g0-pr0388-still007.jpg"
-]
+],
+"mk": "nikita-neznamov"
 },
 {
 "id": 211,
@@ -333,7 +346,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/211/media/9860d17d-80d5-48c1-bb3c-b832be529808-leerzimmer_klein_hell_warm.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/211/media/8f7fc301-ed73-4b5d-9a9f-f7a93988094b-eingang_flur_hell_warm.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/211/media/75372e1b-66ff-41ac-b85c-4496a1e23fc1-duschbad_hell_warm.jpg"
-]
+],
+"mk": "lara-jonas"
 },
 {
 "id": 210,
@@ -360,7 +374,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/210/media/cd00181c-0b4e-468a-914b-ebadcff8ec35-foto_1_farbton_angepasst.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/210/media/8f79b775-1557-444b-b4d4-3da67c49b548-kueche_farbton_angepasst.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/210/media/45004807-fdd4-4799-8fbc-e37233660bf5-essplatz_durchgang_farbton_angepasst.jpg"
-]
+],
+"mk": "lara-jonas"
 },
 {
 "id": 204,
@@ -390,7 +405,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/204/media/442e0a52-6a1f-44b2-820d-f4608a3e7791-wohnzimmer.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/204/media/a8408a48-f169-403c-968b-994dc83190f2-schlafzimmer_ki_visualisierung.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/204/media/83779ce3-3b27-4dcc-b92a-284b63aa2759-schlafzimmer.jpg"
-]
+],
+"mk": "alexander-maurer"
 },
 {
 "id": 198,
@@ -421,7 +437,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/198/media/16c549e5-a370-42ef-ab7f-8a8f47d68864-cam01894g0-pr0339-still017.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/198/media/a96ee4d4-bc95-4f62-a29f-021e9235e578-sonniger_leerer_innenhof_mit_altbau.png",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/198/media/26a45727-0bbf-4c94-994e-27230769eac1-leerer_gartenweg_unter_blauem_himmel.png"
-]
+],
+"mk": "lara-jonas"
 },
 {
 "id": 193,
@@ -452,7 +469,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/193/media/baf20926-6aea-49be-85b6-3ca5450d47f4-wohnzimmer2.png",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/193/media/99ba100f-fc50-4382-a2fd-473de6f2091a-wohnzimmer1.png",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/193/media/9206d8b1-14ef-4cc6-9d78-2e6ebe6a1918-eingangsbereich3.png"
-]
+],
+"mk": "marcus-weiss"
 },
 {
 "id": 192,
@@ -484,7 +502,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/192/media/2871cf92-c424-4b20-a023-6682a9251f45-cam01894g0-pr0337-still012-aiedited-20261002204825.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/192/media/9a36d845-e922-4e8a-8cd3-f824bddedd0b-cam01894g0-pr0337-still002-aiedited-20261002205257.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/192/media/f3e10fe3-8765-4500-bf28-a23d036d75e3-designerai5.png"
-]
+],
+"mk": "marcus-weiss"
 },
 {
 "id": 111,
@@ -516,7 +535,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/111/media/c6ab26ff-ebd9-47d9-ba97-304734c67541-copilot_20260924_194850.png",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/111/media/505bfd45-c16a-40b6-a0a8-7c690fa71bdd-copilot_20260924_195900.png",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/111/media/4d4b1b42-3cfc-4a99-bb87-083c20bf23ed-ai-image-editor-2026-09-03_19-02-35.png"
-]
+],
+"mk": "marcus-weiss"
 },
 {
 "id": 102,
@@ -547,7 +567,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/102/media/48ea5213-2a97-4334-b5a3-6677228aadf5-8377ca56-d62a-4075-a5c9-bcefb1ff1da7.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/102/media/c68fa119-f010-46cb-a51e-f6438b65a0e9-cam01894g0-pr0332-still005.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/102/media/ef261c3b-b0ea-4a72-a4f1-1802c0cff3f6-cam01894g0-pr0332-still007.jpg"
-]
+],
+"mk": "marcus-weiss"
 },
 {
 "id": 81,
@@ -576,7 +597,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/81/media/05598afd-1b47-4d8c-91e6-63e6977bcabb-kuche.png",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/81/media/7b3abacb-ccb7-432d-9711-f8d5f4a9a367-eingang.png",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/81/media/957adbd4-ef37-4733-ae32-1f744acb0704-badezimmer.png"
-]
+],
+"mk": "marcus-weiss"
 },
 {
 "id": 79,
@@ -603,7 +625,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/79/media/e7b0352d-380d-4c89-a3dc-b26a5fcae6e5-1_startbild_einfahrt.png",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/79/media/44b8055c-011b-43b0-bb45-6f9e35acfbfd-au_enansicht.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/79/media/33a95b5b-a871-476d-b6d8-507b5ad268e8-garage_innen_abfahrt.jpg"
-]
+],
+"mk": "alexander-maurer"
 },
 {
 "id": 77,
@@ -634,7 +657,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/77/media/8e04f903-ee2d-4894-b14a-2f61728d966f-cam01894g0-pr0322-still005.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/77/media/f56f6176-6814-472b-8539-9452f18333d9-cam01894g0-pr0322-still001.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/77/media/4c9e5900-3db4-44d3-a1e8-eeb52c4337ae-cam01894g0-pr0322-still003.jpg"
-]
+],
+"mk": "johannes-lindner"
 },
 {
 "id": 61,
@@ -664,7 +688,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/61/media/ecf75d03-0b88-489d-9b3c-1fff97004509-esszimmer.png",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/61/media/1a05d734-7907-4fe3-9cfe-d228c4e13e78-wohnzimmer.png",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/61/media/ba917cf7-895a-4d73-9811-b04670920dcc-width_1536_7_.jpg"
-]
+],
+"mkName": "David Schorr"
 },
 {
 "id": 60,
@@ -694,7 +719,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/60/media/546c0f66-3b19-489f-a3b1-342407e751e7-cam04241g0-pr0094-still015_ki_generiert.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/60/media/3c796ff9-848d-431e-bc15-af7e2024fb38-cam04241g0-pr0094-still017.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/60/media/staging-14/e8af2079-f38c-4fce-9ee3-66f3ffb0d098.jpg"
-]
+],
+"mk": "nikita-neznamov"
 },
 {
 "id": 116,
@@ -727,7 +753,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/116/media/justimmo/9d806dca037902d8-wien_wohnung-14.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/116/media/justimmo/1c17a33ba756a7fb-wien_wohnung-1.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/116/media/justimmo/07dea4c2619e4cdb-wien_wohnung-13.jpg"
-]
+],
+"mkName": "Dipl.-Ing. Laurenz Horn"
 },
 {
 "id": 44,
@@ -756,7 +783,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/44/media/a45cfa02-c201-420c-b64c-b0abaf63597b-wohnzimmer_erdgescho_.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/44/media/4d4bd093-2ee0-4fa3-a533-5bf342f75582-dsc06817.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/44/media/6a80f878-1e21-425a-b7db-36cb4ab14ef5-dsc06821.jpg"
-]
+],
+"mk": "marcus-weiss"
 },
 {
 "id": 26,
@@ -821,7 +849,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/112/media/justimmo/351b0feaf79f2865-cam04241g0-pr0350-still026.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/112/media/justimmo/c1a675c2cf2cbf1b-cam04241g0-pr0350-still021.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/112/media/justimmo/9c0041bc46399b6f-cam04241g0-pr0350-still013.jpg"
-]
+],
+"mk": "marcus-weiss"
 },
 {
 "id": 3,
@@ -854,7 +883,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/3/media/491870c0-7c68-4c62-b396-314b6fecdb3f-vorgartenstra_e-174-4.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/3/media/40ece3ec-8830-4697-aa1c-1ef3a53da287-cam04241g0-pr0327-still016.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/3/media/3bc5b403-c089-47eb-a704-6b23c7884611-chatgpt_image_1._juni_2026_12_55_59.jpg"
-]
+],
+"mkName": "Amy Agboatwala"
 },
 {
 "id": 2,
@@ -886,7 +916,8 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/property/2/media/3056a849-36d5-4e06-99e9-6988ad968f15-beheimgasse-45-6_changed.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/2/media/8d292509-86df-4075-920d-406565924e8a-beheimgasse-45-9_changed.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/property/2/media/4f4c3f1d-b454-4a20-b8c8-d95dcb4309e4-beheimgasse-45-8_changed.jpg"
-]
+],
+"mk": "wenzel-waechter"
 },
 {
 "id": 1,
@@ -912,7 +943,8 @@ window.SUCHE_DATEN = [
 "neu": false,
 "bilder": [
 "https://fra1.digitaloceanspaces.com/unio-prod/draft-upload/e50df6b3-f739-4a36-a97f-08d2c8435435/media/bfe49420-47c5-4a7c-aa09-da99f5a956f8-cam04241g0-pr0189-still001.jpg"
-]
+],
+"mk": "nikita-neznamov"
 },
 {
 "id": "p7",
@@ -1024,5 +1056,103 @@ window.SUCHE_DATEN = [
 "https://fra1.digitaloceanspaces.com/unio-prod/project/5/media/48018c07-e347-4f2b-9bb4-97bb6178d523-474691cc343c4a658e68c3c640e27693_100_cam04241g0-pr0311-still002.jpg",
 "https://fra1.digitaloceanspaces.com/unio-prod/project/5/media/77477996-4001-47b6-af75-c4f57e38e77f-f628a7e3915e4ebd9def079d7b1ab64a_100_cam04241g0-pr0311-still006.jpg"
 ]
+},
+{
+"id": 220,
+"slug": "ruhige-1-zimmer-wohnung-mit-schlafnische-terrasse-und-garten",
+"t": "1,5 Zimmer Gartenwohnung! Bad mit Fenster",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 1,
+"qm": 46.07,
+"preis": 1035.77,
+"plz": "1120",
+"bez": "Meidling",
+"ll": [
+48.183,
+16.341
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/220/media/6b4927ab-02d8-4195-a7e2-01b7be1524a5-img_1254.jpg",
+"bj": null,
+"stock": "UG",
+"m": [
+"Terrasse",
+"Loggia",
+"Garten",
+"Kühlung"
+],
+"neu": false,
+"miete": true,
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/220/media/6b4927ab-02d8-4195-a7e2-01b7be1524a5-img_1254.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/property/220/media/941c4056-8647-48ac-ae25-68cab543602a-img_1249.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/property/220/media/a00c4830-5560-4d80-85ee-1942d50fb542-img_1248.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/property/220/media/b998afb2-655a-470b-adf1-61dead4cf1e4-img_1255.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/property/220/media/7e4a04d2-8577-41a7-98d4-f9e5404b75c6-img_1247.jpg"
+],
+"mk": "philipp-trattner"
+},
+{
+"id": 200,
+"slug": "repraesentative-altbauwohnung-in-absoluter-bestlage-direkt-beim-parlament",
+"t": "Repräsentative Altbauwohnung in absoluter Bestlage, Direkt beim Parlament",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 5,
+"qm": 150,
+"preis": 2400,
+"plz": "1010",
+"bez": "Innere Stadt",
+"ll": [
+48.207,
+16.353
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/200/media/06df17ae-2585-4143-9abe-2a6ab3f347de-foto1.jpg",
+"bj": 1900,
+"stock": "3",
+"m": [],
+"neu": false,
+"miete": true,
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/200/media/06df17ae-2585-4143-9abe-2a6ab3f347de-foto1.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/property/200/media/4b1fd3fe-b4ed-462e-aa8f-7d0ee26c3464-foto_2.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/property/200/media/d58466cb-ef1b-4faf-bbcf-eeadde89f180-foto_3.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/property/200/media/a27b21d4-e2ba-42d4-b3d6-70bc655adb00-foto_4.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/property/200/media/3e7a8149-b9d8-4897-b900-6a331cb0f2cf-foto_5.jpg"
+],
+"mk": "lara-jonas"
+},
+{
+"id": 194,
+"slug": "grosszuegiger-frisch-sanierter-altbau-bei-der-schmelz",
+"t": "Großzügiger, frisch sanierter Altbau bei der Schmelz",
+"kat": "Wohnung",
+"typ": "Wohnung",
+"zi": 6,
+"qm": 130,
+"preis": 2100,
+"plz": "1150",
+"bez": "Rudolfsheim-Fünfhaus",
+"ll": [
+48.201,
+16.323
+],
+"img": "https://fra1.digitaloceanspaces.com/unio-prod/property/194/media/staging-17/8c7584ac-7f7d-40a9-8d78-216a1f2f7cf5.jpg",
+"bj": 1900,
+"stock": null,
+"m": [
+"Stellplatz",
+"Kühlung"
+],
+"neu": false,
+"miete": true,
+"bilder": [
+"https://fra1.digitaloceanspaces.com/unio-prod/property/194/media/staging-17/8c7584ac-7f7d-40a9-8d78-216a1f2f7cf5.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/property/194/media/staging-18/2101fb3c-cae4-4307-ba46-a91092a4f944.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/property/194/media/ef983a32-0408-43f5-94af-236835a702a4-foto_2.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/property/194/media/e2318405-d4cf-4479-908c-0881a8ee25aa-foto_1.jpg",
+"https://fra1.digitaloceanspaces.com/unio-prod/property/194/media/54e04881-c43f-4546-8d28-fce8339b3734-foto_3.jpg"
+],
+"mk": "lara-jonas"
 }
 ];

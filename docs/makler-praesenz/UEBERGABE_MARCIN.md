@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 01.12.2026, Version 20 (zusätzlich: Suche mit einer Filterleiste auf dem Raster, drei Ansichten Karte, Liste, Feed, lernender Feed) |
+| Stand dieses Dokuments | 01.12.2026, Version 21 (zusätzlich: echte Makler im Objektbild, Kauf und Miete, Liste als Kartenraster, Feed mit Lage und nativer Handy-Fassung) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -182,6 +182,28 @@ Startseite:
 CIRCLE-Seite:
 - Links über sieben Spalten Überschrift, Absatz, Knöpfe und drei Aussagen als Zeile mit Haarlinien (kein Glas mehr).
 - Rechts über fünf Spalten eine Karte im Format 4:5, in der die Makler nacheinander als Film erscheinen (alle fünf Sekunden, weiche Überblendung), mit Name, Region und Zähler im Bild.
+
+### MP-34 Suche: Makler im Objektbild, Liste als Kartenraster, Feed mit Lage und nativer Handy-Fassung (Version 21)
+
+Status: Entwurf, gebaut auf `/immobilien2` (auch `/immobilien3`, `/immobilien4`), 01.12.2026. Quelle: `ui_kits/homepage/suche-neu.jsx`, Daten `suche-daten.jsx`.
+
+**Makler oben rechts im Objektbild.** Jede Objektkarte (Karte, Liste) und der Feed zeigen den Makler als Kreis oben rechts im Bild (Baustein `MaklerMarke`, Name fährt beim Überfahren aus, Klick führt auf die Maklerseite). Die Zuordnung ist echt: Sie stammt aus dem Feld "Kontaktdaten" der jeweiligen Detailseite auf app.unio.at, weil die Such-Schnittstelle `agents: []` weiterhin leer liefert. 32 von 37 Objekten haben so einen Makler. Die vier Projekte und ein Objekt nennen live keinen. Sieben Makler stehen in `MAKLER_DB` (mit Foto), drei weitere (David Schorr, Laurenz Horn, Amy Agboatwala) erscheinen als Kreis mit Initialen. **Für die Plattform: `agents[]` in `/api/listing/search` befüllen (MP-01), dann braucht es den Umweg über die Detailseite nicht.**
+
+**Kauf und Miete.** Die Live-Suche hat auch drei Mietobjekte, der Entwurf lädt jetzt beide. Umschalter "Kaufen, Mieten" mit Zahl am Anfang der Zeile unter der Leiste (`?typ=miete`). Preisfilter und Verteilung beziehen sich auf die gewählte Art, bei Miete auf die Gesamtmiete brutto pro Monat. Karten tragen "Zum Verkauf" oder "Zur Miete".
+
+**Liste als Kartenraster** (ersetzt die Tabelle aus MP-33, Vorgabe Daniel nach dem Muster der Live-Liste): drei Spalten, darunter zwei und eine. Je Objekt eine Karte in der Form der Objektkarte der Startseite: Bild mit Status links oben und Makler rechts oben, Preis und Art, Originaltitel als Überschrift (`h3`, höchstens zwei Zeilen), Lage mit Bezirk, Eckdaten (Fläche, Zimmer, Preis pro m²). Im Quelltext eine geordnete Liste (`ol`, `li`, `article`), darüber der Satz mit Anzahl, Bezirken, Preis- und Flächenspanne und Stand, dazu `ItemList` nach schema.org, jetzt mit Makler (`offeredBy`) und Kauf oder Miete (`businessFunction`). Dieselbe Karte nutzt auch die Ansicht "Karte" (zwei Spalten neben der Lagekarte).
+
+**Feed am Desktop, linke Spalte.** Der Hinweis "Lernt mit jedem Objekt" und die Interessen-Balken sind entfernt (die Lern-Logik läuft unverändert weiter). Stattdessen:
+
+| Block | Inhalt |
+|---|---|
+| Lage | Bezirk groß, darunter eine dunkle Karte, die beim Weiterscrollen zum nächsten Objekt fliegt. Kreis mit 500 Metern, so genau gibt die Plattform die Lage an |
+| Preis im Vergleich | Verteilung aller Objekte derselben Art, der Balken dieses Objekts in Orange. Satz "Günstiger als 7 von 32 anderen Objekten". Preis pro m² mit Abstand zum Median. Alles im Browser aus den echten Daten gerechnet |
+| Gemerkt | Die letzten fünf gemerkten Objekte als kleine Bilder, Klick öffnet die Detailseite |
+
+Rechts zusätzlich "Dein Makler" mit Kreis und Name.
+
+**Feed am Handy, nativ.** Vollflächig, kein eigener Kopf. Oben bleibt die Navigation der Seite sichtbar und bedienbar (Menü öffnet über dem Feed). Rechts am Rand der Makler als Kreis, darunter Merken, Weniger davon, Link kopieren. Unten links Preis, Bezeichnung, Eckdaten, Originaltitel und "Objekt ansehen". Am unteren Rand eine Leiste wie in Feed-Apps: Karte, Liste, Feed, Filter.
 
 ### MP-33 Suche: eine Filterleiste, drei Ansichten, lernender Feed (Version 20)
 
@@ -657,3 +679,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 23.11.2026 | 18 | Kürzere Bewegungsdauern und stärkerer Knopf-Druck zurückgenommen. Feststehende Heroes verschwinden, wenn sie verdeckt sind, ihr Film pausiert. Kein Bildtausch beim Laden in Variante 3, kein Aufblitzen des falschen Heros bei `?hero=`. Neu: Variante 4 mit Bewegung aus 2 und Farben aus 3 (MP-31). |
 | 01.12.2026 | 19 | Neue Immobilien-Suche auf `/immobilien2` mit den echten Live-Objekten: Suchleiste mit Feldern, Schnellfilter mit Bild, Preis- und Flächenverteilung, Zahlen an allen Optionen, Filterblatt, Chips, Karte mit Preis-Pins und Gruppen, Vorschläge bei null Treffern, teilbare Adresse (MP-32). |
 | 01.12.2026 | 20 | Suche überarbeitet: Titel "Immobilien.", mehr Weißraum, eine Filterleiste auf dem Raster statt drei Ebenen, Navigation gleitet beim Scrollen weg. Drei wählbare Ansichten: Karte, strukturierte Liste mit schema.org-Daten, lernender Feed (MP-33). |
+| 01.12.2026 | 21 | Suche: Makler oben rechts im Objektbild mit echter Zuordnung von den Detailseiten, Mietobjekte ergänzt, Liste als Kartenraster statt Tabelle, Feed links mit Lagekarte und Preisvergleich statt Lern-Hinweis, Feed am Handy vollflächig mit Seitennavigation und unterer Leiste (MP-34). |
