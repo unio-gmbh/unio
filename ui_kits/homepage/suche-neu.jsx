@@ -57,7 +57,7 @@ const S_ARTEN = ["Wohnung", "Dachgeschoss", "Penthouse", "Erdgeschoss", "Haus", 
 const sArtVon = (o) => (o.projekt ? ["Projekt"] : [o.kat, o.typ].filter((x, i, a) => a.indexOf(x) === i).concat(o.kat === "Haus" ? [] : []));
 const S_MERKMALE = ["Balkon", "Terrasse", "Loggia", "Garten", "Lift", "Stellplatz", "Kühlung"];
 const S_BAU = [["alt", "Altbau, vor 1945", (o) => o.bj && o.bj < 1945], ["mitte", "1945 bis 2009", (o) => o.bj && o.bj >= 1945 && o.bj < 2010], ["neu", "Neubau, ab 2010", (o) => o.bj && o.bj >= 2010]];
-const S_SORT = [["neu", "Neueste zuerst"], ["preis-auf", "Preis aufsteigend"], ["preis-ab", "Preis absteigend"], ["qm-ab", "Größte zuerst"], ["eurqm", "Preis pro m² aufsteigend"]];
+const S_SORT = [["neu", "Neueste zuerst"], ["preis-auf", "Preis aufsteigend"], ["preis-ab", "Preis absteigend"], ["qm-ab", "Größte zuerst"]];
 const FLAECHEN = SD.map((o) => o.qm).filter((x) => x != null);
 const Q_MIN = Math.floor(Math.min(...FLAECHEN)), Q_MAX = Math.ceil(Math.max(...FLAECHEN));
 const LEER = { typ: "kauf", k: "alle", q: "", p: null, qm: null, zi: 0, art: [], bez: [], m: [], bau: [], sort: "neu", ansicht: "karte" };
@@ -74,7 +74,7 @@ function sLiesAdresse() {
   if (u.get("qm")) { const [a, b] = u.get("qm").split("-").map(Number); if (!isNaN(a) && !isNaN(b)) f.qm = [a, b]; }
   if (u.get("zi")) f.zi = +u.get("zi") || 0;
   ["art", "bez", "m", "bau"].forEach((k) => { if (u.get(k)) f[k] = u.get(k).split(","); });
-  if (u.get("sort")) f.sort = u.get("sort");
+  if (S_SORT.some((x) => x[0] === u.get("sort"))) f.sort = u.get("sort");
   if (["liste", "feed"].includes(u.get("ansicht"))) f.ansicht = u.get("ansicht");
   if (u.get("typ") === "miete") f.typ = "miete";
   return f;
@@ -120,7 +120,6 @@ function sSortiert(liste, sort) {
   if (sort === "preis-auf") l.sort((a, b) => z(a.preis) - z(b.preis));
   if (sort === "preis-ab") l.sort((a, b) => z(b.preis, 1) - z(a.preis, 1));
   if (sort === "qm-ab") l.sort((a, b) => z(b.qm, 1) - z(a.qm, 1));
-  if (sort === "eurqm") l.sort((a, b) => z(a.preis && a.qm ? a.preis / a.qm : null) - z(b.preis && b.qm ? b.preis / b.qm : null));
   if (sort === "neu") l.sort((a, b) => (b.neu ? 1 : 0) - (a.neu ? 1 : 0));
   return l;
 }
@@ -353,10 +352,10 @@ function SKachel({ o, an, setAn }) {
   const [h, setH] = React.useState(false);
   const m = sMakler(o);
   const hoch = an || h;
-  const eurQm = o.preis && o.qm && !o.projekt ? "€ " + sZahl(o.preis / o.qm) + " pro m²" : null;
+  /* Preis pro m² wird bewusst nicht gezeigt (Vorgabe Daniel, 01.12.2026) */
   const fakten = (o.projekt
     ? [o.einheiten ? o.einheiten + " Einheiten" : null, o.frei != null ? o.frei + " frei" : null]
-    : [sQm(o.qm), o.zi ? String(o.zi).replace(".", ",") + " Zimmer" : null, eurQm]).filter(Boolean);
+    : [sQm(o.qm), o.zi ? String(o.zi).replace(".", ",") + " Zimmer" : null, o.bj ? "Baujahr " + o.bj : null]).filter(Boolean);
   const rein = () => { setH(true); if (setAn) setAn(o.id); }, raus = () => { setH(false); if (setAn) setAn(null); };
   return (
     <article data-sflip={o.id} id={"s-" + o.id} onMouseEnter={rein} onMouseLeave={raus}
@@ -497,7 +496,7 @@ function SListe({ treffer, mob, spalten, miete }) {
    "Weniger davon" -3. Das naechste Objekt ist das mit der hoechsten Summe seiner Merkmal-Gewichte.
    Jeder vierte Platz zeigt bewusst etwas, das bisher kaum vorkam, damit der Feed nicht einseitig wird.
    Gespeichert wird nur im Browser der Person (localStorage), nichts geht an einen Server. */
-const S_LS = "unio_feed_v1";
+const S_LS = "unio_feed_v1", S_POS = "unio_feed_pos";
 const sProfilLaden = () => { try { const p = JSON.parse(localStorage.getItem(S_LS) || "null"); if (p && p.w) return p; } catch (e) { /* kein Speicher */ } return { w: {}, gesehen: {}, herz: [] }; };
 const sProfilSpeichern = (p) => { try { localStorage.setItem(S_LS, JSON.stringify(p)); } catch (e) { /* kein Speicher */ } };
 function sAttr(o) {
@@ -563,10 +562,7 @@ function SEinordnung({ o }) {
   const mein = Math.min(N - 1, Math.floor(pos(o.preis) * N)), hoch = Math.max(...balken, 1);
   const andere = gleiche.filter((x) => x.id !== o.id), teurer = andere.filter((x) => x.preis > o.preis).length;
   const satz = teurer === 0 ? "Höchster Preis unter " + gleiche.length + " Objekten" : teurer === andere.length ? "Niedrigster Preis unter " + gleiche.length + " Objekten" : "Günstiger als " + teurer + " von " + andere.length + " anderen Objekten";
-  const qmW = gleiche.filter((x) => x.qm && !x.projekt).map((x) => x.preis / x.qm).sort((a, b) => a - b);
-  const median = qmW.length ? (qmW.length % 2 ? qmW[(qmW.length - 1) / 2] : (qmW[qmW.length / 2 - 1] + qmW[qmW.length / 2]) / 2) : null;
-  const meinQm = o.qm && !o.projekt ? o.preis / o.qm : null;
-  const diff = meinQm && median ? Math.round((meinQm / median - 1) * 100) : null;
+  const spanne = sEur(lo) + " bis " + sEur(hi);
   return (
     <div style={{ marginTop: 22, paddingTop: 18, borderTop: "1px solid rgba(247,245,241,0.16)" }}>
       <span className="u-label" style={{ fontSize: 10, color: hell }}>Preis im Vergleich</span>
@@ -574,7 +570,7 @@ function SEinordnung({ o }) {
         {balken.map((n, i) => <span key={i} style={{ flex: 1, height: n ? 6 + (n / hoch) * 38 : 2, borderRadius: 2, background: i === mein ? "var(--signal)" : "rgba(247,245,241,0.22)", transition: "background 300ms ease" }}></span>)}
       </div>
       <p style={{ margin: "10px 0 0", font: "500 15px/1.35 " + SG }}>{satz}</p>
-      {meinQm && median && <p style={{ margin: "6px 0 0", font: "400 14px/1.5 " + SG, color: hell }}>€ {sZahl(meinQm)} pro m², {diff === 0 ? "genau im Median" : Math.abs(diff) + " % " + (diff < 0 ? "unter" : "über") + " dem Median"} von € {sZahl(median)}</p>}
+      <p style={{ margin: "6px 0 0", font: "400 14px/1.5 " + SG, color: hell }}>Alle Objekte {o.miete ? "zur Miete" : "zum Kauf"}: {spanne}</p>
     </div>
   );
 }
@@ -612,13 +608,23 @@ function SFeed({ pool, setAnsicht, zu, oeffneFilter, zahlFilter }) {
   const poolKey = pool.map((o) => o.id).join(",");
   const melde = (t) => { setMeldung(t); clearTimeout(melde.t); melde.t = setTimeout(() => setMeldung(""), 2400); };
 
-  const start = () => {
+  /* Position merken: wer die Detailseite oeffnet und zurueckkommt, landet wieder beim selben Objekt */
+  const sprung = React.useRef(null);
+  const start = (frisch) => {
+    let alt = null;
+    if (!frisch) { try { alt = JSON.parse(sessionStorage.getItem(S_POS) || "null"); } catch (e) { /* kein Speicher */ } }
+    if (alt && alt.key === poolKey && Array.isArray(alt.folge) && alt.folge.length && alt.folge.every((x) => pool.some((o) => o.id === x.id))) {
+      setFolge(alt.folge); setIdx(Math.min(alt.idx, alt.folge.length - 1)); setBild(0); weit.current = Math.min(alt.weit || 0, alt.folge.length - 1); tStart.current = performance.now(); sprung.current = Math.min(alt.idx, alt.folge.length - 1);
+      return;
+    }
     const a = sFeedWahl(pool, [], profil.current, 0);
     const b = a && sFeedWahl(pool, [a.id], profil.current, 1);
     setFolge(a ? (b ? [a, b] : [a]) : []); setIdx(0); setBild(0); weit.current = 0; tStart.current = performance.now();
     if (rolle.current) rolle.current.scrollTop = 0;
   };
-  React.useEffect(start, [poolKey]);
+  React.useEffect(() => { start(false); }, [poolKey]);
+  React.useLayoutEffect(() => { const el = rolle.current; if (sprung.current != null && el && el.children.length > sprung.current) { el.scrollTop = sprung.current * el.clientHeight; sprung.current = null; } });
+  React.useEffect(() => { if (!folge.length) return; try { sessionStorage.setItem(S_POS, JSON.stringify({ key: poolKey, folge, idx, weit: weit.current })); } catch (e) { /* kein Speicher */ } }, [folge, idx]);
   React.useEffect(() => { document.documentElement.classList.add("u-feed-an"); return () => document.documentElement.classList.remove("u-feed-an"); }, []);
 
   /* alles hinter dem weitesten gesehenen Platz neu waehlen (immer genau ein Objekt voraus) */
@@ -644,6 +650,8 @@ function SFeed({ pool, setAnsicht, zu, oeffneFilter, zahlFilter }) {
   const herz = () => { if (!aktiv) return; const h = profil.current.herz; if (gemerkt) { profil.current.herz = h.filter((x) => x !== aktiv.id); signal(aktiv, -3); } else { h.push(aktiv.id); signal(aktiv, 3); melde("Gemerkt. Du siehst jetzt mehr davon."); } setFolge(plane(folgeRef.current)); };
   const weniger = () => { if (!aktiv) return; signal(aktiv, -3); melde("Verstanden, weniger davon."); setFolge(plane(folgeRef.current)); setTimeout(() => geh(1), 250); };
   const teilen = async () => { if (!aktiv) return; try { await navigator.clipboard.writeText(sLink(aktiv)); melde("Link kopiert"); } catch (e) { melde(sLink(aktiv)); } };
+  /* Detailseite geoeffnet: zaehlt einmal je Objekt als Interesse */
+  const oeffne = (o) => { const g = profil.current.gesehen, e = g[o.id] || {}; if (!e.detail) { g[o.id] = { ...e, detail: true }; signal(o, 2); } };
 
   /* Bilder des aktiven Objekts laufen wie eine Story durch */
   const anzahl = aktiv ? aktiv.bilder.length : 0;
@@ -655,10 +663,11 @@ function SFeed({ pool, setAnsicht, zu, oeffneFilter, zahlFilter }) {
       if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); geh(-1); }
       if (e.key === "ArrowRight" && anzahl > 1) setBild((b) => (b + 1) % anzahl);
       if (e.key === "ArrowLeft" && anzahl > 1) setBild((b) => (b - 1 + anzahl) % anzahl);
+      if (e.key === "Enter" && aktiv && !/^(a|button)$/i.test(e.target.tagName || "")) { oeffne(aktiv); window.open(sLink(aktiv), "_blank"); }
       if (e.key === "Escape") zu();
     };
     document.addEventListener("keydown", t); return () => document.removeEventListener("keydown", t);
-  }, [anzahl]);
+  }, [anzahl, aktiv && aktiv.id]);
 
   const gemerkte = profil.current.herz.map(obj).filter(Boolean);
   const rund = (aktivAn) => ({ width: 48, height: 48, borderRadius: "50%", border: 0, cursor: "pointer", display: "inline-grid", placeItems: "center", background: aktivAn ? "var(--signal)" : "rgba(247,245,241,0.16)", color: aktivAn ? "var(--ink)" : "var(--text-inverse)", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" });
@@ -732,13 +741,15 @@ function SFeed({ pool, setAnsicht, zu, oeffneFilter, zahlFilter }) {
                 </span>
                 {/* Desktop: Makler oben rechts im Bild, wie auf den Karten */}
                 {!mob && m && <SMarke m={m} oben={24} rechts={14} />}
-                <div style={{ position: "absolute", left: mob ? 16 : 18, right: mob ? 78 : 18, bottom: mob ? LEISTE + 22 : 20 }}>
+                {/* Der ganze Textblock fuehrt auf die Detailseite: am Handy im selben Fenster (zurueck landet man wieder hier),
+                    am Desktop in einem neuen Reiter */}
+                <a href={sLink(o)} target={mob ? undefined : "_blank"} rel={mob ? undefined : "noopener"} onClick={() => oeffne(o)} aria-label={"Objekt ansehen: " + o.t} style={{ position: "absolute", left: mob ? 16 : 18, right: mob ? 78 : 18, bottom: mob ? LEISTE + 22 : 20, display: "block", textDecoration: "none", color: "var(--text-inverse)" }}>
                   <div style={{ font: "500 clamp(26px, 3.4vh, 34px)/1.05 " + SG, letterSpacing: "-0.025em", whiteSpace: "nowrap" }}>{sPreis(o)}{o.miete && <span style={{ font: "400 15px " + SG, letterSpacing: 0, color: "rgba(247,245,241,0.84)" }}> pro Monat</span>}</div>
                   <div style={{ marginTop: 8, font: "500 17px/1.25 " + SG }}>{sUeberschrift(o)}</div>
                   <div style={{ marginTop: 4, font: "400 14.5px/1.4 " + SG, color: "rgba(247,245,241,0.84)" }}>{sFakten(o)}</div>
                   {mob && <p className="s-klemm2" style={{ margin: "8px 0 0", font: "400 13.5px/1.45 " + SG, color: "rgba(247,245,241,0.72)" }}>{o.t}</p>}
-                  {mob && <a href={sLink(o)} onClick={() => signal(o, 2)} style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 44, marginTop: 14, padding: "0 20px", borderRadius: 999, background: "var(--paper)", color: "var(--ink)", textDecoration: "none", font: "500 15px " + SG }}>Objekt ansehen <span aria-hidden="true" style={{ font: "13px " + SG }}>→</span></a>}
-                </div>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 44, marginTop: 14, padding: "0 20px", borderRadius: 999, background: "var(--paper)", color: "var(--ink)", font: "500 15px " + SG }}>Objekt ansehen <span aria-hidden="true" style={{ font: "13px " + SG }}>→</span></span>
+                </a>
                 {/* Handy: Aktionen rechts am Rand, oben der Makler */}
                 {mob && hier && (
                   <div style={{ position: "absolute", right: 12, bottom: LEISTE + 24, display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
@@ -756,7 +767,7 @@ function SFeed({ pool, setAnsicht, zu, oeffneFilter, zahlFilter }) {
                 <p style={{ margin: 0, font: "500 28px/1.1 " + SG, letterSpacing: "-0.02em" }}>{pool.length ? "Das waren alle " + pool.length + "." : "Kein Objekt passt zu diesen Filtern."}</p>
                 <p style={{ margin: "12px 0 22px", font: "400 15.5px/1.6 " + SG, color: hell }}>{pool.length ? "Neue Objekte erscheinen hier zuerst. Du kannst von vorn beginnen oder die Filter öffnen." : "Lockere einen Filter, dann geht es weiter."}</p>
                 <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                  {pool.length > 0 && <button type="button" onClick={() => { profil.current.gesehen = {}; sProfilSpeichern(profil.current); start(); }} style={{ height: 44, padding: "0 20px", border: 0, borderRadius: 999, background: "var(--paper)", color: "var(--ink)", cursor: "pointer", font: "500 15px " + SG }}>Von vorn</button>}
+                  {pool.length > 0 && <button type="button" onClick={() => { profil.current.gesehen = {}; sProfilSpeichern(profil.current); start(true); }} style={{ height: 44, padding: "0 20px", border: 0, borderRadius: 999, background: "var(--paper)", color: "var(--ink)", cursor: "pointer", font: "500 15px " + SG }}>Von vorn</button>}
                   <button type="button" onClick={oeffneFilter} style={{ height: 44, padding: "0 20px", borderRadius: 999, border: "1px solid rgba(247,245,241,0.4)", background: "none", color: "var(--text-inverse)", cursor: "pointer", font: "500 15px " + SG }}>Filter öffnen</button>
                 </div>
               </section>
@@ -770,7 +781,7 @@ function SFeed({ pool, setAnsicht, zu, oeffneFilter, zahlFilter }) {
             {aktiv ? (
               <React.Fragment>
                 <div style={{ font: "500 clamp(28px, 2.6vw, 40px)/1.02 " + SG, letterSpacing: "-0.03em", whiteSpace: "nowrap" }}>{sPreis(aktiv)}</div>
-                <div style={{ marginTop: 6, font: "400 14.5px " + SG, color: hell }}>{aktiv.miete ? "Gesamtmiete pro Monat" : aktiv.preis && aktiv.qm && !aktiv.projekt ? "€ " + sZahl(aktiv.preis / aktiv.qm) + " pro m²" : aktiv.projekt ? "Projekt mit mehreren Einheiten" : ""}</div>
+                <div style={{ marginTop: 6, font: "400 14.5px " + SG, color: hell }}>{aktiv.miete ? "Gesamtmiete pro Monat" : aktiv.projekt ? "Projekt mit mehreren Einheiten" : aktiv.preis != null ? "Kaufpreis" : ""}</div>
                 <div style={{ marginTop: 18, font: "500 19px/1.25 " + SG }}>{sUeberschrift(aktiv)}</div>
                 <div style={{ marginTop: 4, font: "400 15px/1.5 " + SG, color: hell }}>{sFakten(aktiv)}</div>
                 <p className="s-klemm3" style={{ margin: "12px 0 0", font: "400 14px/1.5 " + SG, color: hell }}>{aktiv.t}</p>
@@ -789,11 +800,11 @@ function SFeed({ pool, setAnsicht, zu, oeffneFilter, zahlFilter }) {
                   <button type="button" aria-label="Weniger davon" title="Weniger davon" onClick={weniger} style={rund(false)}><SIcon d={S_WENIGER} /></button>
                   <button type="button" aria-label="Link kopieren" title="Link kopieren" onClick={teilen} style={rund(false)}><SIcon d={S_KETTE} /></button>
                 </div>
-                <div style={{ marginTop: 18 }}><SBtn variant="signal" size="lg" knob onClick={() => { signal(aktiv, 2); window.open(sLink(aktiv), "_blank"); }}>Objekt ansehen</SBtn></div>
+                <div style={{ marginTop: 18 }}><SBtn variant="signal" size="lg" knob onClick={() => { oeffne(aktiv); window.open(sLink(aktiv), "_blank"); }}>Objekt ansehen</SBtn></div>
                 <div style={{ display: "flex", gap: 8, marginTop: 26 }}>
                   <button type="button" aria-label="Vorheriges Objekt" onClick={() => geh(-1)} disabled={idx === 0} style={{ ...rund(false), opacity: idx === 0 ? 0.35 : 1, font: "17px " + SG }}>↑</button>
                   <button type="button" aria-label="Nächstes Objekt" onClick={() => geh(1)} style={{ ...rund(false), font: "17px " + SG }}>↓</button>
-                  <span style={{ alignSelf: "center", marginLeft: 6, font: "400 13.5px " + SG, color: hell }}>oder Pfeiltasten</span>
+                  <span style={{ alignSelf: "center", marginLeft: 6, font: "400 13.5px " + SG, color: hell }}>Pfeiltasten, Enter öffnet das Objekt</span>
                 </div>
               </React.Fragment>
             ) : null}
