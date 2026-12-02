@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 01.12.2026, Version 26a (zusätzlich: Umschalter unten links entfernt) |
+| Stand dieses Dokuments | 02.12.2026, Version 27 (zusätzlich: Porträt und Film von Philipp Trattner neu aus dem echten Foto) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -587,6 +587,18 @@ Status: Entwurf, Auswahl durch Daniel offen, Referenz: `/2?hero=a`, `d`, `e`, `f
 
 Geschnittener Film (`assets/team/editorial/circle-schnitt.mp4`, 10,4 Sekunden, Schleife): Aus den sechs Einzelfilmen so geschnitten, dass die Person genau in dem Moment wechselt, in dem vorne jemand vorbeigeht und das Gesicht verdeckt. Reihenfolge und Startzeiten in Sekunden: Marcus Anthofer-Weiss 0, Lara Jonas 1,48, Wenzel Wächter 3,15, Nikita Neznamov 5,10, Philipp Trattner 7,02, Alexander Maurer 8,94. Name und Zähler im Bild folgen diesen Zeiten (`CIRCLE_SCHNITT`). Der Film ist der Hero der CIRCLE-Seite (`/makler2`). Kommt ein Makler dazu, muss der Film neu geschnitten werden. Für die Plattform wäre ein fester Ablauf sinnvoll: je Makler ein Einzelfilm mit markierten Wechselmomenten, der Schnitt entsteht daraus automatisch.
 
+**Nachtrag Version 27 (02.12.2026): Philipp Trattner neu.** Sein bisheriges Porträt und sein Film kamen fertig aus dem Material-Ordner und wirkten im Gesicht künstlich (Daniel): Das Gesicht war schmaler und glatter als er selbst, bei 1,6 Sekunden blinzelte er mit schief hängenden Lidern, und die Züge verschoben sich von Bild zu Bild.
+
+| Schritt | Was gemacht wurde |
+|---|---|
+| Vorlage | Das echte Porträt von seiner eigenen Website (`trattner-soehne.at/uploads/portrait-philipp.jpg`, schwarzweiß, lächelnd). Im Ordner lag kein echtes Foto, nur zwei KI-Fassungen |
+| Standbild | Per Bild-KI neu im Stil der Serie, mit der Vorgabe, sein Gesicht genau zu übernehmen (Gesichtsform, Augen, Lachfalten, Haaransatz) und nichts zu verschönern. Auf Wunsch von Daniel mit offenem Lächeln und Zähnen wie im Original. Bildausschnitt wie die Serie (Gesicht rund 23 Prozent der Bildbreite). Der Gelbstich der Zähne durch das warme Licht ist um ein Viertel zurückgenommen, sonst nichts retuschiert |
+| Film | Aus dem Standbild erzeugt, mit dem Standbild als erstem und letztem Bild (läuft dadurch nahtlos in Schleife). Danach wird das Gesicht in jedem Bild durch das Gesicht des Standbilds ersetzt, außer dort, wo gerade jemand davor vorbeigeht: So kann die Film-KI das Gesicht nicht mehr verändern (kein Blinzeln, keine wandernden Züge). Kleine Kopfbewegungen macht das Verfahren mit (höchstens 1 Bildpunkt) |
+| Bildfolge | Die Film-KI liefert nur 12 verschiedene Bilder je Sekunde. Die doppelten Bilder sind durch Mischbilder der Nachbarn ersetzt, der Film läuft mit 24 Bildern wie die übrigen |
+| CIRCLE-Film | Neu geschnitten mit dem neuen Abschnitt (Bilder 47 bis 62 der neuen Vorlage). Alle Längen und Schnittzeiten sind gleich geblieben, im Code ändert sich nichts |
+
+Dateien: `assets/team/editorial/philipp-trattner.jpg` (928 x 1152), `philipp-trattner.mp4` (720 x 894, 5 Sekunden), `circle-schnitt.mp4` und `.jpg`. **Offen:** Die Vorlage ist schwarzweiß, Haut- und Haarfarbe sind daher geschätzt. Mit einem Farbfoto von Philipp wird es noch genauer. Und: Philipp sollte das neue Bild selbst freigeben.
+
 ### MP-23 Makler auf der Objektseite: Zeile und Karte (Version 6)
 
 Status: Entwurf, von Daniel ausgewählt (Wege A und B zusammen), Referenz: `/projekt2` und `/ux/objekt2`
@@ -832,3 +844,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 01.12.2026 | 25 | Projektkarte (MP-38): rechte Seite nach zwei Awwwards Sites of the Day neu gesetzt (zwei Schriftstufen, freie Stückzahl als große Ziffer, Haarlinien, Bildwechsel beim Überfahren einer Wohnung). Projekttitel: Werbezeilen sind keine Projektnamen mehr, stattdessen Art und Bezirk. 41 freie Einheiten stehen einzeln in der Objektliste, ein Pin je Projekt, neue Objektart Gewerbe. Kontaktkarte auf das UNIO Beige `--paper-2` berichtigt. Drei neue Regeln in `CLAUDE.md`. |
 | 01.12.2026 | 26 | Variante 3: Die Startscreens zeigen jetzt die schnelle Film-Fassung als Standard (bisher die ruhigere), die ruhigere bleibt über `?hero=langsam` und im Umschalter erreichbar. Kontaktkarte: Entscheidung für Beige, die orange Fassung (`?karte=orange`) ist entfernt. |
 | 01.12.2026 | 26a | Der Umschalter unten links (Hero-Fassungen auf Startseite, Bauträger und Story) ist in allen Varianten entfernt (Vorgabe Daniel). Die Fassungen bleiben über die Adresse erreichbar: `?hero=alt`, auf der Startseite zusätzlich `a`, `d`, `e`, `f`, in Variante 3 `?hero=langsam`. |
+| 02.12.2026 | 27 | Philipp Trattner: Porträt und Film neu aus dem echten Foto von seiner Website, mit offenem Lächeln. Das Gesicht ist im Film auf dem Standbild festgehalten, damit die Film-KI es nicht verändert. CIRCLE-Film mit dem neuen Abschnitt neu geschnitten, Schnittzeiten unverändert. |
