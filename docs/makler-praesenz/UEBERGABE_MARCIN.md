@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 02.12.2026, Version 27 (zusätzlich: Porträt und Film von Philipp Trattner neu aus dem echten Foto) |
+| Stand dieses Dokuments | 02.12.2026, Version 27a (zusätzlich: Philipp Trattner mit entspanntem Ausdruck) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -592,10 +592,10 @@ Geschnittener Film (`assets/team/editorial/circle-schnitt.mp4`, 10,4 Sekunden, S
 | Schritt | Was gemacht wurde |
 |---|---|
 | Vorlage | Das echte Porträt von seiner eigenen Website (`trattner-soehne.at/uploads/portrait-philipp.jpg`, schwarzweiß, lächelnd). Im Ordner lag kein echtes Foto, nur zwei KI-Fassungen |
-| Standbild | Per Bild-KI neu im Stil der Serie, mit der Vorgabe, sein Gesicht genau zu übernehmen (Gesichtsform, Augen, Lachfalten, Haaransatz) und nichts zu verschönern. Auf Wunsch von Daniel mit offenem Lächeln und Zähnen wie im Original. Bildausschnitt wie die Serie (Gesicht rund 23 Prozent der Bildbreite). Der Gelbstich der Zähne durch das warme Licht ist um ein Viertel zurückgenommen, sonst nichts retuschiert |
+| Standbild | Per Bild-KI neu im Stil der Serie, mit der Vorgabe, sein Gesicht genau zu übernehmen (Gesichtsform, Augen, Lachfalten, Haaransatz) und nichts zu verschönern. Ausdruck seit Version 27a: entspanntes, leichtes Lächeln, die Zähne nur leicht zu sehen. Die erste Fassung mit breitem Lächeln wie im Originalfoto wirkte über fünf Sekunden eingefroren gestellt und verkrampft (Daniel). Bildausschnitt wie die Serie (Gesicht rund 22 Prozent der Bildbreite), dafür ist das Bild 121 Punkte nach oben gerückt und der untere Rand aus der unscharfen Menge ergänzt. Sonst nichts retuschiert |
 | Film | Aus dem Standbild erzeugt, mit dem Standbild als erstem und letztem Bild (läuft dadurch nahtlos in Schleife). Danach wird das Gesicht in jedem Bild durch das Gesicht des Standbilds ersetzt, außer dort, wo gerade jemand davor vorbeigeht: So kann die Film-KI das Gesicht nicht mehr verändern (kein Blinzeln, keine wandernden Züge). Kleine Kopfbewegungen macht das Verfahren mit (höchstens 1 Bildpunkt) |
 | Bildfolge | Die Film-KI liefert nur 12 verschiedene Bilder je Sekunde. Die doppelten Bilder sind durch Mischbilder der Nachbarn ersetzt, der Film läuft mit 24 Bildern wie die übrigen |
-| CIRCLE-Film | Neu geschnitten mit dem neuen Abschnitt (Bilder 47 bis 62 der neuen Vorlage). Alle Längen und Schnittzeiten sind gleich geblieben, im Code ändert sich nichts |
+| CIRCLE-Film | Neu geschnitten mit dem neuen Abschnitt (15 Bilder der neuen Vorlage). Er beginnt dort, wo jemand vor dem Gesicht vorbeigeht. Am Ende ist sein Gesicht frei, dort trägt die Verdeckung im folgenden Abschnitt den Wechsel. Alle Längen und Schnittzeiten sind gleich geblieben, im Code ändert sich nichts |
 
 Dateien: `assets/team/editorial/philipp-trattner.jpg` (928 x 1152), `philipp-trattner.mp4` (720 x 894, 5 Sekunden), `circle-schnitt.mp4` und `.jpg`. **Offen:** Die Vorlage ist schwarzweiß, Haut- und Haarfarbe sind daher geschätzt. Mit einem Farbfoto von Philipp wird es noch genauer. Und: Philipp sollte das neue Bild selbst freigeben.
 
@@ -845,3 +845,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 01.12.2026 | 26 | Variante 3: Die Startscreens zeigen jetzt die schnelle Film-Fassung als Standard (bisher die ruhigere), die ruhigere bleibt über `?hero=langsam` und im Umschalter erreichbar. Kontaktkarte: Entscheidung für Beige, die orange Fassung (`?karte=orange`) ist entfernt. |
 | 01.12.2026 | 26a | Der Umschalter unten links (Hero-Fassungen auf Startseite, Bauträger und Story) ist in allen Varianten entfernt (Vorgabe Daniel). Die Fassungen bleiben über die Adresse erreichbar: `?hero=alt`, auf der Startseite zusätzlich `a`, `d`, `e`, `f`, in Variante 3 `?hero=langsam`. |
 | 02.12.2026 | 27 | Philipp Trattner: Porträt und Film neu aus dem echten Foto von seiner Website, mit offenem Lächeln. Das Gesicht ist im Film auf dem Standbild festgehalten, damit die Film-KI es nicht verändert. CIRCLE-Film mit dem neuen Abschnitt neu geschnitten, Schnittzeiten unverändert. |
+| 02.12.2026 | 27a | Philipp Trattner: Ausdruck entspannt. Das breite Lächeln der ersten Fassung wirkte eingefroren gestellt, neu ist ein leichtes, lockeres Lächeln mit nur leicht sichtbaren Zähnen. Standbild, Film und CIRCLE-Film ersetzt. Als zweite Wahl liegt eine ruhige Fassung mit geschlossenem Mund vor (nicht eingebaut). |
