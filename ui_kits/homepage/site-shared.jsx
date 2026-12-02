@@ -318,6 +318,12 @@ const IST_V2 = typeof window !== "undefined" && window.UNIO_V2 === true;
 const maklerVon = (o) => (o && o.mk && MAKLER_DB[o.mk]) || null;
 const maklerInitialen = (name) => (name || "").split(/[\s-]+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 
+/* Portraet-Bilder und Filme (assets/team/editorial) bekommen in Variante 2 bis 4 eine Versionsangabe aus ihrem Inhalt.
+   Grund: Die Vorschau liefert Dateien mit einem Jahr Zwischenspeicher aus. Wird eine Datei unter gleichem Namen
+   ersetzt (Philipp Trattner, 02.12.2026), zeigten Browser weiter die alte. Die Liste setzt der Bau-Schritt (window.UNIO_ED). */
+const edDatei = (pfad) => { const n = pfad.split("/").pop(); const v = typeof window !== "undefined" && window.UNIO_ED && window.UNIO_ED[n]; return v ? pfad + "?v=" + v : pfad; };
+if (typeof window !== "undefined") window.edDatei = edDatei;
+
 /* Makler-Kreis: eine Komponente, feste Groessen (Karte 40, Objektseite 36, CIRCLE 116).
    Ohne Foto erscheinen Initialen auf Ink, nie ein leerer Kreis. */
 function MaklerKreis({ m, size = 34, zoom = false }) {
@@ -378,8 +384,8 @@ function CirclePortraet({ m, breite }) {
   const st = { position: "relative", flex: "none", width: breite, aspectRatio: "4 / 5", borderRadius: "var(--r-card)", overflow: "hidden", display: "block", textDecoration: "none", background: "var(--ink)", scrollSnapAlign: "start" };
   const inhalt = (
     <React.Fragment>
-      <img src={m.ed + ".jpg"} alt={"Porträt von " + m.name} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: an ? "scale(1.03)" : "scale(1)", transition: "transform var(--dur-slow) var(--ease-unio)" }} />
-      {m.film && <video ref={vid} src={m.ed + ".mp4"} muted loop playsInline preload="none" aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: an && !ruhig ? 1 : 0, transition: "opacity var(--dur-fast) var(--ease-unio)" }}></video>}
+      <img src={edDatei(m.ed + ".jpg")} alt={"Porträt von " + m.name} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: an ? "scale(1.03)" : "scale(1)", transition: "transform var(--dur-slow) var(--ease-unio)" }} />
+      {m.film && <video ref={vid} src={edDatei(m.ed + ".mp4")} muted loop playsInline preload="none" aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: an && !ruhig ? 1 : 0, transition: "opacity var(--dur-fast) var(--ease-unio)" }}></video>}
       <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(11,10,9,0) 52%, rgba(11,10,9,0.66) 100%)" }}></span>
       <span style={{ position: "absolute", left: 20, right: 20, bottom: 18, display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 12, color: "var(--text-inverse)" }}>
         <span style={{ minWidth: 0 }}>

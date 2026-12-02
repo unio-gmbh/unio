@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 02.12.2026, Version 27b (zusätzlich: Philipp Trattner bewegt sich wie die anderen) |
+| Stand dieses Dokuments | 02.12.2026, Version 27c (zusätzlich: Porträt-Dateien mit Versionsangabe, damit ersetzte Bilder sofort erscheinen) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -847,3 +847,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 02.12.2026 | 27 | Philipp Trattner: Porträt und Film neu aus dem echten Foto von seiner Website, mit offenem Lächeln. Das Gesicht ist im Film auf dem Standbild festgehalten, damit die Film-KI es nicht verändert. CIRCLE-Film mit dem neuen Abschnitt neu geschnitten, Schnittzeiten unverändert. |
 | 02.12.2026 | 27a | Philipp Trattner: Ausdruck entspannt. Das breite Lächeln der ersten Fassung wirkte eingefroren gestellt, neu ist ein leichtes, lockeres Lächeln mit nur leicht sichtbaren Zähnen. Standbild, Film und CIRCLE-Film ersetzt. Als zweite Wahl liegt eine ruhige Fassung mit geschlossenem Mund vor (nicht eingebaut). |
 | 02.12.2026 | 27b | Philipp Trattner: Film mit natürlicher Bewegung wie die anderen (langsame Kamerafahrt um 11 Prozent, leichte Kopfbewegung, Lächeln verändert sich, ein kurzes Blinzeln). Nur die Augenpartie stammt aus dem Standbild und wird mitgeführt. Film 4,3 Sekunden. CIRCLE-Film erneut geschnitten, Schnittzeiten unverändert. |
+| 02.12.2026 | 27c | Die neue Fassung von Philipp Trattner erschien auf der Startseite nicht, obwohl dort dieselben Dateien eingebunden sind: Die Vorschau liefert alles unter `/assets` mit einem Jahr Zwischenspeicher aus (`max-age=31536000, immutable`), Browser zeigten deshalb die alte Datei gleichen Namens. Neu: Porträt-Bilder und Filme (`assets/team/editorial`) tragen in Variante 2 bis 4 eine Versionsangabe aus ihrem Inhalt (`?v=2fa41a6c`), gesetzt vom Bau-Schritt (`window.UNIO_ED`, Helfer `edDatei` in `site-shared.jsx`). Für die Plattform gilt dasselbe: ersetzte Bilder brauchen eine neue Adresse oder kürzeren Zwischenspeicher. |

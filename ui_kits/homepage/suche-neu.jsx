@@ -344,7 +344,7 @@ function SAnsichtWahl({ wert, setze, dunkel, text = true, hoehe = 52, frei }) {
 const S_TITEL = /^((Dipl\.-Ing\.|Dipl\.-Kfm\.|Mag\.|Dr\.|Ing\.)\s+)+/;
 function sMakler(o) {
   const m = o.mk && window.MAKLER_DB && window.MAKLER_DB[o.mk];
-  if (m) return m.img ? m : { ...m, img: m.ed ? m.ed + ".jpg" : null, pos: "center 24%" };
+  if (m) return m.img ? m : { ...m, img: m.ed ? (window.edDatei ? window.edDatei(m.ed + ".jpg") : m.ed + ".jpg") : null, pos: "center 24%" };
   if (o.mkName) return { name: o.mkName.replace(S_TITEL, ""), url: null };
   return null;
 }

@@ -211,7 +211,7 @@ function Reihen1G() {
             <img src={o.img} alt={o.t} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
             <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(11,10,9,0) 55%, rgba(11,10,9,0.6))" }}></span>
             <span style={{ position: "absolute", left: 14, bottom: 14, right: 14, display: "flex", alignItems: "flex-end", gap: 14, color: "var(--text-inverse)" }}>
-              <span style={{ position: "relative", flex: "none", width: "30%", aspectRatio: "4 / 5", borderRadius: 12, overflow: "hidden", boxShadow: "0 0 0 2px rgba(253,252,250,0.95)" }}><img src={m.ed + ".jpg"} alt={"Porträt von " + m.name} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /></span>
+              <span style={{ position: "relative", flex: "none", width: "30%", aspectRatio: "4 / 5", borderRadius: 12, overflow: "hidden", boxShadow: "0 0 0 2px rgba(253,252,250,0.95)" }}><img src={window.edDatei(m.ed + ".jpg")} alt={"Porträt von " + m.name} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /></span>
               <span style={{ minWidth: 0, paddingBottom: 4 }}><span style={{ display: "block", font: "400 13px " + G, color: "rgba(247,245,241,0.8)" }}>Dein Makler</span><span style={{ display: "block", font: "500 clamp(14px, 1.15vw, 17px)/1.2 " + G, whiteSpace: "nowrap", marginTop: 2 }}>{m.name}</span></span>
             </span>
           </div>

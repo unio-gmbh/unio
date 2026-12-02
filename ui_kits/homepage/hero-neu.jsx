@@ -130,8 +130,8 @@ function CircleFilm({ stil }) {
   const m = leute[i] || leute[0];
   return (
     <div style={{ position: "relative", overflow: "hidden", background: "var(--ink)", ...stil }}>
-      <img src="../../assets/team/editorial/circle-schnitt.jpg" alt={"Porträt von " + m.name} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-      {!H2_RUHIG && <video ref={vid} src="../../assets/team/editorial/circle-schnitt.mp4" muted loop playsInline preload="auto" aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}></video>}
+      <img src={window.edDatei("../../assets/team/editorial/circle-schnitt.jpg")} alt={"Porträt von " + m.name} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+      {!H2_RUHIG && <video ref={vid} src={window.edDatei("../../assets/team/editorial/circle-schnitt.mp4")} muted loop playsInline preload="auto" aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}></video>}
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(11,10,9,0) 58%, rgba(11,10,9,0.62) 100%)" }}></div>
       <div style={{ position: "absolute", left: 22, right: 22, bottom: 20, display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 16, color: "var(--text-inverse)" }}>
         <span style={{ minWidth: 0 }}>

@@ -9,6 +9,7 @@ import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync, rea
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import http from "node:http";
+import { createHash } from "node:crypto";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "ui_kits", "homepage");
@@ -136,6 +137,9 @@ function einRand(code, datei) {
 
 /* Variante 2, Texte: keine Gedanken- oder Halbgeviertstriche. Ein Strich mit Leerzeichen davor und danach wird ein Komma, aus Zahlenspannen wird "bis". */
 const V2_STAMP = Date.now().toString(36);
+/* Versionsangaben der Portraet-Bilder und Filme aus ihrem Inhalt (siehe edDatei in site-shared.jsx): Die Vorschau liefert
+   Dateien unter /assets mit einem Jahr Zwischenspeicher aus, ein ersetztes Bild braucht deshalb eine neue Adresse. */
+const ED_STAND = Object.fromEntries(readdirSync(join(ROOT, "assets", "team", "editorial")).filter((f) => /\.(jpg|mp4)$/.test(f)).map((f) => [f, createHash("md5").update(readFileSync(join(ROOT, "assets", "team", "editorial", f))).digest("hex").slice(0, 8)]));
 function ohneStriche(t) {
   return t
     .replace(/(\d)\s?[\u2013\u2014]\s?(\d)/g, "$1 bis $2")
@@ -318,7 +322,7 @@ async function main() {
     s = s.replace("/assets/js/_ds_bundle.js", `/assets/js2/_ds_bundle.js?v=${V2_STAMP}`);
     s = s.replace(/<title>[\s\S]*?<\/title>/, `<title>${p.title} | Variante 2</title>`);
     s = s.replace(/<meta name="robots"[^>]*>\n?/g, "");
-    s = s.replace("</head>", metaBlock(p) + "\n<script>window.UNIO_V2=true;</script>\n" + SYMBOL_STIL + "\n" + BEWEGUNG_STIL + "\n</head>");
+    s = s.replace("</head>", metaBlock(p) + "\n<script>window.UNIO_V2=true;window.UNIO_ED=" + JSON.stringify(ED_STAND) + ";</script>\n" + SYMBOL_STIL + "\n" + BEWEGUNG_STIL + "\n</head>");
     /* Vorgerendert ist der voreingestellte Hero. Ist per Adresse ein anderer gewaehlt (?hero=alt, a, d ...), wird der
        vorgerenderte Inhalt vor dem ersten Zeichnen geleert, sonst blitzt kurz der falsche Hero auf.
        Dasselbe gilt fuer die Projektseite (?projekt=...): vorgerendert ist die Suche.
