@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 02.12.2026, Version 28b (zusätzlich: Marianne in der Übersicht `/partner2`, neue Gesichter stehen nicht im Streifen) |
+| Stand dieses Dokuments | 02.12.2026, Version 29 (zusätzlich: Check auf großen Bildschirmen, ab 1920 Pixel bleibt die Komposition gleich und steht mittig) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -182,6 +182,57 @@ Startseite:
 CIRCLE-Seite:
 - Links über sieben Spalten Überschrift, Absatz, Knöpfe und drei Aussagen als Zeile mit Haarlinien (kein Glas mehr).
 - Rechts über fünf Spalten eine Karte im Format 4:5, in der die Makler nacheinander als Film erscheinen (alle fünf Sekunden, weiche Überblendung), mit Name, Region und Zähler im Bild.
+
+### MP-39 Große Bildschirme: ab 1920 Pixel bleibt die Komposition gleich und steht mittig (Version 29)
+
+Status: Entwurf, gebaut in den Varianten 2 bis 4, 02.12.2026. Vorschau: jede Seite der Varianten in einem Fenster ab 2000 Pixel Breite. Quelle: Funktion `grosseSchirme` und Stilblock `GROSS_STIL` in `build/build.mjs`, dazu `GridLines` in `bt-system.jsx` und die Navigation in `site-shared.jsx`.
+
+**Anlass (Daniel, 02.12.2026):** Die Seite soll auch auf besonders großen Bildschirmen zusammenpassen und wie aus einem Guss wirken.
+
+![Vorher und nachher bei 3840 und 2560 Pixel](bilder/v29-grosse-bildschirme.jpg)
+
+**Befund.** Geprüft bei 1440, 1920, 2560 und 3840 Pixel Fensterbreite, alle Seiten der Variante 2. Überschriften, Texte, Knöpfe und Kartenhöhen hören bei rund 1900 Pixel auf zu wachsen (Obergrenzen in `clamp()`, feste Pixelwerte). Seitenrand und Raster wuchsen aber mit der Fensterbreite weiter (6 Prozent Rand, Spalten in Prozent). Bei 2560 Pixel wurden Karten dadurch breit und flach, bei 3840 Pixel wirkten Texte winzig: eine Überschrift von 108 Pixel stand in einer Spalte von 1961 Pixel, bei 1440 Pixel sind es 86 in 729.
+
+**Vorbilder, gemessen bei 1440, 2560 und 3840 Pixel.**
+
+| Seite | Verhalten |
+|---|---|
+| ERA Residence (Awwwards Site of the Day, era-residence.com) | Alles wächst mit: Grundgröße der Schrift genau 1 Prozent der Fensterbreite (14,4, 25,6 und 38,4 Pixel), Überschrift 173, 307 und 461 Pixel |
+| Horizonte Village (Awwwards Site of the Day, horizonte-village.com) | Ebenso: Grundgröße 16, 28,4 und 42,7 Pixel |
+| Apple (apple.com/at) | Größen bleiben fest (Überschrift 56 Pixel bei allen drei Breiten), der Inhalt steht mittig, der Rand wächst |
+| Linear (linear.app) | Wie Apple: Überschrift 72 Pixel bei allen drei Breiten |
+
+**Entscheidung: der Weg von Apple und Linear.** Ab 1920 Pixel Fensterbreite bleibt die Komposition genau so, wie sie bei 1920 Pixel aussieht, und steht mittig. Nur Flächen und Bilder, die bis zum Rand reichen (Startscreens, Bildband, Hintergründe), wachsen weiter, ihr Text sitzt auf dem Raster. Der Inhalt ist damit höchstens 1690 Pixel breit. Unter 1920 Pixel ändert sich nichts. Der Weg der beiden Awwwards-Seiten (alles wächst mit) wäre hier nur über eine Vergrößerung der ganzen Seite zu haben. Dabei rechnen Browser Maße unterschiedlich, die Abschnitte mit Scroll-Abläufen müssten auf echten Geräten geprüft werden, vor allem in Safari. Das ist als Ausbaustufe möglich, aber nicht ungeprüft.
+
+**Technik.** Der Bau-Schritt stellt in Variante 2 bis 4 alle Angaben in Fensterbreite auf drei Größen um:
+
+| Größe | Bedeutung |
+|---|---|
+| `--vw` | 1 Prozent der Fensterbreite, höchstens 19,2 Pixel (1 Prozent von 1920) |
+| `--luft` | der zusätzliche Rand links und rechts ab 1920 Pixel (halbe Mehrbreite) |
+| `--rand` | der Seitenrand des Rasters: 6 mal `--vw` plus `--luft` |
+
+Unverändert bleiben Schriftgrößen in `clamp()` und Breiten in `min()` (eigene Obergrenzen), Breiten ab 100 Prozent der Fensterbreite, Höchstbreiten von Aufklappern und die Bildergalerie der Projektseite (sie liegt über dem ganzen Fenster). Mittig gesetzte Blöcke mit eigener Höchstbreite nutzen den Rand nur als Mindestabstand.
+
+**Nachgezogen.**
+
+| Stelle | Änderung |
+|---|---|
+| Navigation | wächst ab 1920 Pixel nicht mehr weiter (1840 Pixel), bleibt mittig. Vorher wuchs sie bis 2200 Pixel und stand über den Inhalt hinaus |
+| Senkrechte Hilfslinien (`GridLines`) | stehen ab 1920 Pixel dort, wo sie bei 1920 stehen, mittig mit dem Inhalt |
+| Sechs Abschnitte auf Makler, Bauträger und Story | hatten in Variante 2 noch 7 statt 6 Prozent Rand, weil die Vereinheitlichung (`einRand`, MP-17) sie übersah, wenn davor ein `clamp()` für den Abstand oben stand. Sie sitzen jetzt auf dem Raster. Das ist die einzige sichtbare Änderung unter 1920 Pixel (14 Pixel bei 1440) |
+| Story am Handy mit reduzierter Bewegung | Der Abschnitt "Wir kannten dieselben Probleme" ragte 75 Pixel über den Bildschirm hinaus (drei feste Spalten). Jetzt zwei Spalten, der Text steht unter dem Namen. Nebenbei gefunden |
+
+**Geprüft.** Bei 1440 Pixel Bildpunkt für Bildpunkt gegen den Stand davor: fünf von acht Seiten unverändert, auf Makler und Bauträger nur die Rand-Korrektur, auf der Startseite nur die laufende Tipp-Animation. Bei 1920, 2560 und 3840 Pixel haben Überschriften und Spalten auf allen Seiten dieselben Maße, nur der Rand wächst (115, 435 und 1075 Pixel). Handy: keine Überbreite, keine Fehler.
+
+**Offen.**
+
+1. Die Filme und Standbilder der Startscreens liegen in 1280 mal 720 Pixel vor. Bei 2560 Pixel werden sie auf das 1,9-Fache gezogen, bei 3840 Pixel auf das 2,9-Fache, und wirken weich. Gebraucht werden Fassungen mit mindestens 2560 Pixel Breite. Dasselbe gilt für das Gruppenbild der Story-Seite (1853 Pixel breit).
+2. Bei 3840 Pixel (selten, nur 4K ohne Skalierung) stehen die Texte klein in sehr großen Startscreens. Möglich wäre, die Startscreens dort auf 2560 Pixel Breite zu begrenzen.
+3. Die Objektseite `/projekt2` hat seit jeher eine eigene, schmalere Breite (1100 Pixel) und ist davon nicht betroffen. Die Vorlagen-Seite `/vorlagen2` ist nicht umgestellt.
+4. Entscheidung von Daniel: Reicht der Weg von Apple, oder soll die Seite auf großen Bildschirmen mitwachsen wie die Awwwards-Vorbilder (dann mit Test auf echten Geräten).
+
+Für die Plattform: eine größte Inhaltsbreite festlegen (hier 1690 Pixel bei 6 Prozent Rand von 1920) und den Seitenrand als eine Größe führen, die darüber mitwächst.
 
 ### MP-38 Projektkarte nach ausgezeichneten Vorbildern, Projekttitel, Einheiten einzeln in der Objektliste (Version 25)
 
@@ -865,3 +916,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 02.12.2026 | 28 | Marianne: Porträt und Film im Stil der Serie aus dem Foto von Daniel, gleicher Ablauf wie bei Philipp Trattner (Standbild, Film mit Kamerafahrt um 14 Prozent, ein kurzes Blinzeln). Gewählt ist die flüssigste von acht Fassungen (12 verschiedene Bilder je Sekunde, die Serie hat 24, Philipp Trattner und Alexander Maurer 6 bis 8). Die Dateien liegen in `docs/makler-praesenz/portraits/` und sind noch nicht eingebaut: Nachname, Rolle und Adresse ihrer Seite fehlen. Philipp Trattner: geprüft, dass die Vorschau in Variante 2 bis 4 die neue Fassung ausliefert (Prüfsummen von Bild, Film und CIRCLE-Film stimmen mit dem Repo überein). |
 | 02.12.2026 | 28a | Marianne in den Vorschau-Varianten 2 bis 4 ergänzt (Vorgabe Daniel): Gesichter-Streifen auf Startseite und CIRCLE-Seite, Übersicht `/partner2` (jetzt 13 Menschen). Vorerst nur mit Vornamen, zweite Zeile leer, kein Verweis. Die Porträt-Kachel hält den Platz der zweiten Zeile frei, wenn sie fehlt. Dateien nach `assets/team/editorial/` verschoben. Nicht im geschnittenen CIRCLE-Film. |
 | 02.12.2026 | 28b | Neue Gesichter nur in der Übersicht (Vorgabe Daniel): Marianne steht nicht mehr im Gesichter-Streifen auf Startseite und CIRCLE-Seite, nur noch auf `/partner2` hinter "Alle Partner ansehen". Neues Feld `nurUebersicht` in `MAKLER_DB`, Regel in `CLAUDE.md`. Für die Plattform: je Person ein Schalter, ob sie im Streifen der Startseite steht. |
+| 02.12.2026 | 29 | Große Bildschirme (MP-39): Ab 1920 Pixel Fensterbreite bleibt die Komposition gleich und steht mittig, vorher wuchsen Raster und Karten weiter, während Schrift und Knöpfe stehen blieben. Umgesetzt im Bau-Schritt über die Größen `--vw`, `--luft` und `--rand`, unter 1920 Pixel unverändert. Navigation und Hilfslinien nachgezogen, sechs Abschnitte mit 7 statt 6 Prozent Rand berichtigt, Überbreite der Story-Seite am Handy (reduzierte Bewegung) behoben. Vorbilder gemessen: ERA Residence und Horizonte Village wachsen mit, Apple und Linear halten die Größe fest. Befund: Filme der Startscreens nur 1280 mal 720 Pixel. |

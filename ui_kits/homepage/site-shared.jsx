@@ -194,7 +194,7 @@ function SiteNav({ active, cta }) {
     {skipLink}
     <div data-sitenav="" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 60, padding: pill ? "16px 40px" : "22px 40px", transition: "padding .65s var(--ease-unio)" }}>
       <div style={{
-        width: "100%", maxWidth: pill ? 760 : 2200, margin: "0 auto", /* Zahl statt "none": max-width ist sonst nicht animierbar */
+        width: "100%", maxWidth: pill ? 760 : (window.UNIO_V2 === true ? 1840 : 2200), margin: "0 auto", /* Zahl statt "none": max-width ist sonst nicht animierbar. Variante 2 bis 4: ab 1920 Pixel Fensterbreite waechst die Leiste nicht mehr weiter (wie der Inhalt), sie bleibt mittig */
         display: "flex", alignItems: "center",
         padding: pill ? "9px 10px 9px 22px" : "12px 12px 12px 26px",
         borderRadius: pill ? 12 : 16,

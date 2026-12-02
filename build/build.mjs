@@ -131,7 +131,64 @@ function einRand(code, datei) {
   return code.replace(/(?<![\d.])[578]vw/g, (m, pos) => {
     const davor = code.slice(Math.max(0, pos - 60), pos);
     const abZitat = davor.slice(Math.max(davor.lastIndexOf('"'), davor.lastIndexOf("`"), davor.lastIndexOf("'")) + 1);
-    return abZitat.includes("(") ? m : "6vw";
+    /* In einer Funktion steht der Wert nur, wenn davor eine Klammer offen ist. Seit 02.12.2026 genau gezaehlt: Vorher galt
+       jede Klammer im Text davor, dadurch blieben sechs Raender mit 7vw stehen, vor denen ein clamp() fuer den Abstand
+       oben stand (Makler, Bautraeger, Story). */
+    let offen = 0; for (const z of abZitat) { if (z === "(") offen++; else if (z === ")") offen = Math.max(0, offen - 1); }
+    return offen > 0 ? m : "6vw";
+  });
+}
+
+/* Variante 2 bis 4, grosse Bildschirme (Vorgabe Daniel, 02.12.2026: auch dort muss alles zusammenpassen).
+   Befund: Schriften, Knoepfe und Kartenhoehen hoeren bei rund 1900 Pixel Fensterbreite auf zu wachsen (clamp, feste Pixel),
+   Raster und Raender wuchsen aber mit der Fensterbreite weiter. Bei 2560 und 3840 Pixel wurden Karten breit und flach,
+   Texte wirkten winzig. Loesung wie bei Apple und Linear: Ab 1920 Pixel bleibt die Komposition gleich und steht mittig,
+   nur Flaechen und Bilder, die bis zum Rand reichen, wachsen weiter.
+   Technik: Angaben in Fensterbreite laufen ueber drei Groessen aus dem Stilblock GROSS_STIL.
+     --vw    1 Prozent der Fensterbreite, hoechstens 19.2 Pixel (1 Prozent von 1920)
+     --luft  der zusaetzliche Rand links und rechts ab 1920 Pixel (halbe Mehrbreite)
+     --rand  der Seitenrand des Rasters: 6 mal --vw plus --luft
+   Unter 1920 Pixel ergeben alle drei exakt die alten Werte, dort aendert sich nichts.
+   Unveraendert bleiben: Schriftgroessen in clamp() und Breiten in min() (haben eigene Obergrenzen), Breiten ab 100vw
+   (Flaechen ueber die ganze Fensterbreite), Hoechstbreiten von Aufklappern und die Angabe sizes von Bildern. */
+const GROSS_STIL = `<style>
+:root{--vw:min(1vw,19.2px);--luft:max(0px,calc((100vw - 1920px) / 2));--rand:calc(var(--vw) * 6 + var(--luft));}
+</style>`;
+function grosseSchirme(code, datei) {
+  if (datei === "page-vorlagen.jsx") return code;
+  return code.replace(/(?<![\w.])(-?)(\d*\.?\d+)vw\b/g, (m, minus, zahl, pos) => {
+    const n = +zahl;
+    const davor = code.slice(Math.max(0, pos - 260), pos);
+    const q = Math.max(davor.lastIndexOf('"'), davor.lastIndexOf("`"), davor.lastIndexOf("'"));
+    const imText = davor.slice(q + 1);
+    /* In welcher Funktion steht der Wert (innerste zuletzt) */
+    const stapel = [];
+    for (let i = 0; i < imText.length; i++) {
+      if (imText[i] === "(") { const f = imText.slice(0, i).match(/([a-zA-Z-]+)$/); stapel.push(f ? f[1] : ""); }
+      else if (imText[i] === ")") stapel.pop();
+    }
+    if (stapel.includes("clamp") || stapel.includes("min")) return m;
+    if (n >= 100) return m;
+    const namen = [...davor.slice(0, q + 1).matchAll(/([A-Za-z]{3,}):/g)];
+    const eig = namen.length ? namen[namen.length - 1][1] : "";
+    if (eig === "sizes" || eig === "maxWidth" || eig === "maxHeight") return m;
+    if (stapel.includes("calc")) {
+      if (n === 6 && !minus) return "var(--rand)";
+      if (n === 88 && !minus) return "(100vw - var(--rand) * 2)";
+      if (n === 50) return m;
+      return "(var(--vw) * " + (minus ? -n : n) + ")";
+    }
+    /* Mittig gesetzte Bloecke mit eigener Hoechstbreite (margin auto) nutzen den Rand nur als Mindestabstand zum Fensterrand.
+       Sie bekommen keinen zusaetzlichen Rand, sonst bliebe innen kein Platz (Leitsatz auf der Bautraeger-Seite). */
+    const objekt = code.slice(code.lastIndexOf("{", pos), code.indexOf("}", pos) + 1);
+    if (n === 6 && !minus && /maxWidth:/.test(objekt) && /margin:"[^"]*auto/.test(objekt)) return "calc(var(--vw) * 6)";
+    if (n === 6) return minus ? "calc(var(--rand) * -1)" : "var(--rand)";
+    /* Der Bildstreifen behaelt seinen eigenen Rand von 7vw (siehe einRand), auch er rueckt ab 1920 Pixel mit ein */
+    if (datei === "strecke.jsx" && n === 7 && eig === "padding" && !minus) return "calc(var(--vw) * 7 + var(--luft))";
+    /* Die Bildergalerie der Projektseite liegt ueber dem ganzen Fenster: Pfeile, Zaehler und Schliessen bleiben am Fensterrand */
+    if ((eig === "left" || eig === "right") && datei === "projekt-neu.jsx") return "calc(var(--vw) * " + (minus ? -n : n) + ")";
+    if (eig === "left" || eig === "right") return minus ? "calc((var(--vw) * " + n + " + var(--luft)) * -1)" : "calc(var(--vw) * " + n + " + var(--luft))";
+    return "calc(var(--vw) * " + (minus ? -n : n) + ")";
   });
 }
 
@@ -277,7 +334,7 @@ async function main() {
     /* Variante 2: eigener Satz Skripte, interne Links zeigen auf die 2er-Adressen */
     mkdirSync(join(DIST, "assets", "js2"), { recursive: true });
     /* Variante 2, Tinted neutral: Schatten und Verlaeufe aus reinem Schwarz nehmen den warmen Tintenton der Marke an */
-    writeFileSync(join(DIST, "assets", "js2", f.replace(".jsx", ".js")), "(()=>{" + ohneStriche(aufRaster(einRand(rewriteUrls(out.code, true), f))).replace(/rgba\(0,\s?0,\s?0,/g, "rgba(11,10,9,") + "})();");
+    writeFileSync(join(DIST, "assets", "js2", f.replace(".jsx", ".js")), "(()=>{" + ohneStriche(grosseSchirme(aufRaster(einRand(rewriteUrls(out.code, true), f)), f)).replace(/rgba\(0,\s?0,\s?0,/g, "rgba(11,10,9,") + "})();");
   }
   console.log("✓ JSX precompiled:", JSX_FILES.length, "Dateien");
 
@@ -322,7 +379,7 @@ async function main() {
     s = s.replace("/assets/js/_ds_bundle.js", `/assets/js2/_ds_bundle.js?v=${V2_STAMP}`);
     s = s.replace(/<title>[\s\S]*?<\/title>/, `<title>${p.title} | Variante 2</title>`);
     s = s.replace(/<meta name="robots"[^>]*>\n?/g, "");
-    s = s.replace("</head>", metaBlock(p) + "\n<script>window.UNIO_V2=true;window.UNIO_ED=" + JSON.stringify(ED_STAND) + ";</script>\n" + SYMBOL_STIL + "\n" + BEWEGUNG_STIL + "\n</head>");
+    s = s.replace("</head>", metaBlock(p) + "\n<script>window.UNIO_V2=true;window.UNIO_ED=" + JSON.stringify(ED_STAND) + ";</script>\n" + SYMBOL_STIL + "\n" + BEWEGUNG_STIL + "\n" + GROSS_STIL + "\n</head>");
     /* Vorgerendert ist der voreingestellte Hero. Ist per Adresse ein anderer gewaehlt (?hero=alt, a, d ...), wird der
        vorgerenderte Inhalt vor dem ersten Zeichnen geleert, sonst blitzt kurz der falsche Hero auf.
        Dasselbe gilt fuer die Projektseite (?projekt=...): vorgerendert ist die Suche.

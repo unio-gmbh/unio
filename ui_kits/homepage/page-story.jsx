@@ -67,21 +67,24 @@ const PERSPEKT = [
 function ErkenntnisSt() {
   const [ref, p] = usePinProgress();
   const mobSt = window.useMobile();
+  const handyRuhig = mobSt && window.UNIO_V2 === true; /* Anpassung der ruhigen Fassung nur in Variante 2 bis 4, Variante 1 bleibt unveraendert */
   const n = PERSPEKT.length;
   // Track fährt über 0–0.82 durch; danach kurzer Halt
   const shift = stC(p / 0.86) * (n - 1);
   if (RMs) {
     return (
-      <section data-screen-label="Erkenntnis" className="u-grain" style={{ ...stackCard(3, "var(--paper)"), padding: "185px 7vw" }}>
+      <section data-screen-label="Erkenntnis" className="u-grain" style={{ ...stackCard(3, "var(--paper)"), padding: handyRuhig ? "110px 6vw" : "185px 7vw" }}>
         <KapSt nr="02" label="Erkenntnis" />
         <h2 style={{ margin: "0 0 48px", font: "500 clamp(30px, 3.2vw, 52px)/1.08 var(--font-display)", letterSpacing: "-0.03em", color: "var(--ink)", maxWidth: 880 }}>
           Wir kannten dieselben Probleme<br /><span style={{ color: "var(--text-muted)" }}>von fünf verschiedenen Seiten.</span>
         </h2>
         {PERSPEKT.map(([nr, wer, was]) => (
-          <div key={nr} style={{ display: "grid", gridTemplateColumns: "52px 220px 1fr", gap: 24, padding: "34px 0", borderTop: "1px solid var(--hairline-dark)", alignItems: "baseline" }}>
+          /* Ruhige Fassung (Bewegung reduziert). Am Handy zwei Spalten, der Text steht unter dem Namen:
+             Mit den drei festen Spalten ragte die Zeile dort 75 Pixel ueber den Bildschirm hinaus (Befund 02.12.2026). */
+          <div key={nr} style={{ display: "grid", gridTemplateColumns: handyRuhig ? "32px minmax(0, 1fr)" : "52px 220px 1fr", gap: handyRuhig ? "8px 12px" : 24, padding: handyRuhig ? "24px 0" : "34px 0", borderTop: "1px solid var(--hairline-dark)", alignItems: "baseline" }}>
             <span style={{ font: "13px var(--font-mono)", color: "var(--signal-deep)" }}>{nr}</span>
             <span style={{ font: "500 19px var(--font-display)", color: "var(--ink)" }}>{wer}</span>
-            <span style={{ font: "400 16px/1.6 var(--font-display)", color: "var(--text-muted)" }}>{was}</span>
+            <span style={{ font: "400 16px/1.6 var(--font-display)", color: "var(--text-muted)", ...(handyRuhig ? { gridColumn: "2" } : {}) }}>{was}</span>
           </div>
         ))}
         <p style={{ margin: "64px 0 0", font: "500 clamp(20px, 2vw, 30px)/1.4 var(--font-display)", letterSpacing: "-0.02em", color: "var(--ink)", maxWidth: 720 }}>

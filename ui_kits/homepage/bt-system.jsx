@@ -68,7 +68,9 @@ function GridLines() {
   return (
     <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
       {[25, 50, 75].map((p) => (
-        <span key={p} style={{ position: "absolute", left: p + "%", top: 0, bottom: 0, width: 1, background: "rgba(11,10,9,0.05)" }}></span>
+        /* Variante 2 bis 4: Auf grossen Bildschirmen (ab 1920 Pixel) stehen die Linien dort, wo sie bei 1920 stehen,
+           mittig mit dem Inhalt (--luft und --vw aus dem Bau-Schritt). Darunter ist das dieselbe Stelle wie bisher. */
+        <span key={p} style={{ position: "absolute", left: window.IST_V2 ? `calc(var(--luft, 0px) + var(--vw, 1vw) * ${p})` : p + "%", top: 0, bottom: 0, width: 1, background: "rgba(11,10,9,0.05)" }}></span>
       ))}
     </div>
   );
