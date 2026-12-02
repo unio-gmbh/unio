@@ -297,8 +297,10 @@ const MAKLER_DB = {
   "philipp-trattner": { name: "Philipp Trattner", ed: "../../assets/team/editorial/philipp-trattner", film: true, makler: true, region: "Trattner & Söhne", url: "https://www.trattner-soehne.at" },
   /* Marianne: vorlaeufig nur mit Vornamen (Vorgabe Daniel, 02.12.2026: in der Vorschau schon einmal ergaenzen).
      Nachname, Rolle oder Region und die Adresse ihrer Seite fehlen noch und werden nicht erfunden.
-     Mit dem Nachnamen bekommen Eintrag und Dateien den vollen Namen (marianne-nachname). */
-  "marianne": { name: "Marianne", ed: "../../assets/team/editorial/marianne", film: true, makler: true, region: "", url: null },
+     Mit dem Nachnamen bekommen Eintrag und Dateien den vollen Namen (marianne-nachname).
+     nurUebersicht: Neue Gesichter stehen nur in der Uebersicht hinter "Alle Partner ansehen" (/partner2),
+     nicht im Gesichter-Streifen auf Startseite und CIRCLE-Seite (Vorgabe Daniel, 02.12.2026). */
+  "marianne": { name: "Marianne", ed: "../../assets/team/editorial/marianne", film: true, makler: true, nurUebersicht: true, region: "", url: null },
   /* Weitere Menschen bei UNIO (nur in der Uebersicht, nicht im Makler-Streifen).
      Founder tragen hier nur die Bezeichnung "Founder", ohne Zusatz (Vorgabe Daniel, 01.12.2026).
      Die Disziplinen stehen weiter auf der Story-Seite (TEAM_PORTRAITS in page-story.jsx). */
@@ -408,7 +410,7 @@ function CircleGesichter({ fuer = "suchende" }) {
   const mob = useMobile();
   if (!MAKLER_SICHTBAR) return null;
   const makler = fuer === "makler";
-  const liste = Object.keys(MAKLER_DB).map((slug) => ({ slug, ...MAKLER_DB[slug] })).filter((m) => m.makler && m.ed);
+  const liste = Object.keys(MAKLER_DB).map((slug) => ({ slug, ...MAKLER_DB[slug] })).filter((m) => m.makler && m.ed && !m.nurUebersicht);
   const breite = mob ? "72vw" : spalten(3);
   const band = React.useRef(null);
   const weiter = (r) => { const el = band.current; if (el) el.scrollBy({ left: r * (el.clientWidth + RASTER_ABSTAND) / 4 * 2, behavior: "smooth" }); };
