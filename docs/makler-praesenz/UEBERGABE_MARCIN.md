@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 02.12.2026, Version 27c (zusätzlich: Porträt-Dateien mit Versionsangabe, damit ersetzte Bilder sofort erscheinen) |
+| Stand dieses Dokuments | 02.12.2026, Version 28 (zusätzlich: Porträt und Film für Marianne vorbereitet, noch nicht eingebaut) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -599,6 +599,20 @@ Geschnittener Film (`assets/team/editorial/circle-schnitt.mp4`, 10,4 Sekunden, S
 
 Dateien: `assets/team/editorial/philipp-trattner.jpg` (928 x 1152), `philipp-trattner.mp4` (720 x 894, 5 Sekunden), `circle-schnitt.mp4` und `.jpg`. **Offen:** Die Vorlage ist schwarzweiß, Haut- und Haarfarbe sind daher geschätzt. Mit einem Farbfoto von Philipp wird es noch genauer. Und: Philipp sollte das neue Bild selbst freigeben.
 
+**Nachtrag Version 28 (02.12.2026): Marianne vorbereitet.** Daniel hat ein Foto von Marianne geschickt, mit dem Auftrag, dasselbe wie bei Philipp zu machen. Standbild und Film liegen fertig vor, sind aber noch nicht auf der Seite eingebaut, weil Nachname, Rolle und Adresse ihrer Seite fehlen (im Repo, im Material-Ordner, im Agentur-Hub und auf der Plattform ist sie nicht zu finden). Es wird kein Name erfunden.
+
+| Schritt | Was gemacht wurde |
+|---|---|
+| Vorlage | Ein Farbfoto von Daniel (Studioaufnahme, heller Hintergrund, lächelnd). Anders als bei Philipp sind Haut- und Haarfarbe damit nicht geschätzt |
+| Standbild | Per Bild-KI im Stil der Serie, mit der Vorgabe, Gesicht, Alter und Haut genau wie im Foto zu übernehmen. Die erste Runde wirkte älter als das Foto und ist verworfen. Kleidung wie die Serie (dunkler Pullover), Schmuck des Fotos weggelassen. Bildausschnitt wie die Serie: Gesichtsmitte bei 50 Prozent der Breite und 30,5 Prozent der Höhe, Gesicht 21 Prozent der Bildbreite |
+| Film | Wie bei Philipp aus dem Standbild als erstem Bild und demselben Standbild 13 Prozent näher als letztem Bild. Acht Fassungen, gewählt ist die flüssigste mit ruhigem Kopf (Bewegung rund 1 Prozent der Gesichtsbreite, Kamerafahrt 14 Prozent) |
+| Bildfolge | Neu gemessen: Die Filme der Serie aus dem Material-Ordner haben 24 verschiedene Bilder je Sekunde. Die hier genutzte Film-KI (Seedance 2.5) liefert je nach Fassung nur 6 bis 12 und wiederholt sie. Gewählt ist eine Fassung mit 12, jedes zweite Bild ist ein Mischbild der Nachbarn. Zwischenbilder über gemessene Bewegung nachzurechnen bringt nichts, weil sich die unscharfe Menge von Bild zu Bild fast vollständig ändert. Ein zweites Modell (Hailuo 2.3) liefert zwar 24 echte Bilder, verlässt aber den Stil der Serie (Menge scharf statt verwischt, kein Orange, Kamera fährt bis 80 Prozent heran, das Gesicht verändert sich) und ist verworfen |
+| Blinzeln | In der gewählten Fassung blieben die Augen 0,9 Sekunden zu. In diesen Bildern kommt die Augenpartie jetzt aus zwei Bildern desselben Films mit offenen Augen (kurz davor und kurz danach) und fährt mit dem Kopf mit. Geblieben ist ein Blinzeln von einer Viertelsekunde, zum Teil hinter einem Vorbeigehenden. Sonst ist am Gesicht nichts verändert |
+
+Dateien (bewusst außerhalb von `assets`, damit nichts ungefragt auf der Vorschau landet): `docs/makler-praesenz/portraits/marianne.jpg` (928 x 1152), `marianne.mp4` (720 x 894, 5 Sekunden), `marianne-gross.jpg` (Standbild in voller Größe, 1792 x 2240). **Offen:** Nachname, Rolle oder Region und Adresse ihrer Seite. Damit kommen die Dateien nach `assets/team/editorial/<vorname-nachname>` und sie in `MAKLER_DB` (CIRCLE-Streifen und `/partner2`). Soll sie auch in den geschnittenen CIRCLE-Film, muss er neu geschnitten werden, und die Schnittzeiten in `CIRCLE_SCHNITT` ändern sich. Und: Marianne sollte das Bild selbst freigeben.
+
+**Befund dazu (offen):** Die Filme von Philipp Trattner und Alexander Maurer stammen aus derselben Film-KI und haben nur 6 bis 8 verschiedene Bilder je Sekunde, die Menge läuft dort weniger flüssig als bei den übrigen (24). Mit je einer neuen Fassung mit 12 Bildern ließe sich das angleichen, danach müsste der CIRCLE-Film neu geschnitten werden.
+
 ### MP-23 Makler auf der Objektseite: Zeile und Karte (Version 6)
 
 Status: Entwurf, von Daniel ausgewählt (Wege A und B zusammen), Referenz: `/projekt2` und `/ux/objekt2`
@@ -848,3 +862,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 02.12.2026 | 27a | Philipp Trattner: Ausdruck entspannt. Das breite Lächeln der ersten Fassung wirkte eingefroren gestellt, neu ist ein leichtes, lockeres Lächeln mit nur leicht sichtbaren Zähnen. Standbild, Film und CIRCLE-Film ersetzt. Als zweite Wahl liegt eine ruhige Fassung mit geschlossenem Mund vor (nicht eingebaut). |
 | 02.12.2026 | 27b | Philipp Trattner: Film mit natürlicher Bewegung wie die anderen (langsame Kamerafahrt um 11 Prozent, leichte Kopfbewegung, Lächeln verändert sich, ein kurzes Blinzeln). Nur die Augenpartie stammt aus dem Standbild und wird mitgeführt. Film 4,3 Sekunden. CIRCLE-Film erneut geschnitten, Schnittzeiten unverändert. |
 | 02.12.2026 | 27c | Die neue Fassung von Philipp Trattner erschien auf der Startseite nicht, obwohl dort dieselben Dateien eingebunden sind: Die Vorschau liefert alles unter `/assets` mit einem Jahr Zwischenspeicher aus (`max-age=31536000, immutable`), Browser zeigten deshalb die alte Datei gleichen Namens. Neu: Porträt-Bilder und Filme (`assets/team/editorial`) tragen in Variante 2 bis 4 eine Versionsangabe aus ihrem Inhalt (`?v=2fa41a6c`), gesetzt vom Bau-Schritt (`window.UNIO_ED`, Helfer `edDatei` in `site-shared.jsx`). Für die Plattform gilt dasselbe: ersetzte Bilder brauchen eine neue Adresse oder kürzeren Zwischenspeicher. |
+| 02.12.2026 | 28 | Marianne: Porträt und Film im Stil der Serie aus dem Foto von Daniel, gleicher Ablauf wie bei Philipp Trattner (Standbild, Film mit Kamerafahrt um 14 Prozent, ein kurzes Blinzeln). Gewählt ist die flüssigste von acht Fassungen (12 verschiedene Bilder je Sekunde, die Serie hat 24, Philipp Trattner und Alexander Maurer 6 bis 8). Die Dateien liegen in `docs/makler-praesenz/portraits/` und sind noch nicht eingebaut: Nachname, Rolle und Adresse ihrer Seite fehlen. Philipp Trattner: geprüft, dass die Vorschau in Variante 2 bis 4 die neue Fassung ausliefert (Prüfsummen von Bild, Film und CIRCLE-Film stimmen mit dem Repo überein). |
