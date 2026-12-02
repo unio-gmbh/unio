@@ -295,6 +295,10 @@ const MAKLER_DB = {
   "nikita-neznamov": { name: "Nikita Neznamov", img: "../../assets/team/makler/nikita-neznamov.jpg?v=4", ed: "../../assets/team/editorial/nikita-neznamov", film: true, makler: true, region: "Founder", url: null },
   "alexander-maurer": { name: "Alexander Maurer", img: "../../assets/team/makler/alexander-maurer.jpg?v=4", ed: "../../assets/team/editorial/alexander-maurer", film: true, makler: true, region: "Bezirk Mödling", url: MAKLER_BASIS + "alexander-maurer" },
   "philipp-trattner": { name: "Philipp Trattner", ed: "../../assets/team/editorial/philipp-trattner", film: true, makler: true, region: "Trattner & Söhne", url: "https://www.trattner-soehne.at" },
+  /* Marianne: vorlaeufig nur mit Vornamen (Vorgabe Daniel, 02.12.2026: in der Vorschau schon einmal ergaenzen).
+     Nachname, Rolle oder Region und die Adresse ihrer Seite fehlen noch und werden nicht erfunden.
+     Mit dem Nachnamen bekommen Eintrag und Dateien den vollen Namen (marianne-nachname). */
+  "marianne": { name: "Marianne", ed: "../../assets/team/editorial/marianne", film: true, makler: true, region: "", url: null },
   /* Weitere Menschen bei UNIO (nur in der Uebersicht, nicht im Makler-Streifen).
      Founder tragen hier nur die Bezeichnung "Founder", ohne Zusatz (Vorgabe Daniel, 01.12.2026).
      Die Disziplinen stehen weiter auf der Story-Seite (TEAM_PORTRAITS in page-story.jsx). */
@@ -390,7 +394,7 @@ function CirclePortraet({ m, breite }) {
       <span style={{ position: "absolute", left: 20, right: 20, bottom: 18, display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 12, color: "var(--text-inverse)" }}>
         <span style={{ minWidth: 0 }}>
           <span style={{ display: "block", font: "500 clamp(16px, 1.25vw, 19px)/1.15 var(--font-display)", letterSpacing: "-0.02em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{m.name}</span>
-          <span className="u-label" style={{ display: "block", marginTop: 6, fontSize: 9.5, color: "rgba(247,245,241,0.78)" }}>{m.region}</span>
+          <span className="u-label" style={{ display: "block", marginTop: 6, fontSize: 9.5, color: "rgba(247,245,241,0.78)" }}>{m.region || "\u00a0"}</span>
         </span>
         {m.url && <span aria-hidden="true" style={{ flex: "none", font: "14px var(--font-mono)", opacity: an ? 1 : 0.55, transform: an ? "translate(2px,-2px)" : "none", transition: "all var(--dur-fast) var(--ease-unio)" }}>↗</span>}
       </span>
