@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 02.12.2026, Version 29 (zusätzlich: Check auf großen Bildschirmen, ab 1920 Pixel bleibt die Komposition gleich und steht mittig) |
+| Stand dieses Dokuments | 03.12.2026, Version 30 (zusätzlich: neuer Startscreen-Film, Besichtigung auf einer Dachterrasse mit Blick auf die Votivkirche) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -182,6 +182,30 @@ Startseite:
 CIRCLE-Seite:
 - Links über sieben Spalten Überschrift, Absatz, Knöpfe und drei Aussagen als Zeile mit Haarlinien (kein Glas mehr).
 - Rechts über fünf Spalten eine Karte im Format 4:5, in der die Makler nacheinander als Film erscheinen (alle fünf Sekunden, weiche Überblendung), mit Name, Region und Zähler im Bild.
+
+### MP-40 Startscreen-Film: Besichtigung auf einer Dachterrasse mit Blick auf die Votivkirche (Version 30)
+
+Status: Entwurf, von Daniel ausgewählt und gebaut in den Varianten 2 bis 4, 03.12.2026. Vorschau: `/2`, `/3`, `/4`. Der bisherige Film mit dem Eckhaus bleibt über `?hero=eckhaus` erreichbar, in Variante 3 die ruhigere Eckhaus-Fassung über `?hero=langsam`. Quelle: `HeroWahl` in `hero-neu.jsx`, `HeroFilm` und `LebBild` in `site-shared.jsx`, Film `assets/video/leb-dachterrasse.mp4` mit Standbild `.jpg`.
+
+**Auftrag (Daniel, 03.12.2026):** Im Stil des bisherigen Films eine große Penthouse-Dachterrasse mit Blick auf die Votivkirche, angelehnt an das ursprüngliche Startvisual. Auf der Terrasse eine Besichtigung mit Makler, in Tonalität, Bewegung und Unschärfe wie im bisherigen Film. Look wie mit einer ARRI Alexa gefilmt, natürliche, haptische Materialien. In der Abstimmung dazu: Zeitraffer, bei dem sich alle durchgehend bewegen, auch der Makler, auf verschiedenen Wegen wie bei einer echten Besichtigung, nur hin und wieder bleibt jemand zum Schauen stehen. Farben passend zum ursprünglichen Startvisual.
+
+**Ablauf.**
+
+| Schritt | Was gemacht wurde |
+|---|---|
+| Vorbilder | Start-Filme von ERA Residence, Springs und Silver Pinewood Residences (alle Awwwards Site of the Day): kurze, ruhige, stumme Schleifen. Eine Besichtigung auf einer Terrasse zeigt keine davon |
+| Erste Runde | Neun Szenen zur Auswahl (Standbild per Bild-KI mit dem ursprünglichen Startvisual und einem Bild des bisherigen Films als Vorlage, Film per Film-KI). Daniel wählte die Szene mit Passanten links und rechts und freier Kirche in der Mitte |
+| Materialien | Standbild mit einem Bildmodell überarbeitet, das den Ausschnitt unverändert lässt: Stein mit Poren und leichten Farbunterschieden, Fugen und Spiegelungen im Glas, Struktur in Stoffen. Danach Farben wieder an das Original angeglichen |
+| Film | Zeitraffer, acht Sekunden, Start- und Endbild gleich. Von mehreren Fassungen die mit den meisten Wegen und durchgehender Bewegung gewählt: Besucher kommen aus der Wohnung, gehen zur Brüstung, an der Lounge vorbei und wieder hinaus, die Maklerin geht mit den Gruppen mit |
+| Schleife | Ausschnitt von 5,3 Sekunden zwischen zwei ähnlichen Bildern, die Naht mit 16 Bildern weich überblendet |
+| Langzeitbelichtung | Mittel über vier Bilder: Was steht, bleibt scharf, wer geht, wird zur weichen Schliere wie im bisherigen Film |
+| Farbe | An das ursprüngliche Startvisual angeglichen (`assets/img/hero-poster.jpg`): gemessen war das Startvisual heller in den Mitten, weniger gesättigt und mit kühlerem, lavendelgrauem Himmel. Abgleich der Helligkeitsverteilung und der Farbwerte, eine feste Einstellung für alle Bilder |
+| Film-Finish | Weich auslaufende Lichter, leichtes Glühen um helle Stellen, feines Korn |
+| Format | 1920 x 1080, 24 Bilder je Sekunde, 1,26 MB (der bisherige Film: 1280 x 720, 0,55 MB). Am Handy Bildausschnitt bei 56 Prozent der Breite, damit die Kirche im schmalen Rahmen bleibt |
+
+Alle Vorschau-Varianten zeigen denselben Film, die Unterscheidung ruhig, schnell und warm gilt für diesen Startscreen nicht mehr. Die Filme in Störern und Bildbändern bleiben wie bisher.
+
+**Offen:** Die Menschen im Film sind von der KI erzeugt, niemand Reales. Für die Plattform: Film und Standbild sind fertig und können übernommen werden, Text und Knöpfe des Startscreens sind unverändert.
 
 ### MP-39 Große Bildschirme: ab 1920 Pixel bleibt die Komposition gleich und steht mittig (Version 29)
 
@@ -917,3 +941,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 02.12.2026 | 28a | Marianne in den Vorschau-Varianten 2 bis 4 ergänzt (Vorgabe Daniel): Gesichter-Streifen auf Startseite und CIRCLE-Seite, Übersicht `/partner2` (jetzt 13 Menschen). Vorerst nur mit Vornamen, zweite Zeile leer, kein Verweis. Die Porträt-Kachel hält den Platz der zweiten Zeile frei, wenn sie fehlt. Dateien nach `assets/team/editorial/` verschoben. Nicht im geschnittenen CIRCLE-Film. |
 | 02.12.2026 | 28b | Neue Gesichter nur in der Übersicht (Vorgabe Daniel): Marianne steht nicht mehr im Gesichter-Streifen auf Startseite und CIRCLE-Seite, nur noch auf `/partner2` hinter "Alle Partner ansehen". Neues Feld `nurUebersicht` in `MAKLER_DB`, Regel in `CLAUDE.md`. Für die Plattform: je Person ein Schalter, ob sie im Streifen der Startseite steht. |
 | 02.12.2026 | 29 | Große Bildschirme (MP-39): Ab 1920 Pixel Fensterbreite bleibt die Komposition gleich und steht mittig, vorher wuchsen Raster und Karten weiter, während Schrift und Knöpfe stehen blieben. Umgesetzt im Bau-Schritt über die Größen `--vw`, `--luft` und `--rand`, unter 1920 Pixel unverändert. Navigation und Hilfslinien nachgezogen, sechs Abschnitte mit 7 statt 6 Prozent Rand berichtigt, Überbreite der Story-Seite am Handy (reduzierte Bewegung) behoben. Vorbilder gemessen: ERA Residence und Horizonte Village wachsen mit, Apple und Linear halten die Größe fest. Befund: Filme der Startscreens nur 1280 mal 720 Pixel. |
+| 03.12.2026 | 30 | Startscreen-Film neu (MP-40): Besichtigung auf einer Penthouse-Dachterrasse mit Blick auf die Votivkirche, als Zeitraffer mit durchgehender Bewegung auf verschiedenen Wegen, Farben wie im ursprünglichen Startvisual, 1920 x 1080. Von Daniel gewählt, in den Varianten 2 bis 4 eingebaut. Der bisherige Eckhaus-Film bleibt über `?hero=eckhaus`. |

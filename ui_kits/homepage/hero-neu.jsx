@@ -497,10 +497,14 @@ function InternationalMk() {
 function HeroWahl({ alt }) {
   /* Zum Test ist der Film-Startscreen (Eckhaus) voreingestellt, Vorgabe Daniel vom 20.11.2026. */
   const m = (location.search.match(/[?&]hero=([a-z]+)/) || [])[1] || "film";
-  const filmHero = (s) => <window.HeroFilm bild={"cafe" + s} unten="22px" zeilen={["Real Estate", "Finally Simple"]} text="Technologie, damit Menschen besser kaufen, verkaufen und beraten können. Damit du findest, was du wirklich suchst." knoepfe={[["Immobilie finden", () => (location.hash = "suche")], ["Wie es funktioniert", () => (location.hash = "produkte")]]} />;
+  /* Seit 03.12.2026 zeigt der Startscreen die Besichtigung auf der Dachterrasse mit Blick auf die Votivkirche (Wahl Daniel),
+     in allen Vorschau-Varianten derselbe Film (genau). Der bisherige Film mit dem Eckhaus bleibt ueber ?hero=eckhaus,
+     in Variante 3 die ruhigere Eckhaus-Fassung ueber ?hero=langsam. pos: Bildausschnitt am Handy (Makler und Kirche im Bild). */
+  const eckhaus = m === "eckhaus" || m === "langsam";
+  const filmHero = (s) => <window.HeroFilm bild={eckhaus ? "cafe" + s : "dachterrasse"} genau={!eckhaus} pos={eckhaus ? undefined : "56% center"} unten="22px" zeilen={["Real Estate", "Finally Simple"]} text="Technologie, damit Menschen besser kaufen, verkaufen und beraten können. Damit du findest, was du wirklich suchst." knoepfe={[["Immobilie finden", () => (location.hash = "suche")], ["Wie es funktioniert", () => (location.hash = "produkte")]]} />;
   /* B, C und G sind nach Rueckmeldung vom 20.11.2026 aus der Auswahl genommen (Code bleibt als Referenz). */
-  /* Adressen der Fassungen: ?hero=film (Standard), langsam (nur Variante 3, ruhigere Filme), a, d, e, f, alt (bisheriger Hero) */
-  const hero = m === "film" || m === "filmc" || m === "schnell" || m === "langsam" ? filmHero("") : m === "alt" ? alt : m === "d" ? <HeroD /> : m === "e" ? <HeroE /> : m === "f" ? <HeroF /> : <HeroV2 />;
+  /* Adressen der Fassungen: ?hero=film (Standard, Dachterrasse), eckhaus (bisheriger Film), langsam (nur Variante 3, ruhigere Eckhaus-Fassung), a, d, e, f, alt (bisheriger Hero) */
+  const hero = m === "film" || m === "filmc" || m === "schnell" || eckhaus ? filmHero("") : m === "alt" ? alt : m === "d" ? <HeroD /> : m === "e" ? <HeroE /> : m === "f" ? <HeroF /> : <HeroV2 />;
   return (
     <React.Fragment>
       {hero}

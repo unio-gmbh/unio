@@ -889,7 +889,8 @@ function FaqBlock({ nr = "10", label = "Fragen", title, subline, items = [], anc
    Das Haus steht still, nur die Menschen gehen. Standbild und Film sind deckungsgleich (leb-<name>.jpg ist das erste Bild
    von leb-<name>.mp4). wann: "sicht" (laeuft, solange sichtbar), "hover" (laeuft nur bei an=true), "nie".
    Namen: fruehling, herbst, cafe, dazu je eine Fassung im Stil der Makler-Filme: fruehling-circle, herbst-circle, cafe-circle. */
-const LEB_ALT = { fruehling: "Straßenansicht mit Altbau und ausgebautem Dach", herbst: "Straßenansicht im Herbst mit Neubau und Altbau", cafe: "Eckhaus mit Café im Erdgeschoss" };
+const LEB_ALT = { fruehling: "Straßenansicht mit Altbau und ausgebautem Dach", herbst: "Straßenansicht im Herbst mit Neubau und Altbau", cafe: "Eckhaus mit Café im Erdgeschoss",
+  dachterrasse: "Besichtigung auf einer Penthouse-Dachterrasse mit Blick auf die Votivkirche" };
 function LebBild({ bild: wunsch, wann = "sicht", an, pos, stil, genau, langsam }) {
   /* Variante 3 (window.UNIO_FILM === "circle") zeigt die Fassung im Stil der Makler-Filme. langsam: die ruhigere
      8-Sekunden-Fassung derselben Szene. Sie war vom 23.11. bis 01.12.2026 in den Startscreens voreingestellt, seit
@@ -918,7 +919,7 @@ function LebBild({ bild: wunsch, wann = "sicht", an, pos, stil, genau, langsam }
   const standbild = "../../assets/video/leb-" + bild.replace(/-langsam$/, "-circle") + ".jpg";
   return (
     <div ref={ref} style={{ position: "relative", overflow: "hidden", background: "var(--paper-2)", ...stil }}>
-      <img src={standbild} alt={LEB_ALT[bild.replace("-circle", "")] || ""} loading="lazy" style={voll} />
+      <img src={standbild} alt={LEB_ALT[bild.replace(/-(circle|langsam|warm)$/, "")] || ""} loading="lazy" style={voll} />
       {!ruhig && wann !== "nie" && (sicht || an || bereit) && <video key={bild} ref={vid} src={basis + ".mp4"} muted loop playsInline preload="auto" aria-hidden="true" onCanPlay={() => setBereit(true)} style={{ ...voll, opacity: bereit && (laeuft || wann === "sicht") ? 1 : 0, transition: "opacity 500ms ease" }}></video>}
     </div>
   );
@@ -987,13 +988,14 @@ function useHeroVerdeckt(an) {
   }, [weg, an]);
   return [ref, an && weg ? { visibility: "hidden" } : null];
 }
-function HeroFilm({ bild, zeilen, marke, text, knoepfe = [], unten, klein, fest }) {
+function HeroFilm({ bild, genau, pos, zeilen, marke, text, knoepfe = [], unten, klein, fest }) {
+  /* genau: Film ohne eigene Fassung je Variante (Dachterrasse), pos: Bildausschnitt, wichtig fuer den schmalen Rahmen am Handy */
   const mob = useMobile();
   const [heroRef, verdeckt] = useHeroVerdeckt(fest && !mob && !U_RM);
   return (
     <section id="top" ref={heroRef} data-screen-label="Hero" style={{ position: fest && !mob && !U_RM ? "sticky" : "relative", top: 0, zIndex: 0, background: "var(--paper)", padding: mob ? "82px 14px 0" : `98px 40px ${unten || "0"}`, ...verdeckt }}>
       <div style={{ position: "relative", height: mob ? "min(78svh, 620px)" : "calc(100svh - 120px)", minHeight: mob ? 480 : 520, borderRadius: mob ? 18 : 22, overflow: "hidden", background: "var(--ink)" }}>
-        <LebBild bild={bild} langsam={/[?&]hero=langsam(&|$)/.test(location.search)} stil={{ position: "absolute", inset: 0 }} />
+        <LebBild bild={bild} genau={genau} pos={pos} langsam={/[?&]hero=langsam(&|$)/.test(location.search)} stil={{ position: "absolute", inset: 0 }} />
         <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(11,10,9,0.3), rgba(11,10,9,0.04) 30%, rgba(11,10,9,0.5) 68%, rgba(11,10,9,0.82))" }}></div>
         <div style={{ position: "absolute", left: mob ? 22 : "calc(6vw - 40px)", right: mob ? 22 : "calc(6vw - 40px)", bottom: mob ? 26 : "clamp(36px, 6vh, 64px)", display: "grid", gridTemplateColumns: mob ? "1fr" : `${spalten(7)} minmax(0, 1fr)`, gap: 24, alignItems: "end" }}>
           <h1 style={{ margin: 0, font: `500 ${mob ? (klein ? "clamp(30px, 8.4vw, 42px)" : "clamp(36px, 10.5vw, 54px)") : (klein ? "clamp(38px, 4.3vw, 78px)" : "clamp(48px, 6vw, 108px)")}/${klein ? 1.02 : 0.96} var(--font-display)`, letterSpacing: "-0.04em", color: "var(--text-inverse)" }}>
