@@ -594,6 +594,14 @@ ${wissenLinks.join("\n")}
       s = s.replaceAll("/assets/js2/", "/assets/js" + n + "/");
       s = s.replace("window.UNIO_V2=true;", 'window.UNIO_V2=true;window.UNIO_FILM="' + film + '";');
       s = s.replace(/leb-(fruehling|herbst|cafe)\.(jpg|mp4)/g, "leb-$1" + endung + ".$2");
+      /* Versionsangabe passend zur umbenannten Datei (vorher blieb die der Variante-2-Datei stehen) */
+      s = s.replace(/(leb-[a-z-]+\.(?:jpg|mp4))\?v=[0-9a-f]{8}/g, (m, f) => (ED_STAND[f] ? f + "?v=" + ED_STAND[f] : m));
+      /* Variante 3, Startseite: Startscreen ist seit 03.12.2026 die Dachterrasse (nur /3, Wahl Daniel). Das vorgerenderte
+         Standbild wird gleich gesetzt, sonst stuende bis zum Start des Skripts kurz das Eckhaus im Bild. */
+      if (n === "3" && p.out === "2.html") {
+        s = s.replace(/(<section id="top"[^>]*data-screen-label="Hero"[\s\S]*?)<img src="\/assets\/video\/leb-cafe-circle\.jpg(?:\?v=[0-9a-f]{8})?" alt="[^"]*"([^>]*?)object-position: center center;/,
+          (m, vor, mitte) => vor + '<img src="/assets/video/leb-dachterrasse.jpg?v=' + ED_STAND["leb-dachterrasse.jpg"] + '" alt="Besichtigung auf einer Penthouse-Dachterrasse mit Blick auf die Votivkirche"' + mitte + "object-position: 56% center;");
+      }
       s = s.replace(" | Variante 2</title>", " | Variante " + n + "</title>");
       s = s.replace(new RegExp("(" + ORIGIN.replace(/[.]/g, "\\.") + ")/(" + V2_SEITEN + ")2(?=\")", "g"), "$1/$2" + n);
       writeFileSync(join(DIST, p.out === "2.html" ? n + ".html" : p.out.replace("2.html", n + ".html")), s);

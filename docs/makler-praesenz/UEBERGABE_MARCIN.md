@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 03.12.2026, Version 30a (zusätzlich: Hintergrund des Startscreen-Films wie in Wien, Votivkirche mit zwei Türmen) |
+| Stand dieses Dokuments | 03.12.2026, Version 30b (zusätzlich: Dachterrassen-Film nur auf /3, Varianten 2 und 4 wieder mit dem Eckhaus) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -185,7 +185,7 @@ CIRCLE-Seite:
 
 ### MP-40 Startscreen-Film: Besichtigung auf einer Dachterrasse mit Blick auf die Votivkirche (Version 30)
 
-Status: Entwurf, von Daniel ausgewählt und gebaut in den Varianten 2 bis 4, 03.12.2026. Vorschau: `/2`, `/3`, `/4`. Der bisherige Film mit dem Eckhaus bleibt über `?hero=eckhaus` erreichbar, in Variante 3 die ruhigere Eckhaus-Fassung über `?hero=langsam`. Quelle: `HeroWahl` in `hero-neu.jsx`, `HeroFilm` und `LebBild` in `site-shared.jsx`, Film `assets/video/leb-dachterrasse.mp4` mit Standbild `.jpg`.
+Status: Entwurf, von Daniel ausgewählt, seit Version 30b nur in Variante 3 (Wahl Daniel: „nur bei der unio verse Seite 3“), 03.12.2026. Vorschau: `/3`. Variante 2 und 4 zeigen wieder den Film mit dem Eckhaus. Auf `/3` bleibt das Eckhaus über `?hero=eckhaus` erreichbar, die ruhigere Eckhaus-Fassung über `?hero=langsam`. Der Bau-Schritt setzt auf `/3` auch das vorgerenderte Standbild auf die Dachterrasse, damit vor dem Start des Skripts nicht kurz das Eckhaus erscheint. Quelle: `HeroWahl` in `hero-neu.jsx`, `HeroFilm` und `LebBild` in `site-shared.jsx`, Film `assets/video/leb-dachterrasse.mp4` mit Standbild `.jpg`.
 
 **Auftrag (Daniel, 03.12.2026):** Im Stil des bisherigen Films eine große Penthouse-Dachterrasse mit Blick auf die Votivkirche, angelehnt an das ursprüngliche Startvisual. Auf der Terrasse eine Besichtigung mit Makler, in Tonalität, Bewegung und Unschärfe wie im bisherigen Film. Look wie mit einer ARRI Alexa gefilmt, natürliche, haptische Materialien. In der Abstimmung dazu: Zeitraffer, bei dem sich alle durchgehend bewegen, auch der Makler, auf verschiedenen Wegen wie bei einer echten Besichtigung, nur hin und wieder bleibt jemand zum Schauen stehen. Farben passend zum ursprünglichen Startvisual.
 
@@ -204,7 +204,7 @@ Status: Entwurf, von Daniel ausgewählt und gebaut in den Varianten 2 bis 4, 03.
 | Hintergrund wie in Wien (Version 30a) | Auf Wunsch von Daniel realitätsnah: Die Film-KI hatte eine Kirche mit nur einem großen Turm, ein glattes graues Dach ohne Muster und ein erfundenes Hochhaus am Horizont gezeigt. Vorlage jetzt echte Fotos von Wikimedia Commons (Votivkirche Südseite, Blick vom Ringturm, Blick aufs Rathaus und die Votivkirche): zwei gleich hohe durchbrochene Türme, schlanker Dachreiter, steiles Dach mit Rautenmuster aus glasierten Ziegeln, davor der Sigmund-Freud-Park, ringsum Gründerzeit- und Ringstraßenbauten mit Blech- und Ziegeldächern, am Horizont der Wienerwald mit Kahlenberg. Umsetzung: Hintergrund als Standbild ohne Menschen neu erzeugt, deckungsgleich auf den Film gelegt (Restabweichung rund 1 Pixel) und in jedem Bild eingesetzt, außer dort, wo Menschen davor stehen oder gehen. Die Bewegung der Besichtigung ist unverändert |
 | Format | 1920 x 1080, 24 Bilder je Sekunde, 1,43 MB (der bisherige Film: 1280 x 720, 0,55 MB). Am Handy Bildausschnitt bei 56 Prozent der Breite, damit die Kirche im schmalen Rahmen bleibt |
 
-Alle Vorschau-Varianten zeigen denselben Film, die Unterscheidung ruhig, schnell und warm gilt für diesen Startscreen nicht mehr. Die Filme und Standbilder unter `assets/video/leb-*` tragen seit Version 30a dieselbe Versionsangabe aus ihrem Inhalt wie die Porträts (`window.UNIO_ED`), damit ein ersetzter Film sofort erscheint. Die Filme in Störern und Bildbändern bleiben wie bisher.
+Der Film hat nur eine Fassung, er läuft in Variante 3 ohne die Unterscheidung ruhig, schnell und warm. Die Filme und Standbilder unter `assets/video/leb-*` tragen seit Version 30a dieselbe Versionsangabe aus ihrem Inhalt wie die Porträts (`window.UNIO_ED`), damit ein ersetzter Film sofort erscheint. Die Filme in Störern und Bildbändern bleiben wie bisher.
 
 **Offen:** Die Menschen im Film sind von der KI erzeugt, niemand Reales. Für die Plattform: Film und Standbild sind fertig und können übernommen werden, Text und Knöpfe des Startscreens sind unverändert.
 
@@ -944,3 +944,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 02.12.2026 | 29 | Große Bildschirme (MP-39): Ab 1920 Pixel Fensterbreite bleibt die Komposition gleich und steht mittig, vorher wuchsen Raster und Karten weiter, während Schrift und Knöpfe stehen blieben. Umgesetzt im Bau-Schritt über die Größen `--vw`, `--luft` und `--rand`, unter 1920 Pixel unverändert. Navigation und Hilfslinien nachgezogen, sechs Abschnitte mit 7 statt 6 Prozent Rand berichtigt, Überbreite der Story-Seite am Handy (reduzierte Bewegung) behoben. Vorbilder gemessen: ERA Residence und Horizonte Village wachsen mit, Apple und Linear halten die Größe fest. Befund: Filme der Startscreens nur 1280 mal 720 Pixel. |
 | 03.12.2026 | 30 | Startscreen-Film neu (MP-40): Besichtigung auf einer Penthouse-Dachterrasse mit Blick auf die Votivkirche, als Zeitraffer mit durchgehender Bewegung auf verschiedenen Wegen, Farben wie im ursprünglichen Startvisual, 1920 x 1080. Von Daniel gewählt, in den Varianten 2 bis 4 eingebaut. Der bisherige Eckhaus-Film bleibt über `?hero=eckhaus`. |
 | 03.12.2026 | 30a | Startscreen-Film: Hintergrund wie in Wien nach echten Fotos (Votivkirche mit zwei gleich hohen Türmen und Rautendach, Sigmund-Freud-Park, Gründerzeitdächer, Wienerwald statt erfundenem Hochhaus). Bewegung unverändert. Bewegte Bilder `assets/video/leb-*` mit Versionsangabe. |
+| 03.12.2026 | 30b | Dachterrassen-Film nur auf `/3` (Wahl Daniel), Variante 2 und 4 wieder mit dem Eckhaus. Vorgerendertes Startbild auf `/3` gleich auf die Dachterrasse gesetzt (kein Aufblitzen). Nebenbei berichtigt: In Variante 3 und 4 trugen die umbenannten Filme die Versionsangabe der Variante-2-Datei. |
