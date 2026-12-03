@@ -4,10 +4,11 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 03.12.2026, Version 30d (zusätzlich: Startscreen auf /3 mit Wiener Hintergrund, ohne Rand um die Personen) |
+| Stand dieses Dokuments | 03.12.2026, Version 31 (zusätzlich: Zusammenfassung zur Umsetzung in [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md)) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
+| Zur Umsetzung | [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md): alle Änderungen im aktuellen Stand, nach Seiten geordnet, ohne Verworfenes |
 
 **Wichtig: Nichts aus diesem Dokument ist zur Umsetzung freigegeben, solange in der Spalte Status nicht "freigegeben" steht.** Die Vorschauen im Repo sind Entwürfe. Auf den öffentlichen Seiten des Repos ist die Makler-Zeile per Schalter abgeschaltet (Abschnitt 7).
 
@@ -948,3 +949,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 03.12.2026 | 30b | Dachterrassen-Film nur auf `/3` (Wahl Daniel), Variante 2 und 4 wieder mit dem Eckhaus. Vorgerendertes Startbild auf `/3` gleich auf die Dachterrasse gesetzt (kein Aufblitzen). Nebenbei berichtigt: In Variante 3 und 4 trugen die umbenannten Filme die Versionsangabe der Variante-2-Datei. |
 | 03.12.2026 | 30c | Startscreen auf `/3` vorerst wieder mit dem Film vor dem Hintergrund-Tausch (Wunsch Daniel): Beim Einsetzen des neuen Hintergrunds blieb um die Personen ein heller Rand vom alten Hintergrund stehen. Die Korrektur entsteht lokal und kommt erst nach Daniels Freigabe auf die Seite. |
 | 03.12.2026 | 30d | Startscreen auf `/3` wieder mit Wiener Hintergrund (Freigabe Daniel), jetzt ohne hellen Rand um die Personen: Personen ohne Sicherheitsrand ausgespart, an den Kanten anteilig nach der Farbe der Person. Ohne neue KI-Erzeugung. |
+| 03.12.2026 | 31 | Neue Datei [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md): alle Änderungen im aktuellen Stand zur Umsetzung, nach Seiten geordnet (Grundlagen, Daten, Startseite, Suche, Projektseite, Objektseite, CIRCLE-Seite, Partner-Übersicht, Bauträger und Story, Dateien, Live-Fehler, Offenes, Fragen). Verworfenes ist dort nicht mehr enthalten, die Geschichte bleibt hier. |
