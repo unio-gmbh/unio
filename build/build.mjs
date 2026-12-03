@@ -196,7 +196,11 @@ function grosseSchirme(code, datei) {
 const V2_STAMP = Date.now().toString(36);
 /* Versionsangaben der Portraet-Bilder und Filme aus ihrem Inhalt (siehe edDatei in site-shared.jsx): Die Vorschau liefert
    Dateien unter /assets mit einem Jahr Zwischenspeicher aus, ein ersetztes Bild braucht deshalb eine neue Adresse. */
-const ED_STAND = Object.fromEntries(readdirSync(join(ROOT, "assets", "team", "editorial")).filter((f) => /\.(jpg|mp4)$/.test(f)).map((f) => [f, createHash("md5").update(readFileSync(join(ROOT, "assets", "team", "editorial", f))).digest("hex").slice(0, 8)]));
+const ED_STAND = Object.fromEntries([
+  ...readdirSync(join(ROOT, "assets", "team", "editorial")).filter((f) => /\.(jpg|mp4)$/.test(f)).map((f) => [f, join(ROOT, "assets", "team", "editorial", f)]),
+  /* Seit 03.12.2026 auch die bewegten Bilder (assets/video/leb-*): Der Startscreen-Film der Dachterrasse wurde ersetzt (Hintergrund wie in Wien) */
+  ...readdirSync(join(ROOT, "assets", "video")).filter((f) => /^leb-.*\.(jpg|mp4)$/.test(f)).map((f) => [f, join(ROOT, "assets", "video", f)]),
+].map(([f, pfad]) => [f, createHash("md5").update(readFileSync(pfad)).digest("hex").slice(0, 8)]));
 function ohneStriche(t) {
   return t
     .replace(/(\d)\s?[\u2013\u2014]\s?(\d)/g, "$1 bis $2")

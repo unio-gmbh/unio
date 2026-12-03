@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 03.12.2026, Version 30 (zusätzlich: neuer Startscreen-Film, Besichtigung auf einer Dachterrasse mit Blick auf die Votivkirche) |
+| Stand dieses Dokuments | 03.12.2026, Version 30a (zusätzlich: Hintergrund des Startscreen-Films wie in Wien, Votivkirche mit zwei Türmen) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -201,9 +201,10 @@ Status: Entwurf, von Daniel ausgewählt und gebaut in den Varianten 2 bis 4, 03.
 | Langzeitbelichtung | Mittel über vier Bilder: Was steht, bleibt scharf, wer geht, wird zur weichen Schliere wie im bisherigen Film |
 | Farbe | An das ursprüngliche Startvisual angeglichen (`assets/img/hero-poster.jpg`): gemessen war das Startvisual heller in den Mitten, weniger gesättigt und mit kühlerem, lavendelgrauem Himmel. Abgleich der Helligkeitsverteilung und der Farbwerte, eine feste Einstellung für alle Bilder |
 | Film-Finish | Weich auslaufende Lichter, leichtes Glühen um helle Stellen, feines Korn |
-| Format | 1920 x 1080, 24 Bilder je Sekunde, 1,26 MB (der bisherige Film: 1280 x 720, 0,55 MB). Am Handy Bildausschnitt bei 56 Prozent der Breite, damit die Kirche im schmalen Rahmen bleibt |
+| Hintergrund wie in Wien (Version 30a) | Auf Wunsch von Daniel realitätsnah: Die Film-KI hatte eine Kirche mit nur einem großen Turm, ein glattes graues Dach ohne Muster und ein erfundenes Hochhaus am Horizont gezeigt. Vorlage jetzt echte Fotos von Wikimedia Commons (Votivkirche Südseite, Blick vom Ringturm, Blick aufs Rathaus und die Votivkirche): zwei gleich hohe durchbrochene Türme, schlanker Dachreiter, steiles Dach mit Rautenmuster aus glasierten Ziegeln, davor der Sigmund-Freud-Park, ringsum Gründerzeit- und Ringstraßenbauten mit Blech- und Ziegeldächern, am Horizont der Wienerwald mit Kahlenberg. Umsetzung: Hintergrund als Standbild ohne Menschen neu erzeugt, deckungsgleich auf den Film gelegt (Restabweichung rund 1 Pixel) und in jedem Bild eingesetzt, außer dort, wo Menschen davor stehen oder gehen. Die Bewegung der Besichtigung ist unverändert |
+| Format | 1920 x 1080, 24 Bilder je Sekunde, 1,43 MB (der bisherige Film: 1280 x 720, 0,55 MB). Am Handy Bildausschnitt bei 56 Prozent der Breite, damit die Kirche im schmalen Rahmen bleibt |
 
-Alle Vorschau-Varianten zeigen denselben Film, die Unterscheidung ruhig, schnell und warm gilt für diesen Startscreen nicht mehr. Die Filme in Störern und Bildbändern bleiben wie bisher.
+Alle Vorschau-Varianten zeigen denselben Film, die Unterscheidung ruhig, schnell und warm gilt für diesen Startscreen nicht mehr. Die Filme und Standbilder unter `assets/video/leb-*` tragen seit Version 30a dieselbe Versionsangabe aus ihrem Inhalt wie die Porträts (`window.UNIO_ED`), damit ein ersetzter Film sofort erscheint. Die Filme in Störern und Bildbändern bleiben wie bisher.
 
 **Offen:** Die Menschen im Film sind von der KI erzeugt, niemand Reales. Für die Plattform: Film und Standbild sind fertig und können übernommen werden, Text und Knöpfe des Startscreens sind unverändert.
 
@@ -942,3 +943,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 02.12.2026 | 28b | Neue Gesichter nur in der Übersicht (Vorgabe Daniel): Marianne steht nicht mehr im Gesichter-Streifen auf Startseite und CIRCLE-Seite, nur noch auf `/partner2` hinter "Alle Partner ansehen". Neues Feld `nurUebersicht` in `MAKLER_DB`, Regel in `CLAUDE.md`. Für die Plattform: je Person ein Schalter, ob sie im Streifen der Startseite steht. |
 | 02.12.2026 | 29 | Große Bildschirme (MP-39): Ab 1920 Pixel Fensterbreite bleibt die Komposition gleich und steht mittig, vorher wuchsen Raster und Karten weiter, während Schrift und Knöpfe stehen blieben. Umgesetzt im Bau-Schritt über die Größen `--vw`, `--luft` und `--rand`, unter 1920 Pixel unverändert. Navigation und Hilfslinien nachgezogen, sechs Abschnitte mit 7 statt 6 Prozent Rand berichtigt, Überbreite der Story-Seite am Handy (reduzierte Bewegung) behoben. Vorbilder gemessen: ERA Residence und Horizonte Village wachsen mit, Apple und Linear halten die Größe fest. Befund: Filme der Startscreens nur 1280 mal 720 Pixel. |
 | 03.12.2026 | 30 | Startscreen-Film neu (MP-40): Besichtigung auf einer Penthouse-Dachterrasse mit Blick auf die Votivkirche, als Zeitraffer mit durchgehender Bewegung auf verschiedenen Wegen, Farben wie im ursprünglichen Startvisual, 1920 x 1080. Von Daniel gewählt, in den Varianten 2 bis 4 eingebaut. Der bisherige Eckhaus-Film bleibt über `?hero=eckhaus`. |
+| 03.12.2026 | 30a | Startscreen-Film: Hintergrund wie in Wien nach echten Fotos (Votivkirche mit zwei gleich hohen Türmen und Rautendach, Sigmund-Freud-Park, Gründerzeitdächer, Wienerwald statt erfundenem Hochhaus). Bewegung unverändert. Bewegte Bilder `assets/video/leb-*` mit Versionsangabe. |

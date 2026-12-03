@@ -916,11 +916,11 @@ function LebBild({ bild: wunsch, wann = "sicht", an, pos, stil, genau, langsam }
   const basis = "../../assets/video/leb-" + bild;
   /* Standbild der ruhigeren Fassung = Standbild der schnellen (gleiche Szene). So bleibt das vorgerenderte Bild beim
      Laden stehen, statt getauscht zu werden. */
-  const standbild = "../../assets/video/leb-" + bild.replace(/-langsam$/, "-circle") + ".jpg";
+  const standbild = edDatei("../../assets/video/leb-" + bild.replace(/-langsam$/, "-circle") + ".jpg");
   return (
     <div ref={ref} style={{ position: "relative", overflow: "hidden", background: "var(--paper-2)", ...stil }}>
       <img src={standbild} alt={LEB_ALT[bild.replace(/-(circle|langsam|warm)$/, "")] || ""} loading="lazy" style={voll} />
-      {!ruhig && wann !== "nie" && (sicht || an || bereit) && <video key={bild} ref={vid} src={basis + ".mp4"} muted loop playsInline preload="auto" aria-hidden="true" onCanPlay={() => setBereit(true)} style={{ ...voll, opacity: bereit && (laeuft || wann === "sicht") ? 1 : 0, transition: "opacity 500ms ease" }}></video>}
+      {!ruhig && wann !== "nie" && (sicht || an || bereit) && <video key={bild} ref={vid} src={edDatei(basis + ".mp4")} muted loop playsInline preload="auto" aria-hidden="true" onCanPlay={() => setBereit(true)} style={{ ...voll, opacity: bereit && (laeuft || wann === "sicht") ? 1 : 0, transition: "opacity 500ms ease" }}></video>}
     </div>
   );
 }
