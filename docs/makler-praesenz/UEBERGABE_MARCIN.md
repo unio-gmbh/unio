@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 04.12.2026, Version 33 (zusätzlich: Explore mit Galerie und Feed) |
+| Stand dieses Dokuments | 04.12.2026, Version 34 (zusätzlich: Galerie wie Instagram, Feed Version 2 zur Abstimmung) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -183,6 +183,24 @@ Startseite:
 CIRCLE-Seite:
 - Links über sieben Spalten Überschrift, Absatz, Knöpfe und drei Aussagen als Zeile mit Haarlinien (kein Glas mehr).
 - Rechts über fünf Spalten eine Karte im Format 4:5, in der die Makler nacheinander als Film erscheinen (alle fünf Sekunden, weiche Überblendung), mit Name, Region und Zähler im Bild.
+
+### MP-43 Galerie näher an Instagram, Feed Version 2 mit Beiträgen (Version 34)
+
+Status: Galerie Entwurf zur Umsetzung, Feed Version 2 nur zur Abstimmung. Vorgabe Daniel vom 04.12.2026: „Mir geht's vor allem um die Galerie. Den Feed gerne in einer Version zwei herzeigen.“ Dazu: „Die Galerie-Seite muss noch viel unregelmäßiger sein vom Look, sonst sieht sie nicht so aus wie Instagram“ und „mobil nur 3 Spalten“. Vorschau: `/immobilien3?ansicht=explore`, Feed Version 2: `/immobilien3?ansicht=explore&feed=2`.
+
+| Teil | Vorher (MP-42) | Jetzt |
+|---|---|---|
+| Abstand und Ecken | 24 Pixel, Rundung 16 | 4 Pixel (Handy 2), keine Rundung je Kachel, außen 12 Pixel |
+| Verteilung | Je Block eine hohe Kachel, abwechselnd links und rechts | Unregelmäßig: klein, hoch (rund ein Drittel) und am Schreibtisch groß 2 mal 2 (etwa jede zwölfte), fest aus der Kachel abgeleitet, dicht gepackt ohne Lücken |
+| Spalten | Schreibtisch 4, unter 1100 Pixel 3, Handy 3 | Unverändert, Handy immer genau 3 |
+| Bewegung | Hohe Kachel zoomt langsam | Hohe und große Kacheln zeigen alle Bilder des Objekts nacheinander wie Reels, nur solange sichtbar |
+| Symbol | Keins | Oben rechts: Bildfolge, Projekt oder mehrere Bilder |
+| Überfahren | Preis und Bezeichnung unten links, Makler oben rechts | Dunkle Fläche, Werte in der Mitte: Preis, Zimmer und Fläche mit Symbol |
+| Feed | Version 1 (ein Objekt je Bildschirm, dunkel) | Version 1 bleibt Standard. Version 2 mit `?feed=2`: Beiträge wie bei Instagram, der Makler als Konto, Bild zum Wischen, Herz, Frage, Teilen, Merken. Details in UMSETZUNG_MARCIN.md, 4.5b |
+
+Keine Zahlen für Likes, Kommentare oder Aufrufe, weil es sie nicht gibt. Symbole und Schriften bleiben die eigenen, übernommen wird der Aufbau.
+
+Geprüft bei 390, 1040, 1440 und 2560 Pixel Breite: kein seitlicher Überlauf, keine Lücken im Raster, keine Fehler in der Konsole, Variante 1 unverändert.
 
 ### MP-42 Explore mit zwei Ansichten: Galerie (endlos) und Feed (Version 33)
 
@@ -1006,3 +1024,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 03.12.2026 | 31 | Neue Datei [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md): alle Änderungen im aktuellen Stand zur Umsetzung, nach Seiten geordnet (Grundlagen, Daten, Startseite, Suche, Projektseite, Objektseite, CIRCLE-Seite, Partner-Übersicht, Bauträger und Story, Dateien, Live-Fehler, Offenes, Fragen). Verworfenes ist dort nicht mehr enthalten, die Geschichte bleibt hier. |
 | 04.12.2026 | 32 | Suche oder Explore (MP-41): Die Immobilien-Seite bietet zuerst die Wahl Suche (Liste, Karte) oder Explore (der bisherige Feed), Reiter über der Filterleiste. Liste und Karte am Schreibtisch in der Leiste, am Handy schwebend unten. Adresse `?ansicht=explore`. Startseite: "Immobilie finden" und "Alle Immobilien" führen zur eigenen Suche, Maxingstraße 72 zur Projektseite auf der Website. [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md) nachgezogen (3.6, 4.0). |
 | 04.12.2026 | 33 | Explore mit Galerie und Feed (MP-42): Galerie als endloses Bildermosaik wie die Explore-Seite von Instagram, Tippen öffnet den Feed beim Objekt. Umschalter Galerie, Feed an derselben Stelle wie Liste, Karte. Adresse `?ansicht=explore` Galerie, `?ansicht=feed` Feed. [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md) nachgezogen (4.0, 4.5a, Befund 15). |
+| 04.12.2026 | 34 | Galerie näher an Instagram (MP-43): fast ohne Abstand, unregelmäßig mit hohen und großen Kacheln, dicht gepackt, Handy immer drei Spalten, Bildfolge in hohen Kacheln, Symbole, Werte beim Überfahren in der Mitte. Feed Version 2 mit Beiträgen zur Abstimmung (`?feed=2`). [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md) nachgezogen (4.5a, 4.5b). |

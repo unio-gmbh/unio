@@ -307,22 +307,24 @@ Nur zwei Schriftstufen (winzige Etiketten, eine große Zeile je Aussage), Haarli
 
 Eine Explore-Seite wie bei Instagram, die endlos weitergeht (Vorgabe Daniel). Quelle: `SGalerie`, `SGalerieKachel`, `sGalerieRunde` in `suche-neu.jsx`.
 
-Vorbilder: Instagram Explore (drei Spalten, hochformatige Kacheln, große Kacheln über zwei Reihen), Pinterest (endloses Raster, Tippen öffnet das Bild über dem Raster, das Raster behält die Stelle), Apple Fotos (Bild zuerst, in Ruhe kein Text).
+Vorbilder: Instagram Explore (drei Spalten, hochformatige Kacheln, unregelmäßig verteilte hohe Kacheln über zwei Reihen, fast ohne Abstand), Pinterest (endloses Raster, Tippen öffnet das Bild über dem Raster, das Raster behält die Stelle), Apple Fotos (Bild zuerst, in Ruhe kein Text).
 
 | Teil | Gestaltung |
 |---|---|
-| Kachel | Ein Bild eines Objekts, Format 4:5. Jeder Block besteht aus zwei Reihen mit einer großen Kachel über beide Reihen, abwechselnd links und rechts, daneben die kleinen. Die große Kachel zoomt sehr langsam (16 Sekunden hin und zurück, bei reduzierter Bewegung still) |
-| Raster | Schreibtisch: vier Spalten zu je drei Rasterspalten, 24 Pixel Abstand, Rundung 16. Unter 1100 Pixel drei Spalten. Handy: drei Spalten randlos mit 2 Pixel Abstand wie bei Instagram |
-| Text | In Ruhe keiner. Am Schreibtisch beim Überfahren oder Tastaturfokus ein Verlauf von unten mit Preis (18 Pixel) und Bezeichnung ("Wohnung in Liesing", Projekte mit kurzem Namen), oben rechts der Makler als Kreis (36 Pixel) |
+| Kachel | Ein Bild eines Objekts, Reihenhöhe aus der Spaltenbreite im Format 4:5. Drei Größen: klein (1 mal 1), hoch (1 mal 2) und am Schreibtisch groß (2 mal 2). Die Größe ist fest aus der Kachel abgeleitet (kein Springen beim Nachladen): rund ein Drittel hoch, am Schreibtisch etwa jede zwölfte groß, die erste Kachel immer groß (Handy hoch), nach einer hohen oder großen ein bis drei kleine. Das Raster packt dicht (`grid-auto-flow: row dense`), so stehen die hohen Kacheln unregelmäßig mal links, mal mittig, mal rechts, ohne Lücken. Ecken ohne Rundung |
+| Bewegung | Hohe und große Kacheln laufen wie Reels: solange sie zur Hälfte sichtbar sind, zeigen sie alle Bilder des Objekts nacheinander (alle 2,6 Sekunden, weiche Überblendung, langsamer Zoom). Bei reduzierter Bewegung nur ein Bild |
+| Symbol | Oben rechts in der Kachel ein kleines weißes Symbol mit Schatten wie bei Instagram: Bildfolge (hohe und große Kacheln), Haus (Projekt) oder Stapel (Objekt mit mehreren Bildern) |
+| Raster | Schreibtisch: vier Spalten auf der Breite des Seitenrasters, 4 Pixel Abstand, außen 12 Pixel Rundung. Unter 1100 Pixel drei Spalten. Handy: immer genau drei Spalten, randlos, 2 Pixel Abstand. Abstand zur Leiste darüber 24 Pixel (Handy 14) |
+| Text | In Ruhe keiner. Am Schreibtisch beim Überfahren oder Tastaturfokus eine dunkle Fläche (42 Prozent) mit den Werten in der Mitte wie bei Instagram: Preis (20 Pixel), darunter Zimmer und Fläche mit Symbol (bei Projekten die freien Einheiten). Keine Likes oder Aufrufe, diese Zahlen gibt es nicht |
 | Reihenfolge | Nach derselben Lernlogik wie der Feed: zuerst das Titelbild jedes Objekts in der Reihenfolge, die zum Profil passt, dann die zweiten Bilder (leicht versetzt) und so weiter |
 | Endlos | Nachgeladen wird, sobald das Ende näher als gut zwei Bildschirmhöhen ist. Sind alle Bilder gezeigt (heute 154 beim Kauf), steht eine beige Kachel "Runde 2, Alle 154 Bilder gesehen. Es geht weiter, neu gemischt nach dem, was dir gefällt." im Raster und die nächste Runde folgt, neu gemischt nach dem inzwischen gelernten Profil |
 | Tippen | Öffnet den Feed bei genau diesem Objekt und Bild und zählt als Interesse (+1 auf die Merkmale des Objekts). Die Galerie bleibt darunter stehen, zurück geht es an dieselbe Stelle |
 | Fehlende Bilder | Bilder, die die Plattform nicht mehr ausliefert, fallen aus dem Raster, statt eine leere Kachel zu zeigen (siehe Abschnitt 11, Befund 15) |
 
 - Projekte stehen mit ihren Bildern in der Galerie, ihre einzelnen Einheiten nicht. Die Filter gelten auch hier.
-- **Für die Plattform:** Die Galerie wächst beim Scrollen. Für den Betrieb die Kacheln weit außerhalb des Bildschirms wieder abbauen (Virtualisierung) und die Bilder in passender Größe ausliefern (heute 640 Pixel, große Kacheln 1200 Pixel, Handy 384 und 640).
+- **Für die Plattform:** Die Galerie wächst beim Scrollen. Für den Betrieb die Kacheln weit außerhalb des Bildschirms wieder abbauen (Virtualisierung) und die Bilder in passender Größe ausliefern (heute klein 640 Pixel, hoch 1200, groß 1920, Handy 384 und 640). Wegen der dichten Packung weicht die sichtbare Reihenfolge leicht von der im Quelltext ab, für Screenreader bleibt die Reihenfolge der Lernlogik.
 
-### 4.5 Explore, Ansicht Feed
+### 4.5 Explore, Ansicht Feed (Version 1, Standard)
 
 - Ein Objekt je Bildschirm, senkrecht einrastend, bis zu fünf Bilder je Objekt laufen wie eine Story durch.
 - **Lernt mit** (nur im Browser, `localStorage`, Schlüssel `unio_feed_v1`): Jedes Objekt hat Merkmale (Art, Bezirk, Ausstattung, Zimmerklasse, Preisklasse bis 300.000, bis 700.000, darüber, Baualter). Signale ändern das Gewicht aller Merkmale: Herz +3, Details geöffnet +2, länger als 5 Sekunden angesehen +1, in unter 1,5 Sekunden weitergescrollt -0,5, "Weniger davon" -3, Gewichte begrenzt auf -6 bis 12. Das nächste Objekt ist das mit der höchsten Summe der Gewichte, geteilt durch die Wurzel der Merkmal-Anzahl. Jeder vierte Platz zeigt bewusst etwas Seltenes ("Zum Entdecken"). Am Objekt steht der Grund ("Mehr davon: Dachgeschoss"). Der Feed respektiert die Filter.
@@ -330,6 +332,20 @@ Vorbilder: Instagram Explore (drei Spalten, hochformatige Kacheln, große Kachel
 - Handy: vollflächig, die Navigation der Seite bleibt oben bedienbar. Rechts am Rand der Makler als Kreis, darunter Merken, Weniger davon, Link kopieren. Unten links Preis, Bezeichnung, Eckdaten, Titel, "Objekt ansehen". Am unteren Rand eine Leiste: Suche, Explore, Filter.
 - Der ganze Textblock führt zur Detailseite (Handy im selben Fenster, Schreibtisch in neuem Reiter). Wer zurückkommt, steht wieder beim selben Objekt (`sessionStorage`, Schlüssel `unio_feed_pos`).
 - **Für die Plattform:** Signale später für angemeldete Nutzer an die Plattform melden, dann lernt der Feed geräteübergreifend und LENS sieht, welche Merkmale gefragt sind.
+
+### 4.5b Explore, Feed Version 2: Beiträge wie bei Instagram (zur Abstimmung, noch nicht umsetzen)
+
+Vorschau: `/immobilien3?ansicht=feed&feed=2`, aus der Galerie: `/immobilien3?ansicht=explore&feed=2`. Version 1 bleibt der Standard, bis Daniel entscheidet. Quelle: `SBeitraege`, `SBeitrag` in `suche-neu.jsx`.
+
+| Teil | Gestaltung |
+|---|---|
+| Fläche | Hell (`--paper`) statt dunkel. Beiträge untereinander, frei scrollbar, Schreibtisch eine Spalte mit 470 Pixel in der Mitte, Handy volle Breite |
+| Kopf | Der Makler wie ein Konto: Porträt (34 Pixel) im orangen Ring, Name (verlinkt auf die Maklerseite), darunter der Bezirk wie eine Ortsangabe ("Ottakring, Wien"). Rechts in kleinen Versalien der Grund aus der Lernlogik ("Mehr davon: Stellplatz") |
+| Bild | 4:5, weitere Bilder durch Wischen (am Schreibtisch Pfeile beim Überfahren), Zähler "1/5" oben rechts. Doppeltippen = Gefällt mir, mit weißem Herz in der Mitte |
+| Zeile | Herz (Gefällt mir, orange gefüllt), Sprechblase (Frage an den Makler, öffnet die Objektseite), Papierflieger (Link kopieren), in der Mitte Punkte für die Bilder, rechts Lesezeichen (Merken) |
+| Text | Preis, dann wie eine Bildunterschrift: Name fett, Bezeichnung, Eckdaten. Darunter "Objekt ansehen" (gedämpft) und in kleinen Versalien "Zum Verkauf" oder "Zur Miete" an der Stelle, wo bei Instagram die Zeit steht |
+| Lernen | Gefällt mir +3, Merken +2, Objektseite geöffnet +2, mindestens 5 Sekunden zur Hälfte im Bild +1 |
+| Kopf und Leiste | Schreibtisch: heller Kopf mit "‹ Explore" (zurück zur Galerie), Filter und Umschalter Galerie, Feed. Handy: helle Leiste unten mit Galerie, Feed, Filter, oben eine deckende Fläche unter der Navigation |
 
 ### 4.6 Störer in der Liste (MP-27)
 

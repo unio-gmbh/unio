@@ -202,6 +202,8 @@ html.u-feed-an{overflow:hidden !important}
 @keyframes sLauf{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes sKen{from{transform:scale(1)}to{transform:scale(1.07)}}
 @keyframes sKen2{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes sPop{0%{opacity:0;transform:scale(.4)}18%{opacity:.95;transform:scale(1.12)}32%{transform:scale(.96)}46%{transform:scale(1)}78%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(.9) translateY(-14px)}}
+.s-bpfeil{opacity:0;transition:opacity 200ms ease}.s-bbild:hover .s-bpfeil,.s-bpfeil:focus-visible{opacity:1}
 .s-kachel:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
 `;
 
@@ -639,9 +641,10 @@ function SEinordnung({ o }) {
 }
 const S_FILTER_ICON = <React.Fragment><path d="M2 5h8M14 5h2M2 13h2M8 13h8" /><circle cx="12" cy="5" r="2" /><circle cx="6" cy="13" r="2" /></React.Fragment>;
 /* Handy: Leiste am unteren Rand wie in Feed-Apps. Zurueck zur Galerie, dazu die Filter. */
-function SFeedLeiste({ zu, oeffneFilter, zahlFilter }) {
+function SFeedLeiste({ zu, oeffneFilter, zahlFilter, hell }) {
+  /* hell: Fassung fuer den hellen Feed (Version 2) */
   const el = (k, t, icon, an, klick, zahl) => (
-    <button key={k} type="button" onClick={klick} aria-current={an ? "page" : undefined} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, height: 56, border: 0, background: "none", cursor: "pointer", color: an ? "var(--signal)" : "rgba(247,245,241,0.84)", font: "500 11px " + SG }}>
+    <button key={k} type="button" onClick={klick} aria-current={an ? "page" : undefined} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, height: 56, border: 0, background: "none", cursor: "pointer", color: an ? (hell ? "var(--signal-deep)" : "var(--signal)") : (hell ? "var(--ink)" : "rgba(247,245,241,0.84)"), font: "500 11px " + SG }}>
       <span style={{ position: "relative", display: "block", height: 20 }}>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{icon}</svg>
         {zahl > 0 && <span style={{ position: "absolute", left: 14, top: -6, minWidth: 16, height: 16, padding: "0 4px", borderRadius: 999, background: "var(--signal)", color: "var(--ink)", display: "inline-grid", placeItems: "center", font: "500 10.5px " + SG }}>{zahl}</span>}
@@ -649,7 +652,7 @@ function SFeedLeiste({ zu, oeffneFilter, zahlFilter }) {
       {t}
     </button>);
   return (
-    <nav aria-label="Galerie, Feed und Filter" style={{ position: "absolute", left: 0, right: 0, bottom: 0, zIndex: 3, display: "flex", padding: "0 6px env(safe-area-inset-bottom)", background: "rgba(11,10,9,0.8)", WebkitBackdropFilter: "blur(18px)", backdropFilter: "blur(18px)", borderTop: "1px solid rgba(247,245,241,0.12)" }}>
+    <nav aria-label="Galerie, Feed und Filter" style={{ position: "absolute", left: 0, right: 0, bottom: 0, zIndex: 3, display: "flex", padding: "0 6px env(safe-area-inset-bottom)", background: hell ? "rgba(247,245,241,0.9)" : "rgba(11,10,9,0.8)", WebkitBackdropFilter: "blur(18px)", backdropFilter: "blur(18px)", borderTop: hell ? "1px solid var(--hairline-dark)" : "1px solid rgba(247,245,241,0.12)" }}>
       {S_EXPLORE.map(([k, t, icon]) => el(k, t, icon, k === "feed", k === "feed" ? () => {} : zu))}
       {el("filter", "Filter", S_FILTER_ICON, false, oeffneFilter, zahlFilter)}
     </nav>
@@ -894,8 +897,8 @@ function SFeed({ pool, anfang, zu, oeffneFilter, zahlFilter }) {
 /* ---------- Explore, Ansicht Galerie: Bildermosaik wie die Explore-Seite von Instagram, endlos ----------
    Vorgabe Daniel, 04.12.2026: Explore hat zwei Ansichten zum Hin- und Herwechseln, eine Explore-Seite wie bei Instagram,
    die endlos weitergeht, und den Feed.
-   Vorbilder: Instagram Explore (drei Spalten, hochformatige Kacheln, dazwischen grosse Kacheln ueber zwei Reihen, abwechselnd
-   links und rechts), Pinterest (endloses Raster, Tippen oeffnet das Bild ueber dem Raster, das Raster bleibt stehen und
+   Vorbilder: Instagram Explore (drei Spalten, hochformatige Kacheln, dazwischen hohe Kacheln ueber zwei Reihen an wechselnden
+   Stellen), Pinterest (endloses Raster, Tippen oeffnet das Bild ueber dem Raster, das Raster bleibt stehen und
    behaelt die Stelle), Apple Fotos (Bild zuerst, in Ruhe kein Text).
    Jede Kachel ist ein Bild eines Objekts. Reihenfolge nach derselben Lernlogik wie der Feed (sFeedWahl): zuerst das
    Titelbild jedes Objekts in der Reihenfolge, die zum Profil passt, dann die zweiten Bilder und so weiter. Sind alle Bilder
@@ -903,8 +906,10 @@ function SFeed({ pool, anfang, zu, oeffneFilter, zahlFilter }) {
    inzwischen gelernten Profil. So endet die Galerie nie, ohne etwas vorzutaeuschen.
    Tippen oeffnet den Feed bei genau diesem Objekt und Bild und zaehlt als Interesse (+1). Am Schreibtisch zeigt das
    Ueberfahren oder der Tastaturfokus Preis, Bezeichnung und den Makler im Bild.
-   Raster: am Schreibtisch vier Spalten zu je drei Rasterspalten mit 24 Pixel Abstand (unter 1100 Pixel drei Spalten),
-   am Handy drei Spalten randlos mit 2 Pixel Abstand wie bei Instagram. */
+   Raster: am Schreibtisch vier Spalten auf der Breite des Seitenrasters (unter 1100 Pixel drei Spalten), 4 Pixel Abstand,
+   aussen 12 Pixel Rundung. Am Handy drei Spalten randlos mit 2 Pixel Abstand wie bei Instagram. Bis 04.12.2026 mittags
+   standen die Kacheln am Schreibtisch mit 24 Pixel Abstand und runden Ecken, enger wirkt es wie Instagram (Wahl Daniel).
+   Die Verteilung der Groessen steht bei sGalerieGroessen (unregelmaessig, dicht gepackt). */
 function sGalerieRunde(pool, profil, runde) {
   const rang = [], schon = [];
   for (let i = 0; i < pool.length; i++) { const x = sFeedWahl(pool, schon, profil, i + runde); if (!x) break; schon.push(x.id); rang.push(pool.find((o) => o.id === x.id)); }
@@ -916,77 +921,252 @@ function sGalerieRunde(pool, profil, runde) {
   for (let b = 0; b < max; b++) dreh(basis, b * 3).forEach((o) => { if (o.bilder[b]) out.push({ o, b, runde, k: runde + "-" + o.id + "-" + b }); });
   return out;
 }
-function SGalerieKachel({ x, gross, mob, oeffne, stil, fehlt }) {
+/* Kachel der Galerie (Stand 04.12.2026, naeher an Instagram, Vorgabe Daniel: "mir gehts vor allem um die Galerie"):
+   ohne runde Ecken, fast ohne Abstand. Oben rechts ein kleines Symbol wie bei Instagram: Bildfolge (grosse Kachel),
+   Projekt, oder mehrere Bilder. Grosse Kacheln laufen wie Reels: solange sie zu sehen sind, zeigen sie die Bilder des
+   Objekts nacheinander (weiche Ueberblendung, langsamer Zoom), bei reduzierter Bewegung nur ein Bild.
+   Schreibtisch: beim Ueberfahren oder Tastaturfokus eine dunkle Flaeche mit den Werten in der Mitte (Preis, darunter
+   Zimmer und Flaeche mit Symbol), wie bei Instagram die Zahlen mit Symbol. Keine erfundenen Zahlen (keine Likes). */
+const S_SYM_FOLGE = <React.Fragment><rect x="3" y="3" width="14" height="14" rx="3.2" /><path d="M8.6 7.4v5.2l4.3-2.6z" fill="currentColor" stroke="none" /></React.Fragment>;
+const S_SYM_PROJEKT = <React.Fragment><path d="M3.5 17V7.5L10 3l6.5 4.5V17" /><path d="M8 17v-4h4v4M7.5 9.5h.01M12.5 9.5h.01" /></React.Fragment>;
+const S_SYM_MEHR = <React.Fragment><rect x="6" y="6" width="11" height="11" rx="2.2" /><path d="M3 13.5V5a2 2 0 0 1 2-2h8.5" /></React.Fragment>;
+const S_SYM_ZIMMER = <React.Fragment><path d="M3 16.5h14M5 16.5V4.5h7v12" /><path d="M12 6.5h3v10M9.6 10.5h.01" strokeWidth="2.2" /></React.Fragment>;
+const S_SYM_FLAECHE = <React.Fragment><path d="M3.5 7.5v-4h4M16.5 7.5v-4h-4M3.5 12.5v4h4M16.5 12.5v4h-4" /></React.Fragment>;
+function SGalerieKachel({ x, gross, riesig, mob, oeffne, stil, fehlt }) {
   const [h, setH] = React.useState(false);
   const { o, b } = x;
-  const m = sMakler(o);
   const zeig = h && !mob;
+  /* grosse Kachel: Bildfolge, solange sichtbar */
+  const ref = React.useRef(null);
+  const [weg, setWeg] = React.useState([]); /* Bilder der Folge, die nicht laden, werden uebersprungen */
+  const folge = (gross ? o.bilder.slice(b).concat(o.bilder.slice(0, b)) : [o.bilder[b]]).filter((u) => !weg.includes(u));
+  const [k0, setK] = React.useState(0);
+  const k = folge.length ? k0 % folge.length : 0;
+  const [sicht, setSicht] = React.useState(false);
+  React.useEffect(() => {
+    if (!gross || S_RUHIG || folge.length < 2 || !ref.current || !window.IntersectionObserver) return;
+    const io = new IntersectionObserver((e) => setSicht(e[0].isIntersecting), { threshold: 0.5 }); io.observe(ref.current); return () => io.disconnect();
+  }, [gross]);
+  React.useEffect(() => { if (!sicht) return; const t = setInterval(() => setK((v) => (v + 1) % folge.length), 2600); return () => clearInterval(t); }, [sicht, folge.length]);
+  const breite = mob ? (gross ? 640 : 384) : (riesig ? 1920 : gross ? 1200 : 640);
+  const sym = gross && folge.length > 1 ? S_SYM_FOLGE : o.projekt ? S_SYM_PROJEKT : o.bilder.length > 1 ? S_SYM_MEHR : null;
+  const symName = gross && folge.length > 1 ? "Bildfolge" : o.projekt ? "Projekt" : o.bilder.length > 1 ? o.bilder.length + " Bilder" : "";
+  const werte = [o.zi ? [S_SYM_ZIMMER, String(o.zi).replace(".", ",") + " Zi."] : null, o.qm ? [S_SYM_FLAECHE, sQm(o.qm)] : null, o.projekt && o.frei != null ? [S_SYM_PROJEKT, o.frei + " frei"] : null].filter(Boolean).slice(0, 2);
   return (
-    <button type="button" onClick={() => oeffne(o, b)} onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)} onFocus={() => setH(true)} onBlur={() => setH(false)}
-      aria-label={sUeberschrift(o) + ", " + sPreis(o) + ". Im Feed ansehen"} className="s-kachel"
-      style={{ ...stil, position: "relative", display: "block", width: "100%", minWidth: 0, aspectRatio: gross ? "auto" : "4 / 5", padding: 0, border: 0, borderRadius: mob ? 0 : 16, overflow: "hidden", isolation: "isolate", background: "var(--paper-2)", cursor: "pointer", textAlign: "left" }}>
-      <img src={sBild(o.bilder[b], mob ? (gross ? 640 : 384) : (gross ? 1200 : 640))} alt="" loading="lazy" decoding="async" onError={() => fehlt(o.bilder[b])}
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: zeig ? "scale(1.04)" : "none", transition: `transform 800ms ${S_KURVE}`, animation: gross && !S_RUHIG ? "sKen2 16s ease-in-out infinite alternate" : "none" }} />
-      {!mob && <span aria-hidden="true" style={{ position: "absolute", inset: 0, opacity: zeig ? 1 : 0, transition: `opacity 450ms ${S_KURVE}`, background: "linear-gradient(180deg, rgba(11,10,9,0.28), rgba(11,10,9,0) 30%, rgba(11,10,9,0) 48%, rgba(11,10,9,0.78))" }}>
-        {m && <span style={{ position: "absolute", top: 12, right: 12, width: 36, height: 36, borderRadius: "50%", overflow: "hidden", display: "grid", placeItems: "center", background: "var(--ink)", color: "var(--paper)", font: "500 12px " + SG, boxShadow: "0 0 0 2px rgba(247,245,241,0.9)" }}>
-          {m.img ? <img src={m.img} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: m.pos || "center 24%" }} /> : m.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
+    <button ref={ref} type="button" onClick={() => oeffne(o, gross ? o.bilder.indexOf(folge[k]) : b)} onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)} onFocus={() => setH(true)} onBlur={() => setH(false)}
+      aria-label={sUeberschrift(o) + ", " + sPreis(o) + (symName ? ", " + symName : "") + ". Im Feed ansehen"} className="s-kachel"
+      style={{ ...stil, position: "relative", display: "block", width: "100%", height: "100%", minWidth: 0, padding: 0, border: 0, borderRadius: 0, overflow: "hidden", isolation: "isolate", background: "var(--paper-2)", cursor: "pointer", textAlign: "left" }}>
+      {folge.map((u, j) => (j === k || (sicht && j === (k + 1) % folge.length) || j === 0) && (
+        <img key={u} src={sBild(u, breite)} alt="" loading="lazy" decoding="async" onError={() => { setWeg((w) => w.concat(u)); fehlt(u); }}
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: j === k ? 1 : 0, transform: zeig ? "scale(1.04)" : "none", transition: `opacity 700ms ease, transform 800ms ${S_KURVE}`, animation: gross && j === k && !S_RUHIG ? "sKen 5.2s ease-out both" : "none" }} />
+      ))}
+      {sym && <svg aria-hidden="true" width={mob ? 18 : 22} height={mob ? 18 : 22} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style={{ position: "absolute", top: mob ? 7 : 12, right: mob ? 7 : 12, zIndex: 2, color: "#FDFCFA", filter: "drop-shadow(0 1px 3px rgba(11,10,9,0.5))" }}>{sym}</svg>}
+      {!mob && <span aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, padding: 16, background: "rgba(11,10,9,0.42)", color: "var(--text-inverse)", opacity: zeig ? 1 : 0, transition: `opacity 300ms ${S_KURVE}` }}>
+        <span style={{ font: "500 20px/1.1 " + SG, letterSpacing: "-0.015em", whiteSpace: "nowrap" }}>{sPreis(o)}{o.miete && <span style={{ font: "400 14px " + SG }}> pro Monat</span>}</span>
+        {werte.length > 0 && <span style={{ display: "flex", gap: 18, font: "500 15px " + SG, whiteSpace: "nowrap" }}>
+          {werte.map(([s, t]) => <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{s}</svg>{t}</span>)}
         </span>}
-        <span style={{ position: "absolute", left: 16, right: 16, bottom: 14, color: "var(--text-inverse)", transform: zeig ? "none" : "translateY(6px)", transition: `transform 450ms ${S_KURVE}` }}>
-          <span style={{ display: "block", font: "500 18px/1.15 " + SG, letterSpacing: "-0.01em", whiteSpace: "nowrap" }}>{sPreis(o)}</span>
-          <span style={{ display: "block", marginTop: 4, font: "400 13.5px/1.3 " + SG, color: "rgba(247,245,241,0.82)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{sUeberschrift(o)}</span>
-        </span>
       </span>}
     </button>
   );
 }
+/* Unregelmaessiges Raster wie bei Instagram (Vorgabe Daniel, 04.12.2026: "muss noch viel unregelmaessiger sein"):
+   Jede Kachel bekommt eine Groesse, klein (1 mal 1), hoch (1 mal 2) oder gross (2 mal 2, nur am Schreibtisch), fest aus ihrem
+   Schluessel abgeleitet, damit beim Nachladen nichts springt. Nach einer hohen oder grossen Kachel folgen ein bis drei kleine.
+   Das Raster packt dicht (grid-auto-flow: dense), so stehen die hohen Kacheln mal links, mal mittig, mal rechts.
+   Am Handy immer genau drei Spalten (Vorgabe Daniel), dort nur kleine und hohe Kacheln. */
+const sHash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
+function sGalerieGroessen(liste, mob) {
+  let pause = 0;
+  return liste.map((x, i) => {
+    if (x.ende) return "k";
+    if (pause > 0) { pause--; return "k"; }
+    const r = sHash(x.k);
+    const g = i === 0 ? (mob ? "h" : "g") : !mob && r < 0.08 ? "g" : r < (mob ? 0.3 : 0.32) ? "h" : "k";
+    if (g !== "k") pause = (g === "g" ? 2 : 1) + Math.floor(sHash(x.k + "p") * 3);
+    return g;
+  });
+}
 function SGalerie({ pool, mob, spalten, oeffne }) {
   const poolKey = pool.map((o) => o.id).join(",");
-  const BLOCK = spalten * 2 - 1; /* ein Block: zwei Reihen, eine grosse Kachel und die kleinen daneben */
+  const SCHUB = spalten * 6;
   const [stand, setStand] = React.useState({ key: "", liste: [], runde: 0 });
-  const [menge, setMenge] = React.useState(BLOCK * 4);
+  const [menge, setMenge] = React.useState(SCHUB * 2);
   /* Bilder, die die Plattform nicht mehr ausliefert (zum Beispiel 404), fallen aus dem Raster, statt eine leere Kachel zu zeigen */
   const [kaputt, setKaputt] = React.useState(() => new Set());
   const fehlt = (u) => setKaputt((s) => { if (s.has(u)) return s; const n = new Set(s); n.add(u); return n; });
-  React.useEffect(() => { setStand({ key: poolKey, liste: sGalerieRunde(pool, sProfilLaden(), 0), runde: 0 }); setMenge(BLOCK * 4); }, [poolKey]);
+  React.useEffect(() => { setStand({ key: poolKey, liste: sGalerieRunde(pool, sProfilLaden(), 0), runde: 0 }); setMenge(SCHUB * 2); }, [poolKey]);
   /* endlos: reicht die Liste nicht, kommt die naechste Runde dazu, mit dem inzwischen gelernten Profil */
   React.useEffect(() => {
     if (stand.key !== poolKey || !stand.liste.length || menge <= stand.liste.length) return;
     const r = stand.runde + 1;
     setStand((s) => ({ ...s, liste: s.liste.concat([{ ende: true, runde: r, k: "ende-" + r, anzahl: s.liste.filter((x) => x.runde === s.runde && !x.ende).length }], sGalerieRunde(pool, sProfilLaden(), r)), runde: r }));
   }, [menge, stand]);
-  /* Nachladen, sobald das Ende naeher als gut ein Bildschirm ist (auch direkt nach dem Nachladen pruefen) */
+  /* Nachladen, sobald das Ende naeher als gut zwei Bildschirmhoehen ist (auch direkt nach dem Nachladen pruefen) */
   const ende = React.useRef(null);
-  const pruefe = () => { const el = ende.current; if (el && el.getBoundingClientRect().top < window.innerHeight * 2.2) setMenge((m) => (m < stand.liste.length + BLOCK * 8 ? m + BLOCK * 4 : m)); };
+  const pruefe = () => { const el = ende.current; if (el && el.getBoundingClientRect().top < window.innerHeight * 2.2) setMenge((m) => (m < stand.liste.length + SCHUB * 2 ? m + SCHUB : m)); };
   React.useEffect(() => { let raf = 0; const on = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pruefe(); }); }; addEventListener("scroll", on, { passive: true }); addEventListener("resize", on); return () => { removeEventListener("scroll", on); removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); }; });
   React.useEffect(() => { const t = setTimeout(pruefe, 60); return () => clearTimeout(t); }, [menge, stand.liste.length]);
+  /* Reihenhoehe aus der Spaltenbreite (Kacheln im Format 4:5), damit hohe und grosse Kacheln genau zwei Reihen fuellen */
+  const GAP = mob ? 2 : 4;
+  const raster = React.useRef(null);
+  const [reihe, setReihe] = React.useState(0);
+  React.useLayoutEffect(() => {
+    const el = raster.current; if (!el) return;
+    const miss = () => { const w = el.clientWidth; setReihe(Math.round(((w - GAP * (spalten - 1)) / spalten) * 1.25)); };
+    miss(); if (!window.ResizeObserver) return; const ro = new ResizeObserver(miss); ro.observe(el); return () => ro.disconnect();
+  }, [spalten, GAP]);
 
-  /* Platzierung: je Block zwei Reihen, die grosse Kachel abwechselnd links und rechts, die uebrigen in Lesereihenfolge */
-  const zellen = [];
   const sicht = stand.liste.filter((x) => x.ende || !kaputt.has(x.o.bilder[x.b])).slice(0, menge);
-  for (let i = 0, blk = 0; i < sicht.length; i += BLOCK, blk++) {
-    const teil = sicht.slice(i, i + BLOCK);
-    const gi = teil.findIndex((x) => !x.ende); if (gi > 0) teil.unshift(teil.splice(gi, 1)[0]);
-    const hs = blk % 2 === 0 ? 1 : spalten, z = blk * 2 + 1;
-    const frei = []; for (let r = 0; r < 2; r++) for (let c = 1; c <= spalten; c++) if (c !== hs) frei.push([z + r, c]);
-    teil.forEach((x, j) => {
-      const stil = j === 0 && !x.ende ? { gridColumn: hs, gridRow: z + " / span 2" } : { gridColumn: frei[j - 1] ? frei[j - 1][1] : "auto", gridRow: frei[j - 1] ? frei[j - 1][0] : "auto" };
-      zellen.push({ x, gross: j === 0 && !x.ende, stil });
-    });
-  }
+  const groessen = sGalerieGroessen(sicht, mob);
   return (
     <div>
-      <div role="list" aria-label="Galerie" style={{ display: "grid", gridTemplateColumns: `repeat(${spalten}, minmax(0, 1fr))`, gap: mob ? 2 : 24, gridAutoFlow: "row" }}>
-        {zellen.map(({ x, gross, stil }) => x.ende ? (
-          <div key={x.k} role="listitem" style={{ ...stil, aspectRatio: "4 / 5", minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: mob ? 12 : 24, boxSizing: "border-box", borderRadius: mob ? 0 : 16, background: "var(--paper-2)" }}>
+      <div ref={raster} role="list" aria-label="Galerie" style={{ display: "grid", gridTemplateColumns: `repeat(${spalten}, minmax(0, 1fr))`, gridAutoRows: reihe ? reihe + "px" : "auto", gridAutoFlow: "row dense", gap: GAP, borderRadius: mob ? 0 : 12, overflow: "hidden" }}>
+        {sicht.map((x, i) => { const g = groessen[i]; const stil = g === "g" ? { gridColumn: "span 2", gridRow: "span 2" } : g === "h" ? { gridRow: "span 2" } : {}; return x.ende ? (
+          <div key={x.k} role="listitem" style={{ ...stil, minWidth: 0, minHeight: reihe ? 0 : undefined, aspectRatio: reihe ? "auto" : "4 / 5", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: mob ? 12 : 24, boxSizing: "border-box", overflow: "hidden", background: "var(--paper-2)" }}>
             <span className="u-label" style={{ fontSize: mob ? 9 : 10, color: "var(--text-muted)" }}>Runde {x.runde + 1}</span>
             <span style={{ marginTop: mob ? 6 : 10, font: `500 ${mob ? 14 : 22}px/1.15 ` + SG, letterSpacing: "-0.015em", color: "var(--ink)", textWrap: "balance" }}>Alle {x.anzahl} Bilder gesehen.</span>
-            {!mob && <span style={{ marginTop: 8, font: "400 14.5px/1.5 " + SG, color: "var(--text-muted)", textWrap: "pretty" }}>Es geht weiter, neu gemischt nach dem, was dir gefällt.</span>}
+            {!mob && spalten > 3 && <span style={{ marginTop: 8, font: "400 14.5px/1.5 " + SG, color: "var(--text-muted)", textWrap: "pretty" }}>Es geht weiter, neu gemischt nach dem, was dir gefällt.</span>}
           </div>
         ) : (
-          <div key={x.k} role="listitem" style={{ ...stil, minWidth: 0, display: "grid" }}><SGalerieKachel x={x} gross={gross} mob={mob} oeffne={oeffne} stil={{}} fehlt={fehlt} /></div>
-        ))}
+          <div key={x.k} role="listitem" style={{ ...stil, minWidth: 0, minHeight: 0, display: "grid", aspectRatio: reihe ? "auto" : (g === "k" ? "4 / 5" : "auto") }}><SGalerieKachel x={x} gross={g !== "k"} riesig={g === "g"} mob={mob} oeffne={oeffne} stil={{}} fehlt={fehlt} /></div>
+        ); })}
       </div>
       <div ref={ende} aria-hidden="true" style={{ height: 1 }}></div>
+    </div>
+  );
+}
+
+/* ---------- Explore, Feed Version 2: Beitraege wie bei Instagram (Vorschau mit ?feed=2) ----------
+   Vorgabe Daniel, 04.12.2026: "den Feed gerne in einer Version zwei herzeigen". Version 1 (ein Objekt je Bildschirm,
+   dunkel) bleibt der Standard. Version 2 zeigt jedes Objekt wie einen Instagram-Beitrag, untereinander, frei scrollbar:
+   Kopf: der Makler wie ein Konto (Portraet im orangen Ring, Name, darunter der Bezirk wie eine Ortsangabe).
+   Bild: 4:5, weitere Bilder durch Wischen, Zaehler oben rechts, Punkte in der Zeile darunter. Doppeltippen = Gefaellt mir.
+   Zeile: Herz (Gefaellt mir, Explore zeigt mehr davon), Sprechblase (Frage an den Makler, oeffnet die Objektseite),
+   Papierflieger (Link kopieren), rechts Lesezeichen (Merken).
+   Darunter Preis, ein Text wie eine Bildunterschrift (Name fett, Bezeichnung, Eckdaten), "Objekt ansehen" und in kleinen
+   Versalien Kauf oder Miete wie die Zeitangabe bei Instagram. Keine Likes, Kommentare oder Aufrufe: die Zahlen gibt es nicht.
+   Lernt wie Version 1: Gefaellt mir +3, Merken +2, Objektseite geoeffnet +2, mindestens 5 Sekunden im Bild +1. */
+const S_BLASE = <path d="M10 3.6c3.9 0 7 2.6 7 5.8s-3.1 5.8-7 5.8c-.95 0-1.85-.15-2.7-.43L3.6 16.4l1.1-3.3C3.6 12.1 3 10.8 3 9.4 3 6.2 6.1 3.6 10 3.6z" />;
+const S_FLIEGER = <path d="M17.2 2.8L8.6 11.4M17.2 2.8l-5.4 14.4-3.2-5.8-5.8-3.2z" />;
+const S_ZEICHEN = <path d="M5.6 3.4h8.8v13.2L10 13.4l-4.4 3.2z" />;
+function SBeitrag({ o, start, grund, profil, signal, melde, mob }) {
+  const m = sMakler(o);
+  const [bi, setBi] = React.useState(start || 0);
+  const [pop, setPop] = React.useState(0);
+  const track = React.useRef(null), art = React.useRef(null), klick = React.useRef(0);
+  const gef = profil.gefaellt.includes(o.id), gem = profil.herz.includes(o.id);
+  React.useLayoutEffect(() => { const el = track.current; if (el && start) el.scrollLeft = start * el.clientWidth; }, []);
+  /* mindestens 5 Sekunden zur Haelfte im Bild: +1 (einmal je Objekt) */
+  React.useEffect(() => {
+    if (!art.current || !window.IntersectionObserver) return; let t = 0;
+    const io = new IntersectionObserver((e) => { clearTimeout(t); if (e[0].isIntersecting) t = setTimeout(() => { const g = profil.gesehen[o.id] || {}; if (!g.lang) { profil.gesehen[o.id] = { ...g, lang: true }; signal(o, 1); } }, 5000); }, { threshold: 0.5 });
+    io.observe(art.current); return () => { clearTimeout(t); io.disconnect(); };
+  }, []);
+  const gefaellt = (an) => { if (an && gef) return; if (gef) { profil.gefaellt = profil.gefaellt.filter((x) => x !== o.id); signal(o, -3); } else { profil.gefaellt.push(o.id); signal(o, 3); melde("Gefällt dir. Explore zeigt mehr davon."); } };
+  const merken = () => { if (gem) { profil.herz = profil.herz.filter((x) => x !== o.id); signal(o, -2); melde("Nicht mehr gemerkt"); } else { profil.herz.push(o.id); signal(o, 2); melde("Gemerkt"); } };
+  const oeffne = () => { const g = profil.gesehen[o.id] || {}; if (!g.detail) { profil.gesehen[o.id] = { ...g, detail: true }; signal(o, 2); } };
+  const teilen = async () => { try { await navigator.clipboard.writeText(sLink(o)); melde("Link kopiert"); } catch (e) { melde(sLink(o)); } };
+  const tipp = () => { const jetzt = performance.now(); if (jetzt - klick.current < 320) { gefaellt(true); setPop((p) => p + 1); klick.current = 0; } else klick.current = jetzt; };
+  const geh = (d) => { const el = track.current; if (el) el.scrollTo({ left: (bi + d) * el.clientWidth, behavior: S_RUHIG ? "auto" : "smooth" }); };
+  const ort = /^1\d\d0$/.test(o.plz) ? o.bez + ", Wien" : o.bez;
+  const knopf = { width: 44, height: 44, display: "inline-grid", placeItems: "center", padding: 0, border: 0, background: "none", cursor: "pointer", color: "var(--ink)" };
+  const ikon = (d, fuell, farbe) => <svg aria-hidden="true" width="26" height="26" viewBox="0 0 20 20" fill={fuell ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ color: farbe }}>{d}</svg>;
+  const pfeil = (d) => <button type="button" aria-label={d < 0 ? "Vorheriges Bild" : "Nächstes Bild"} onClick={() => geh(d)} className="s-bpfeil" style={{ position: "absolute", top: "50%", [d < 0 ? "left" : "right"]: 12, transform: "translateY(-50%)", width: 32, height: 32, borderRadius: "50%", border: 0, background: "rgba(253,252,250,0.88)", color: "var(--ink)", cursor: "pointer", display: "grid", placeItems: "center", font: "14px " + SG, boxShadow: "0 2px 8px rgba(11,10,9,0.2)" }}>{d < 0 ? "‹" : "›"}</button>;
+  return (
+    <article ref={art} aria-label={sUeberschrift(o) + ", " + sPreis(o)} style={{ paddingBottom: mob ? 22 : 28, marginBottom: mob ? 8 : 20, borderBottom: "1px solid var(--hairline-dark)" }}>
+      {/* Kopf: der Makler wie ein Konto */}
+      <header style={{ display: "flex", alignItems: "center", gap: 10, padding: mob ? "10px 14px" : "12px 0" }}>
+        <span style={{ flex: "none", padding: 2, borderRadius: "50%", background: "var(--signal)" }}><span style={{ display: "block", padding: 2, borderRadius: "50%", background: "var(--paper)" }}>{m ? <SKreis m={m} size={34} /> : <span style={{ width: 34, height: 34, borderRadius: "50%", display: "grid", placeItems: "center", background: "var(--ink)", color: "var(--paper)", font: "500 11px " + SG }}>U</span>}</span></span>
+        <span style={{ minWidth: 0, lineHeight: 1.25 }}>
+          {m && m.url ? <a href={m.url} style={{ display: "block", font: "500 14.5px " + SG, color: "var(--ink)", textDecoration: "none", whiteSpace: "nowrap" }}>{m.name}</a> : <span style={{ display: "block", font: "500 14.5px " + SG, color: "var(--ink)", whiteSpace: "nowrap" }}>{m ? m.name : "UNIO"}</span>}
+          <span style={{ display: "block", font: "400 13px " + SG, color: "var(--text-muted)", whiteSpace: "nowrap" }}>{ort}</span>
+        </span>
+        {grund && <span className="u-label" style={{ flex: "0 1 auto", minWidth: 0, marginLeft: "auto", fontSize: 9.5, color: grund === "Zum Entdecken" ? "var(--text-muted)" : "var(--signal-deep)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{grund}</span>}
+      </header>
+      {/* Bild: wischen fuer weitere Bilder, doppeltippen fuer Gefaellt mir */}
+      <div className="s-bbild" style={{ position: "relative", borderRadius: mob ? 0 : 8, overflow: "hidden", background: "var(--paper-2)" }}>
+        <div ref={track} className="s-reihe" onClick={tipp} onScroll={(e) => { const el = e.currentTarget; const i = Math.round(el.scrollLeft / el.clientWidth); if (i !== bi) setBi(i); }}
+          style={{ display: "flex", aspectRatio: "4 / 5", overflowX: "auto", overflowY: "hidden", scrollSnapType: "x mandatory", cursor: "pointer" }}>
+          {o.bilder.map((u, k) => <img key={u} src={sBild(u, mob ? 828 : 1080)} alt={k === 0 ? sUeberschrift(o) : ""} loading={Math.abs(k - (start || 0)) <= 1 ? "eager" : "lazy"} decoding="async" style={{ flex: "none", width: "100%", height: "100%", objectFit: "cover", scrollSnapAlign: "start" }} />)}
+        </div>
+        {o.bilder.length > 1 && <span aria-hidden="true" style={{ position: "absolute", top: 12, right: 12, padding: "4px 9px", borderRadius: 999, background: "rgba(11,10,9,0.62)", color: "var(--text-inverse)", font: "500 12px " + SG, fontVariantNumeric: "tabular-nums" }}>{bi + 1}/{o.bilder.length}</span>}
+        {!mob && o.bilder.length > 1 && bi > 0 && pfeil(-1)}
+        {!mob && o.bilder.length > 1 && bi < o.bilder.length - 1 && pfeil(1)}
+        {pop > 0 && !S_RUHIG && <svg key={pop} aria-hidden="true" width="96" height="96" viewBox="0 0 20 20" style={{ position: "absolute", left: "50%", top: "50%", margin: "-48px 0 0 -48px", color: "var(--paper)", filter: "drop-shadow(0 4px 18px rgba(11,10,9,0.35))", animation: "sPop 900ms " + S_KURVE + " both", pointerEvents: "none" }} fill="currentColor">{S_HERZ}</svg>}
+      </div>
+      {/* Zeile: Gefaellt mir, Frage, Teilen, Punkte, Merken */}
+      <div style={{ position: "relative", display: "flex", alignItems: "center", padding: mob ? "4px 4px 0" : "6px 0 0", margin: mob ? 0 : "0 -10px" }}>
+        <button type="button" aria-label={gef ? "Gefällt mir nicht mehr" : "Gefällt mir"} aria-pressed={gef} onClick={() => gefaellt(false)} style={knopf}>{ikon(S_HERZ, gef, gef ? "var(--signal)" : undefined)}</button>
+        <a href={sLink(o)} target={mob ? undefined : "_blank"} rel={mob ? undefined : "noopener"} onClick={oeffne} aria-label={"Frage an " + (m ? m.name.split(" ")[0] : "UNIO") + " stellen"} style={knopf}>{ikon(S_BLASE)}</a>
+        <button type="button" aria-label="Link kopieren" onClick={teilen} style={knopf}>{ikon(S_FLIEGER)}</button>
+        {o.bilder.length > 1 && <span aria-hidden="true" style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -25%)", display: "flex", gap: 4 }}>{o.bilder.map((u, k) => <span key={u} style={{ width: 6, height: 6, borderRadius: "50%", background: k === bi ? "var(--signal)" : "rgba(11,10,9,0.2)", transition: "background 200ms ease" }}></span>)}</span>}
+        <button type="button" aria-label={gem ? "Nicht mehr merken" : "Merken"} aria-pressed={gem} onClick={merken} style={{ ...knopf, marginLeft: "auto" }}>{ikon(S_ZEICHEN, gem)}</button>
+      </div>
+      {/* Text wie eine Bildunterschrift */}
+      <div style={{ padding: mob ? "0 14px" : 0 }}>
+        <div style={{ marginTop: 4, font: "500 16px " + SG, color: "var(--ink)", whiteSpace: "nowrap" }}>{sPreis(o)}{o.miete && <span style={{ font: "400 14px " + SG, color: "var(--text-muted)" }}> pro Monat</span>}</div>
+        <p style={{ margin: "6px 0 0", font: "400 14.5px/1.5 " + SG, color: "var(--ink)", textWrap: "pretty" }}><span style={{ fontWeight: 500 }}>{m ? m.name : "UNIO"}</span> {sUeberschrift(o)}. {sFakten(o)}.</p>
+        <a href={sLink(o)} target={mob ? undefined : "_blank"} rel={mob ? undefined : "noopener"} onClick={oeffne} style={{ display: "inline-block", marginTop: 6, font: "400 14.5px " + SG, color: "var(--text-muted)", textDecoration: "none" }}>Objekt ansehen</a>
+        <div className="u-label" style={{ marginTop: 8, fontSize: 9.5, color: "var(--text-muted)" }}>{o.miete ? "Zur Miete" : o.projekt ? "Projekt, zum Verkauf" : "Zum Verkauf"}</div>
+      </div>
+    </article>
+  );
+}
+function SBeitraege({ pool, anfang, zu, oeffneFilter, zahlFilter }) {
+  const mob = sMob();
+  const profil = React.useRef((() => { const p = sProfilLaden(); p.gefaellt = p.gefaellt || []; return p; })());
+  const [, neuZeichnen] = React.useReducer((x) => x + 1, 0);
+  const [folge, setFolge] = React.useState([]);
+  const [meldung, setMeldung] = React.useState("");
+  const rolle = React.useRef(null);
+  const poolKey = pool.map((o) => o.id).join(",");
+  const obj = (id) => SD.find((o) => o.id === id);
+  const melde = (t) => { setMeldung(t); clearTimeout(melde.t); melde.t = setTimeout(() => setMeldung(""), 2400); };
+  const signal = (o, betrag) => { sAttr(o).forEach(([k]) => { profil.current.w[k] = Math.max(-6, Math.min(12, (profil.current.w[k] || 0) + betrag)); }); sProfilSpeichern(profil.current); neuZeichnen(); };
+  const dazu = (fl, n) => { const out = fl.slice(), schon = out.map((x) => x.id); for (let i = 0; i < n; i++) { const x = sFeedWahl(pool, schon, profil.current, out.length); if (!x) break; schon.push(x.id); out.push({ id: x.id, bild: 0, grund: x.grund }); } return out; };
+  React.useEffect(() => {
+    const a0 = anfang && pool.find((o) => o.id === anfang.id);
+    setFolge(dazu(a0 ? [{ id: a0.id, bild: anfang.bild || 0, grund: null }] : [], a0 ? 3 : 4));
+    if (rolle.current) rolle.current.scrollTop = 0;
+  }, [poolKey]);
+  React.useEffect(() => { document.documentElement.classList.add("u-feed-an"); return () => document.documentElement.classList.remove("u-feed-an"); }, []);
+  React.useEffect(() => { const t = (e) => { if (e.key === "Escape") zu(); }; document.addEventListener("keydown", t); return () => document.removeEventListener("keydown", t); }, []);
+  const onScroll = () => { const el = rolle.current; if (el && el.scrollHeight - el.scrollTop - el.clientHeight < 1600) setFolge((fl) => (fl.length < pool.length ? dazu(fl, 3) : fl)); };
+  const fertig = folge.length >= pool.length;
+  const NAV = 78, LEISTE = 56;
+  return (
+    <div className="s-feedwurzel" role={mob ? "region" : "dialog"} aria-modal={mob ? undefined : "true"} aria-label="Explore, Feed" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: mob ? 55 : 110, display: "flex", flexDirection: "column", overflow: "hidden", background: "var(--paper)", color: "var(--ink)", animation: S_RUHIG ? "none" : "sDunkel 220ms ease both" }}>
+      {!mob && (
+        <div style={{ flex: "none", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "16px 6vw", borderBottom: "1px solid var(--hairline-dark)", background: "var(--paper)" }}>
+          <button type="button" onClick={zu} aria-label="Zurück zur Galerie" style={{ display: "inline-flex", alignItems: "center", gap: 12, height: 44, padding: "0 6px 0 0", border: 0, background: "none", cursor: "pointer", color: "var(--ink)" }}>
+            <span aria-hidden="true" style={{ font: "22px " + SG }}>‹</span><span style={{ font: "500 22px/1 " + SG, letterSpacing: "-0.02em" }}>Explore</span>
+          </button>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <button type="button" onClick={oeffneFilter} aria-label={"Filter" + (zahlFilter ? ", " + zahlFilter + " aktiv" : "")} style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 44, padding: "0 16px", border: 0, borderRadius: 12, background: "var(--paper-2)", color: "var(--ink)", cursor: "pointer", font: "500 14.5px " + SG }}>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">{S_FILTER_ICON}</svg>
+              Filter{zahlFilter > 0 && <span style={{ minWidth: 20, height: 20, padding: "0 5px", borderRadius: 999, background: "var(--signal)", color: "var(--ink)", display: "inline-grid", placeItems: "center", font: "500 12px " + SG }}>{zahlFilter}</span>}
+            </button>
+            <div style={{ padding: 4, borderRadius: 16, background: "var(--paper-2)" }}><SAnsichtWahl optionen={S_EXPLORE} label="Galerie oder Feed" wert="feed" setze={(k) => { if (k === "galerie") zu(); }} hoehe={36} /></div>
+          </div>
+        </div>
+      )}
+      {/* Handy: deckende Flaeche unter der Navigation der Seite, die Beitraege laufen nicht durch das Glas */}
+      {mob && <div aria-hidden="true" style={{ flex: "none", height: NAV, background: "var(--paper)" }}></div>}
+      <div ref={rolle} onScroll={onScroll} style={{ flex: 1, minHeight: 0, overflowY: "auto", overflowX: "hidden", overscrollBehavior: "contain" }}>
+        <div style={{ width: mob ? "100%" : 470, maxWidth: "100%", margin: "0 auto", padding: mob ? `0 0 ${LEISTE + 24}px` : "20px 0 60px" }}>
+          {folge.map((x) => { const o = obj(x.id); return o ? <SBeitrag key={x.id} o={o} start={x.bild} grund={x.grund} profil={profil.current} signal={signal} melde={melde} mob={mob} /> : null; })}
+          {fertig && folge.length > 0 && (
+            <div style={{ padding: mob ? "28px 14px" : "36px 0", textAlign: "center" }}>
+              <p style={{ margin: 0, font: "500 22px/1.2 " + SG, letterSpacing: "-0.02em" }}>Das waren alle {pool.length}.</p>
+              <p style={{ margin: "8px 0 18px", font: "400 15px/1.6 " + SG, color: "var(--text-muted)" }}>Neue Objekte erscheinen hier zuerst.</p>
+              <SBtn variant="ghost" onClick={zu}>Zur Galerie</SBtn>
+            </div>
+          )}
+        </div>
+      </div>
+      {mob && <SFeedLeiste zu={zu} oeffneFilter={oeffneFilter} zahlFilter={zahlFilter} hell />}
+      {meldung && <div role="status" style={{ position: "absolute", left: 0, right: 0, margin: "0 auto", bottom: mob ? LEISTE + 24 : 34, width: "max-content", maxWidth: "86vw", zIndex: 4, padding: "13px 20px", borderRadius: 999, background: "var(--ink)", color: "var(--paper)", font: "500 14.5px " + SG, animation: S_RUHIG ? "none" : `sAuf 220ms ${S_KURVE} both` }}>{meldung}</div>}
     </div>
   );
 }
@@ -1243,7 +1423,7 @@ function SucheNeu() {
       )}
       {/* Explore: die Galerie steht auch unter dem geoeffneten Feed, so bleibt beim Zurueckkehren die Stelle erhalten */}
       {modus === "explore" && (
-        <div style={{ padding: mob ? "20px 0 0" : "40px 6vw 0" }}>
+        <div style={{ padding: mob ? "14px 0 0" : "24px 6vw 0" }}>
           {pool.length ? <SGalerie pool={pool} mob={mob} spalten={mob || weite < 1100 ? 3 : 4} oeffne={oeffneFeed} /> : <div style={{ padding: mob ? "0 6vw" : 0 }}>{leer}</div>}
         </div>
       )}
@@ -1254,7 +1434,10 @@ function SucheNeu() {
       {/* Handy: zweite Ebene schwebend unten mittig (Liste oder Karte, Galerie oder Feed) */}
       {mob && ansicht !== "feed" && <div style={{ position: "fixed", left: "50%", bottom: 18, transform: "translateX(-50%)", width: "max-content", zIndex: 90, padding: 4, borderRadius: 16, background: "var(--ink)", boxShadow: "0 10px 30px rgba(11,10,9,0.3)" }}><SAnsichtWahl optionen={modus === "explore" ? S_EXPLORE : S_ANSICHTEN} wert={ansicht} setze={setAnsicht} dunkel hoehe={44} frei /></div>}
 
-      {ansicht === "feed" && <SFeed pool={pool} anfang={anfang} zu={() => setAnsicht("galerie")} oeffneFilter={() => setAlle(true)} zahlFilter={zahlFilter} />}
+      {/* Feed: Version 1 (ein Objekt je Bildschirm) ist der Standard, Version 2 (Beitraege wie bei Instagram) mit ?feed=2 */}
+      {ansicht === "feed" && (/[?&]feed=2(&|$)/.test(location.search)
+        ? <SBeitraege pool={pool} anfang={anfang} zu={() => setAnsicht("galerie")} oeffneFilter={() => setAlle(true)} zahlFilter={zahlFilter} />
+        : <SFeed pool={pool} anfang={anfang} zu={() => setAnsicht("galerie")} oeffneFilter={() => setAlle(true)} zahlFilter={zahlFilter} />)}
       {alle && <SAlleFilter f={f} setF={setF} zu={() => setAlle(false)} treffer={treffer.length} />}
     </section>
   );
