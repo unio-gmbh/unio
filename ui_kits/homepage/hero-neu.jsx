@@ -499,9 +499,11 @@ function HeroWahl({ alt }) {
   const m = (location.search.match(/[?&]hero=([a-z]+)/) || [])[1] || "film";
   /* Seit 03.12.2026 zeigt der Startscreen in Variante 3 (/3) die Besichtigung auf der Dachterrasse mit Blick auf die
      Votivkirche (Wahl Daniel: nur auf /3). Variante 2 und 4 behalten den Film mit dem Eckhaus. In Variante 3 bleibt das
-     Eckhaus ueber ?hero=eckhaus, die ruhigere Eckhaus-Fassung ueber ?hero=langsam. pos: Bildausschnitt am Handy (Kirche im Bild). */
+     Eckhaus ueber ?hero=eckhaus, die ruhigere Eckhaus-Fassung ueber ?hero=langsam. pos: Bildausschnitt am Handy (Kirche im Bild).
+     "Immobilie finden" fuehrt seit 04.12.2026 direkt zur Suche auf der Immobilien-Seite (Vorgabe Daniel), nicht mehr zum
+     Abschnitt mit den Beispielobjekten. */
   const eckhaus = window.UNIO_FILM !== "circle" || m === "eckhaus" || m === "langsam";
-  const filmHero = (s) => <window.HeroFilm bild={eckhaus ? "cafe" + s : "dachterrasse"} genau={!eckhaus} pos={eckhaus ? undefined : "56% center"} unten="22px" zeilen={["Real Estate", "Finally Simple"]} text="Technologie, damit Menschen besser kaufen, verkaufen und beraten können. Damit du findest, was du wirklich suchst." knoepfe={[["Immobilie finden", () => (location.hash = "suche")], ["Wie es funktioniert", () => (location.hash = "produkte")]]} />;
+  const filmHero = (s) => <window.HeroFilm bild={eckhaus ? "cafe" + s : "dachterrasse"} genau={!eckhaus} pos={eckhaus ? undefined : "56% center"} unten="22px" zeilen={["Real Estate", "Finally Simple"]} text="Technologie, damit Menschen besser kaufen, verkaufen und beraten können. Damit du findest, was du wirklich suchst." knoepfe={[["Immobilie finden", () => location.assign("immobilien.html")], ["Wie es funktioniert", () => (location.hash = "produkte")]]} />;
   /* B, C und G sind nach Rueckmeldung vom 20.11.2026 aus der Auswahl genommen (Code bleibt als Referenz). */
   /* Adressen der Fassungen: ?hero=film (Standard: in Variante 3 Dachterrasse, sonst Eckhaus), eckhaus und langsam (nur Variante 3), a, d, e, f, alt (bisheriger Hero) */
   const hero = m === "film" || m === "filmc" || m === "schnell" || eckhaus ? filmHero("") : m === "alt" ? alt : m === "d" ? <HeroD /> : m === "e" ? <HeroE /> : m === "f" ? <HeroF /> : <HeroV2 />;

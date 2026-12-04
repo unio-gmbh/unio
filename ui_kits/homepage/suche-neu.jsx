@@ -1,9 +1,11 @@
 /* Neue Immobilien-Suche (nur Varianten 2 bis 4), Entwurf vom 01.12.2026, ueberarbeitet am selben Tag.
    Grundlage: Live-Suche app.unio.at/listing (Formularspalte links, Karte, zwei Kartenspalten, Sortierung "Neueste").
    Aufbau: eine Filterleiste auf dem Seitenraster (Wo, Objektart, Budget, Mehr Filter, Ansicht), darunter eine ruhige
-   Zeile (Trefferzahl, Themen und aktive Filter, Sortierung). Drei Ansichten: Karte (Kacheln mit Lagekarte),
-   Liste (Kartenraster ohne Lagekarte, als geordnete Liste aus Artikeln gut lesbar fuer Suchmaschinen und
-   KI-Antworten), Feed (ein Objekt je Bildschirm, lernt mit). Kauf und Miete sind getrennt waehlbar.
+   Zeile (Trefferzahl, Themen und aktive Filter, Sortierung). Seit 04.12.2026 (Vorgabe Daniel) zuerst die Wahl
+   "Suche" oder "Explore": Suche hat zwei Ansichten, Liste (Kartenraster ohne Lagekarte, als geordnete Liste aus Artikeln
+   gut lesbar fuer Suchmaschinen und KI-Antworten) und Karte (Kacheln mit Lagekarte). Explore ist der Feed (ein Objekt je
+   Bildschirm, lernt mit). Suche und Explore stehen als Reiter ueber der Filterleiste wie bei Airbnb. Liste und Karte
+   stehen am Schreibtisch in der Leiste, am Handy schwebend unten (Daumenbereich). Kauf und Miete sind getrennt waehlbar.
    Jede Objektkarte zeigt oben rechts im Bild den Makler, der das Objekt laut Live-Plattform betreut.
    Muster der Vorbilder: Airbnb (Preisverteilung im Regler, Schnellfilter mit Bild, Knopf mit Trefferzahl, Vorschlag
    welcher Filter zu loesen ist), Zillow (Leiste bleibt oben stehen, Preis-Pins), Linear (aktive Filter als Chips),
@@ -81,7 +83,8 @@ function sLiesAdresse() {
   if (u.get("zi")) f.zi = +u.get("zi") || 0;
   ["art", "bez", "m", "bau"].forEach((k) => { if (u.get(k)) f[k] = u.get(k).split(","); });
   if (S_SORT.some((x) => x[0] === u.get("sort"))) f.sort = u.get("sort");
-  if (["liste", "feed"].includes(u.get("ansicht"))) f.ansicht = u.get("ansicht");
+  if (u.get("ansicht") === "liste") f.ansicht = "liste";
+  if (["explore", "feed"].includes(u.get("ansicht"))) f.ansicht = "feed"; /* intern heisst Explore weiter "feed", alte Links mit ansicht=feed gelten */
   if (u.get("typ") === "miete") f.typ = "miete";
   return f;
 }
@@ -89,7 +92,7 @@ function sSchreibAdresse(f) {
   const u = new URLSearchParams(location.search);
   ["k", "q", "preis", "qm", "zi", "art", "bez", "m", "bau", "sort", "ansicht"].forEach((k) => u.delete(k));
   u.delete("typ");
-  if (f.ansicht !== "karte") u.set("ansicht", f.ansicht);
+  if (f.ansicht !== "karte") u.set("ansicht", f.ansicht === "feed" ? "explore" : f.ansicht);
   if (f.typ === "miete") u.set("typ", "miete");
   if (f.k !== "alle") u.set("k", f.k);
   if (f.q) u.set("q", f.q);
@@ -181,6 +184,8 @@ const SSTIL = `
 [data-sitenav]{transition:transform 380ms cubic-bezier(.32,.72,0,1),padding .65s var(--ease-unio) !important}
 .u-nav-weg [data-sitenav]{transform:translateY(-130%)}
 .s-seg{background:transparent;transition:background 200ms ease}
+.s-reiter:hover{color:var(--ink) !important}
+.s-reiter:focus-visible{outline:2px solid var(--signal);outline-offset:4px;border-radius:4px}
 .s-seg:hover,.s-seg[aria-expanded="true"],.s-seg:focus-within{background:var(--paper-2)}
 .s-klemm2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .s-klemm3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -318,22 +323,44 @@ function SFeld({ titel, wert, aktiv, offen, setOffen, children, breite = 400, en
   );
 }
 
-/* Umschalter der drei Ansichten: Karte (Kacheln mit Lagekarte), Liste (strukturiert, ohne Karte), Feed (lernt mit) */
+/* Zwei Ebenen, jede mit einem Element (Vorgabe Daniel, 04.12.2026):
+   S_MODI: Suche oder Explore. S_ANSICHTEN: die zwei Ansichten der Suche, Liste (strukturiert, ohne Karte) und Karte (Kacheln mit Lagekarte).
+   Vorbilder: Airbnb (Reiter Homes, Experiences, Services ueber der Suchleiste, Sommer 2025), Instagram (Search and Explore),
+   Apple Human Interface Guidelines (Segmented Control: wenige eng verwandte Wahlmoeglichkeiten, gleich breite Felder). */
 const S_ANSICHTEN = [
-  ["karte", "Karte", <React.Fragment><path d="M9 16s5-4.6 5-8.6A5 5 0 0 0 4 7.4C4 11.4 9 16 9 16z" /><circle cx="9" cy="7.4" r="1.8" /></React.Fragment>],
   ["liste", "Liste", <React.Fragment><path d="M6.5 5h9M6.5 9h9M6.5 13h9" /><path d="M2.6 5h.01M2.6 9h.01M2.6 13h.01" strokeWidth="2.2" /></React.Fragment>],
-  ["feed", "Feed", <React.Fragment><rect x="4.5" y="2" width="9" height="14" rx="2.2" /><path d="M8 7.3v3.4l2.9-1.7z" fill="currentColor" stroke="none" /></React.Fragment>],
+  ["karte", "Karte", <React.Fragment><path d="M9 16s5-4.6 5-8.6A5 5 0 0 0 4 7.4C4 11.4 9 16 9 16z" /><circle cx="9" cy="7.4" r="1.8" /></React.Fragment>],
 ];
-function SAnsichtWahl({ wert, setze, dunkel, text = true, hoehe = 52, frei }) {
-  /* frei: Breite nach Inhalt (schwebender Umschalter am Handy), sonst drei gleich breite Felder in der Leiste */
+const S_MODI = [
+  ["suche", "Suche", <React.Fragment><circle cx="7.8" cy="7.8" r="5" /><path d="M11.6 11.6l4.2 4.2" /></React.Fragment>],
+  ["explore", "Explore", <React.Fragment><rect x="4.5" y="2" width="9" height="14" rx="2.2" /><path d="M8 7.3v3.4l2.9-1.7z" fill="currentColor" stroke="none" /></React.Fragment>],
+];
+function SAnsichtWahl({ wert, setze, dunkel, text = true, hoehe = 52, frei, optionen = S_ANSICHTEN, label = "Ansicht" }) {
+  /* frei: Breite nach Inhalt (schwebender Umschalter am Handy), sonst gleich breite Felder in der Leiste */
   return (
-    <div role="radiogroup" aria-label="Ansicht" style={{ display: "grid", gridTemplateColumns: frei ? "repeat(3, auto)" : "repeat(3, 1fr)", gap: 4, height: hoehe, minWidth: 0 }}>
-      {S_ANSICHTEN.map(([k, t, icon]) => { const an = wert === k; return (
+    <div role="radiogroup" aria-label={label} style={{ display: "grid", gridTemplateColumns: `repeat(${optionen.length}, ${frei ? "auto" : "1fr"})`, gap: 4, height: hoehe, minWidth: 0 }}>
+      {optionen.map(([k, t, icon]) => { const an = wert === k; return (
         <button key={k} type="button" role="radio" aria-checked={an} aria-label={t} title={t} onClick={() => setze(k)} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, minWidth: text ? 0 : 44, height: "100%", padding: text ? (frei ? "0 16px" : "0 10px") : 0, border: 0, borderRadius: 12, cursor: "pointer", font: "500 14.5px " + SG, whiteSpace: "nowrap",
           background: an ? (dunkel ? "var(--paper)" : "var(--ink)") : "transparent", color: an ? (dunkel ? "var(--ink)" : "var(--paper)") : (dunkel ? "rgba(247,245,241,0.78)" : "var(--ink)"),
           transition: "background var(--dur-fast) var(--ease-unio), color var(--dur-fast) var(--ease-unio)" }}>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none" }}>{icon}</svg>
           {text && t}
+        </button>); })}
+    </div>
+  );
+}
+
+/* Schreibtisch: Suche und Explore als Reiter ueber der Filterleiste. Eigene Form (Text mit Linie), damit sie sich klar
+   von den Feldern der Leiste und dem Umschalter Liste und Karte unterscheiden: oben die Wahl der Art zu suchen, darunter
+   die Werkzeuge. Die Linie gleitet zum gewaehlten Reiter. */
+function SModusReiter({ wert, setze, mob }) {
+  return (
+    <div role="radiogroup" aria-label="Suche oder Explore" style={{ display: "flex", gap: mob ? 28 : 36 }}>
+      {S_MODI.map(([k, t, icon]) => { const an = wert === k; return (
+        <button key={k} type="button" role="radio" aria-checked={an} onClick={() => setze(k)} className="s-reiter" style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: mob ? 8 : 10, height: mob ? 48 : 52, padding: 0, border: 0, background: "none", cursor: "pointer", font: `500 ${mob ? 17 : 19}px ` + SG, letterSpacing: "-0.015em", whiteSpace: "nowrap", color: an ? "var(--ink)" : "var(--text-muted)", transition: "color var(--dur-fast) var(--ease-unio)" }}>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none" }}>{icon}</svg>
+          {t}
+          <span aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: 2, height: 2, borderRadius: 2, background: "var(--ink)", transformOrigin: an ? "left" : "right", transform: an ? "scaleX(1)" : "scaleX(0)", transition: S_RUHIG ? "none" : `transform 450ms ${S_KURVE}` }}></span>
         </button>); })}
     </div>
   );
@@ -601,8 +628,8 @@ function SEinordnung({ o }) {
   );
 }
 const S_FILTER_ICON = <React.Fragment><path d="M2 5h8M14 5h2M2 13h2M8 13h8" /><circle cx="12" cy="5" r="2" /><circle cx="6" cy="13" r="2" /></React.Fragment>;
-/* Handy: Leiste am unteren Rand wie in Feed-Apps. Wechsel zu Karte und Liste, dazu die Filter. */
-function SFeedLeiste({ setAnsicht, oeffneFilter, zahlFilter }) {
+/* Handy: Leiste am unteren Rand wie in Feed-Apps. Zurueck zur Suche (in die zuletzt gewaehlte Ansicht), dazu die Filter. */
+function SFeedLeiste({ zu, oeffneFilter, zahlFilter }) {
   const el = (k, t, icon, an, klick, zahl) => (
     <button key={k} type="button" onClick={klick} aria-current={an ? "page" : undefined} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, height: 56, border: 0, background: "none", cursor: "pointer", color: an ? "var(--signal)" : "rgba(247,245,241,0.84)", font: "500 11px " + SG }}>
       <span style={{ position: "relative", display: "block", height: 20 }}>
@@ -612,14 +639,14 @@ function SFeedLeiste({ setAnsicht, oeffneFilter, zahlFilter }) {
       {t}
     </button>);
   return (
-    <nav aria-label="Ansicht und Filter" style={{ position: "absolute", left: 0, right: 0, bottom: 0, zIndex: 3, display: "flex", padding: "0 6px env(safe-area-inset-bottom)", background: "rgba(11,10,9,0.8)", WebkitBackdropFilter: "blur(18px)", backdropFilter: "blur(18px)", borderTop: "1px solid rgba(247,245,241,0.12)" }}>
-      {S_ANSICHTEN.map(([k, t, icon]) => el(k, t, icon, k === "feed", () => setAnsicht(k)))}
+    <nav aria-label="Suche, Explore und Filter" style={{ position: "absolute", left: 0, right: 0, bottom: 0, zIndex: 3, display: "flex", padding: "0 6px env(safe-area-inset-bottom)", background: "rgba(11,10,9,0.8)", WebkitBackdropFilter: "blur(18px)", backdropFilter: "blur(18px)", borderTop: "1px solid rgba(247,245,241,0.12)" }}>
+      {S_MODI.map(([k, t, icon]) => el(k, t, icon, k === "explore", k === "explore" ? () => {} : zu))}
       {el("filter", "Filter", S_FILTER_ICON, false, oeffneFilter, zahlFilter)}
     </nav>
   );
 }
 
-function SFeed({ pool, setAnsicht, zu, oeffneFilter, zahlFilter }) {
+function SFeed({ pool, zu, oeffneFilter, zahlFilter }) {
   const mob = sMob();
   const cookies = window.useCookies();
   const kartenOk = !!(cookies && cookies.karten);
@@ -705,12 +732,13 @@ function SFeed({ pool, setAnsicht, zu, oeffneFilter, zahlFilter }) {
   const mAktiv = aktiv ? sMakler(aktiv) : null;
 
   return (
-    <div className="s-feedwurzel" role={mob ? "region" : "dialog"} aria-modal={mob ? undefined : "true"} aria-label="Feed" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: mob ? 55 : 110, display: "flex", flexDirection: "column", background: "#0B0A09", color: "var(--text-inverse)", animation: S_RUHIG ? "none" : "sDunkel 260ms ease both" }}>
-      {/* Desktop: eigener Kopf. Am Handy bleibt die Navigation der Seite sichtbar, unten steht die Leiste. */}
+    <div className="s-feedwurzel" role={mob ? "region" : "dialog"} aria-modal={mob ? undefined : "true"} aria-label="Explore" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: mob ? 55 : 110, display: "flex", flexDirection: "column", background: "#0B0A09", color: "var(--text-inverse)", animation: S_RUHIG ? "none" : "sDunkel 260ms ease both" }}>
+      {/* Desktop: eigener Kopf mit derselben Wahl Suche oder Explore (zurueck zur Suche auch mit Escape).
+          Am Handy bleibt die Navigation der Seite sichtbar, unten steht die Leiste. */}
       {!mob && (
         <div style={{ flex: "none", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "18px 6vw" }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 12, minWidth: 0 }}>
-            <span style={{ font: "500 24px/1 " + SG, letterSpacing: "-0.02em" }}>Feed</span>
+            <span style={{ font: "500 24px/1 " + SG, letterSpacing: "-0.02em" }}>Explore</span>
             <span className="u-label" style={{ fontSize: 10, color: hell, whiteSpace: "nowrap" }}>{pool.length ? Math.min(idx + 1, pool.length) + " von " + pool.length : "0 Objekte"}</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -718,8 +746,7 @@ function SFeed({ pool, setAnsicht, zu, oeffneFilter, zahlFilter }) {
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">{S_FILTER_ICON}</svg>
               Filter{zahlFilter > 0 && <span style={{ minWidth: 20, height: 20, padding: "0 5px", borderRadius: 999, background: "var(--signal)", color: "var(--ink)", display: "inline-grid", placeItems: "center", font: "500 12px " + SG }}>{zahlFilter}</span>}
             </button>
-            <div style={{ padding: 4, borderRadius: 16, background: "rgba(247,245,241,0.12)" }}><SAnsichtWahl wert="feed" setze={setAnsicht} dunkel hoehe={36} /></div>
-            <button type="button" aria-label="Feed schließen" onClick={zu} style={{ width: 44, height: 44, borderRadius: 12, border: 0, background: "rgba(247,245,241,0.12)", color: "var(--text-inverse)", cursor: "pointer", font: "17px " + SG }}>✕</button>
+            <div style={{ padding: 4, borderRadius: 16, background: "rgba(247,245,241,0.12)" }}><SAnsichtWahl optionen={S_MODI} label="Suche oder Explore" wert="explore" setze={(k) => { if (k === "suche") zu(); }} dunkel hoehe={36} /></div>
           </div>
         </div>
       )}
@@ -838,7 +865,7 @@ function SFeed({ pool, setAnsicht, zu, oeffneFilter, zahlFilter }) {
             ) : null}
           </aside>
         )}
-        {mob && <SFeedLeiste setAnsicht={setAnsicht} oeffneFilter={oeffneFilter} zahlFilter={zahlFilter} />}
+        {mob && <SFeedLeiste zu={zu} oeffneFilter={oeffneFilter} zahlFilter={zahlFilter} />}
       </div>
       {meldung && <div role="status" style={{ position: "absolute", left: 0, right: 0, margin: "0 auto", bottom: mob ? LEISTE + 150 : 34, width: "max-content", maxWidth: "86vw", zIndex: 4, padding: "13px 20px", borderRadius: 999, background: "var(--paper)", color: "var(--ink)", font: "500 14.5px " + SG, animation: S_RUHIG ? "none" : `sAuf 220ms ${S_KURVE} both` }}>{meldung}</div>}
     </div>
@@ -853,6 +880,9 @@ function SucheNeu() {
   const ansicht = f.ansicht;
   const vorFeed = React.useRef(f.ansicht === "feed" ? "karte" : f.ansicht);
   const setAnsicht = (a) => { if (a !== "feed") vorFeed.current = a; setF((x) => ({ ...x, ansicht: a })); };
+  /* Erste Ebene: Suche (Liste oder Karte, die zuletzt gewaehlte) oder Explore (intern "feed") */
+  const modus = ansicht === "feed" ? "explore" : "suche";
+  const setModus = (k) => setAnsicht(k === "explore" ? "feed" : vorFeed.current);
   const [feld, setFeld] = React.useState(null);
   const [alle, setAlle] = React.useState(false);
   const [an, setAn] = React.useState(null);
@@ -996,11 +1026,13 @@ function SucheNeu() {
       {/* Kopf */}
       <div style={{ padding: "0 6vw", display: "grid", gridTemplateColumns: mob ? "1fr" : `${sSp(7)} minmax(0, 1fr)`, gap: mob ? 12 : 24, alignItems: "end" }}>
         <h1 style={{ margin: 0, font: `500 ${mob ? "clamp(40px, 11vw, 54px)" : "clamp(52px, 5.6vw, 96px)"}/0.98 ` + SG, letterSpacing: "-0.035em", color: "var(--ink)" }}>Immobilien<span style={{ color: "var(--signal)" }}>.</span></h1>
-        <p style={{ margin: 0, maxWidth: 420, font: "400 16.5px/1.6 " + SG, color: "var(--text-muted)" }}>Jedes Objekt wird von einem Menschen aus dem CIRCLE betreut. Such auf der Karte, in der Liste oder im Feed, der mitlernt.</p>
+        <p style={{ margin: 0, maxWidth: 420, font: "400 16.5px/1.6 " + SG, color: "var(--text-muted)" }}>Jedes Objekt wird von einem Menschen aus dem CIRCLE betreut. Such gezielt in Liste und Karte, oder entdecke Objekt für Objekt in Explore, das mitlernt.</p>
       </div>
 
+      {/* Suche oder Explore als Reiter direkt ueber der Leiste */}
+      <div style={{ padding: "0 6vw", marginTop: mob ? 24 : 44 }}><SModusReiter wert={modus} setze={setModus} mob={mob} /></div>
       {/* Filterleiste: eine Ebene, auf dem Raster */}
-      <div ref={waechter} aria-hidden="true" style={{ height: mob ? 28 : 60 }}></div>
+      <div ref={waechter} aria-hidden="true" style={{ height: 4 }}></div>
       <div ref={band} style={{ position: "sticky", top: navDa ? NAVH : 0, zIndex: 50, padding: mob ? "8px 6vw" : "12px 6vw", background: "var(--paper)", boxShadow: haftet ? "0 1px 0 var(--hairline-dark)" : "none", transition: `top 380ms ${S_KURVE}, box-shadow 200ms ease` }}>
         {haftet && <div aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: "100%", height: 160, background: "var(--paper)" }}></div>}
         {eng ? (
@@ -1039,7 +1071,7 @@ function SucheNeu() {
                 {filterIcon}
               </button>
             </div>
-            <div style={{ minWidth: 0, padding: "6px 6px 6px 0" }}><SAnsichtWahl wert={ansicht} setze={setAnsicht} text={weite >= 1240} /></div>
+            <div style={{ minWidth: 0, padding: "6px 6px 6px 0" }}><SAnsichtWahl wert={ansicht} setze={setAnsicht} /></div>
           </div>
         )}
       </div>
@@ -1084,10 +1116,10 @@ function SucheNeu() {
         <a href={window.UNIO_SEARCH_URL} className="u-ziel" style={{ font: "500 15px " + SG, color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 4 }}>Alle Objekte in der UNIO App öffnen</a>
       </div>
 
-      {/* Handy: Umschalter der Ansichten unten mittig */}
+      {/* Handy: Liste oder Karte schwebend unten mittig */}
       {mob && ansicht !== "feed" && <div style={{ position: "fixed", left: "50%", bottom: 18, transform: "translateX(-50%)", width: "max-content", zIndex: 90, padding: 4, borderRadius: 16, background: "var(--ink)", boxShadow: "0 10px 30px rgba(11,10,9,0.3)" }}><SAnsichtWahl wert={ansicht} setze={setAnsicht} dunkel hoehe={44} frei /></div>}
 
-      {ansicht === "feed" && <SFeed pool={treffer.filter((o) => !o.einheit)} setAnsicht={setAnsicht} zu={() => setAnsicht(vorFeed.current)} oeffneFilter={() => setAlle(true)} zahlFilter={zahlFilter} />}
+      {ansicht === "feed" && <SFeed pool={treffer.filter((o) => !o.einheit)} zu={() => setAnsicht(vorFeed.current)} oeffneFilter={() => setAlle(true)} zahlFilter={zahlFilter} />}
       {alle && <SAlleFilter f={f} setF={setF} zu={() => setAlle(false)} treffer={treffer.length} />}
     </section>
   );

@@ -92,22 +92,27 @@ function Hero() {
 const BEISPIEL_OBJEKTE = [
   { img: "../../assets/img/ecoluxe.jpg", t: "Villa Ecoluxe", ort: "Wien · Neubau", art: "Villa", href: "https://app.unio.at/property/57", mk: "marcus-weiss" },
   { img: "../../assets/img/obenzwei-terrasse.jpg", t: "ObenZwei", ort: "1020 Wien · Penthouse", art: "Dachgeschoss", href: "https://app.unio.at/property/3", mk: "wenzel-waechter" },
-  { img: "../../assets/img/maxingstrasse-zimmer.jpg", t: "Maxingstraße 72", ort: "1130 Wien · Bieterverfahren", art: "Stilaltbau", href: "https://app.unio.at/project/6", mk: "lara-jonas" },
+  { img: "../../assets/img/maxingstrasse-zimmer.jpg", t: "Maxingstraße 72", ort: "1130 Wien · Bieterverfahren", art: "Stilaltbau", href: "https://app.unio.at/project/6", mk: "lara-jonas",
+    seite: "immobilien.html?projekt=charaktervoller-jahrhundertwende-altbau-mit-klassischer-wiener-architektur-nahe-schoenbrunn-1130" },
 ];
+/* Variante 2 bis 4 (Vorgabe Daniel, 04.12.2026): Die Startseite fuehrt zur eigenen Suche auf der Immobilien-Seite, nicht zur
+   Plattform. Projekte mit eigener Projektseite auf der Website (seite) oeffnen diese, der Knopf fuehrt zu allen Immobilien.
+   Einzelobjekte haben noch keine Seite auf der Website, ihr Link bleibt die Objektseite der Plattform. */
+const SH_V2 = typeof window !== "undefined" && window.IST_V2 === true;
 function SucheHighlights() {
   const [hov, setHov] = React.useState(-1);
   const mob = window.useMobile();
   return (
     <section id="suche" data-screen-label="Suche" className="u-grain" style={{ position: "relative", zIndex: 2, background: "var(--paper)", borderRadius: window.IST_V2 ? 0 : "28px 28px 0 0", marginTop: window.IST_V2 ? 0 : "-4vh", boxShadow: window.IST_V2 ? "none" : "0 -30px 60px -30px rgba(11,10,9,0.4)", padding: mob ? "96px 6vw 120px" : (window.IST_V2 ? "110px 6vw 185px" : "150px 6vw 185px") }}>
       <div style={{ position: "relative", zIndex: 1 }}>
-      <Chapter title={<span>Finde dein<br />nächstes Zuhause.</span>} copy="Kuratierte Projekte und Einzelobjekte, live und transparent vermarktet. Die ganze Suche findest du in der UNIO App." style={{ marginBottom: mob ? 44 : 72 }} />
+      <Chapter title={<span>Finde dein<br />nächstes Zuhause.</span>} copy={SH_V2 ? "Kuratierte Projekte und Einzelobjekte, live und transparent vermarktet. Such gezielt in Liste und Karte, oder entdecke Objekt für Objekt in Explore, das mitlernt." : "Kuratierte Projekte und Einzelobjekte, live und transparent vermarktet. Die ganze Suche findest du in der UNIO App."} style={{ marginBottom: mob ? 44 : 72 }} />
       <div style={{ display: "grid", gridTemplateColumns: mob ? "1fr" : "repeat(3, 1fr)", gap: 24 }}>
         {BEISPIEL_OBJEKTE.map((o, i) => (
           <Reveal key={o.t} delay={i * 90}>
             <div
               onMouseEnter={() => setHov(i)} onMouseLeave={() => setHov(-1)}
               style={{ position: "relative", background: "var(--surface-raised)", borderRadius: "var(--r-card)", padding: 8, boxShadow: hov === i ? "inset 0 0 0 1px var(--hairline-dark), var(--shadow-soft)" : "inset 0 0 0 1px var(--hairline-dark)", transform: hov === i ? "translateY(-4px)" : "none", transition: "all var(--dur-fast) var(--ease-unio)" }}>
-              <a href={o.href} target="_blank" rel="noopener" style={{ display: "block", textDecoration: "none" }}>
+              <a href={SH_V2 && o.seite ? o.seite : o.href} {...(SH_V2 && o.seite ? {} : { target: "_blank", rel: "noopener" })} style={{ display: "block", textDecoration: "none" }}>
               <div style={{ position: "relative", borderRadius: "calc(var(--r-card) - 8px)", overflow: "hidden" }}>
                 <img src={o.img} alt={o.t} loading="lazy" style={{ display: "block", width: "100%", height: 210, objectFit: "cover", transform: hov === i ? "scale(1.04)" : "scale(1)", transition: "transform var(--dur-slow) var(--ease-unio)" }} />
                 <span className="u-label" style={{ position: "absolute", top: 12, left: 12, fontSize: 9, padding: "6px 12px", borderRadius: 999, background: "rgba(253,252,250,0.92)", color: "var(--ink-2)", WebkitBackdropFilter: "blur(8px)", backdropFilter: "blur(8px)" }}>{o.art}</span>
@@ -116,7 +121,7 @@ function SucheHighlights() {
                 <div style={{ font: "500 18px/1.2 var(--font-display)", letterSpacing: "-0.01em", color: "var(--ink)" }}>{o.t}</div>
                 <div className="u-label" style={{ fontSize: 10, color: "var(--text-muted)", marginTop: 6 }}>{o.ort}</div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 14, font: "500 13.5px var(--font-display)", color: hov === i ? "var(--signal-deep)" : "var(--text-muted)", transition: "color var(--dur-fast) var(--ease-unio)" }}>
-                  In der UNIO App ansehen <span style={{ font: "12px var(--font-mono)" }}>↗</span>
+                  {SH_V2 ? (o.seite ? "Projekt ansehen" : "Objekt ansehen") : "In der UNIO App ansehen"} <span style={{ font: "12px var(--font-mono)" }}>{SH_V2 && o.seite ? "→" : "↗"}</span>
                 </div>
               </div>
               </a>
@@ -126,7 +131,9 @@ function SucheHighlights() {
         ))}
       </div>
       <div style={{ display: "flex", gap: 12, marginTop: 32, flexWrap: "wrap" }}>
-        <Bx variant="signal" knob onClick={() => window.open(window.UNIO_SEARCH_URL, "_blank")}>Alle Objekte in der App ↗</Bx>
+        {SH_V2
+          ? <Bx variant="signal" knob data-track="suche_alle" onClick={() => location.assign("immobilien.html")}>Alle Immobilien</Bx>
+          : <Bx variant="signal" knob onClick={() => window.open(window.UNIO_SEARCH_URL, "_blank")}>Alle Objekte in der App ↗</Bx>}
         <Bx variant="ghost" onClick={() => window.open(window.UNIO_BEWERTUNG_URL, "_blank")}>Eigene Immobilie bewerten ↗</Bx>
       </div>
       </div>

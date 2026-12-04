@@ -2,7 +2,7 @@
 
 Für: Marcin
 Von: Daniel (Ad Boutique)
-Stand: 03.12.2026
+Stand: 04.12.2026
 
 Diese Datei fasst alle Änderungen zusammen, die gegenüber der heutigen Seite (www.unio.at und app.unio.at) neu sind, mit dem aktuellen Stand. Was in der Abstimmung verworfen oder zurückgenommen wurde, steht hier nicht mehr. Die ausführliche Geschichte mit Begründungen, Vorbildern und Messungen steht im laufenden Dokument [UEBERGABE_MARCIN.md](UEBERGABE_MARCIN.md). Die Kennungen in Klammern (zum Beispiel MP-36) verweisen auf die Abschnitte dort.
 
@@ -21,7 +21,7 @@ Diese Datei fasst alle Änderungen zusammen, die gegenüber der heutigen Seite (
 | 1 | Überall | Raster, große Bildschirme, Schriften, Texte, Farben, Bedienung, Cookie-Hinweis | alle Seiten |
 | 2 | Daten | Makler je Objekt, Projektname, Merkmale der Einheiten, Zahlen für Filter | Schnittstelle |
 | 3 | Startseite | Neuer Startscreen mit Film, Makler im Objektbild, CIRCLE-Gesichter, Bildband zur Suche | `/3` |
-| 4 | Immobilien-Suche | Komplett neu: eine Filterleiste, Karte, Liste, lernender Feed | `/immobilien3` |
+| 4 | Immobilien-Suche | Komplett neu: Wahl "Suche" (Liste, Karte) oder "Explore" (lernender Feed), eine Filterleiste | `/immobilien3` |
 | 5 | Projektseite | Neu geordnet: Galerie zuerst, Einheiten als Preisliste, Kontaktkarte | `/immobilien3?projekt=ruban` |
 | 6 | Objektseite | Makler-Zeile unter dem Titel, Kontaktkarte ohne Schwarz | `/projekt3` |
 | 7 | CIRCLE-Seite | Startscreen mit Makler-Film, CIRCLE-Gesichter, Abschnitt International | `/makler3` |
@@ -181,7 +181,7 @@ Ersetzt den heutigen Startscreen mit dem Fenster-Film. Quelle: `HeroFilm` und `L
 | Film | `assets/video/leb-dachterrasse.mp4`, Standbild `leb-dachterrasse.jpg` (siehe 3.2). Am Handy Bildausschnitt `object-position: 56% center`, damit die Kirche im schmalen Rahmen bleibt. Alternativtext "Besichtigung auf einer Penthouse-Dachterrasse mit Blick auf die Votivkirche" |
 | Verlauf | Von oben leicht, nach unten kräftig dunkel, damit der Text lesbar ist |
 | Überschrift | Unten links über 7 Spalten: "Real Estate" und "Finally Simple" mit orangem Punkt. Zeilen brechen am Schreibtisch nicht um |
-| Text und Knöpfe | Rechts daneben: "Technologie, damit Menschen besser kaufen, verkaufen und beraten können. Damit du findest, was du wirklich suchst." Knöpfe "Immobilie finden" (hell, mit Pfeil-Knauf, führt zur Suche) und "Wie es funktioniert" (Glas, führt zu den Produkten) |
+| Text und Knöpfe | Rechts daneben: "Technologie, damit Menschen besser kaufen, verkaufen und beraten können. Damit du findest, was du wirklich suchst." Knöpfe "Immobilie finden" (hell, mit Pfeil-Knauf, führt direkt zur Suche auf der Immobilien-Seite, siehe 3.6) und "Wie es funktioniert" (Glas, führt zu den Produkten) |
 | Verhalten | Scrollt normal mit, nichts wird festgehalten. Standbild sofort, Film läuft, solange sichtbar. Bei reduzierter Bewegung nur das Standbild |
 
 ### 3.2 Der Film (MP-40)
@@ -217,16 +217,51 @@ Neuer Abschnitt direkt nach den Objekten. Quelle: `CircleGesichter`, `CirclePort
 
 Nach "Das UNIO-Versprechen.": ein Band über die ganze Seitenbreite, ohne Kasten und ohne runde Ecken, 340 bis 460 Pixel hoch (Handy 400). Film einer Straßenszene (`leb-herbst-circle`, das Haus steht still, nur die Menschen gehen), unten bündig. Unten links auf dem Raster "Entdecke weitere Immobilien in unserer Suche" und Knopf "Alle Immobilien", ein Verlauf von links macht sie lesbar. Führt zur Suche. Quelle: `StoererBand` in `site-shared.jsx`.
 
+### 3.6 Alle Wege führen zur eigenen Suche (Stand 04.12.2026)
+
+Von der Startseite führt kein Weg mehr zur Suche der Plattform (`app.unio.at/listing`), sondern zur Suche auf der Immobilien-Seite der Website (Abschnitt 4). Vorgabe Daniel.
+
+| Stelle | Ziel |
+|---|---|
+| Startscreen, Knopf "Immobilie finden" | Immobilien-Seite, Suche. Vorher sprang er zum Abschnitt mit den Beispielobjekten |
+| Abschnitt "Finde dein nächstes Zuhause." | Text jetzt "Kuratierte Projekte und Einzelobjekte, live und transparent vermarktet. Such gezielt in Liste und Karte, oder entdecke Objekt für Objekt in Explore, das mitlernt." Knopf "Alle Immobilien" (orange, mit Pfeil-Knauf) statt "Alle Objekte in der App" |
+| Karten in diesem Abschnitt | Ein Projekt öffnet seine Projektseite auf der Website (Abschnitt 5), Beschriftung "Projekt ansehen" mit Pfeil nach rechts. Ein Einzelobjekt öffnet seine Objektseite (heute auf der Plattform, neuer Reiter), Beschriftung "Objekt ansehen" mit Pfeil schräg |
+| Bildband nach "Das UNIO-Versprechen." | Knopf "Alle Immobilien" zur Suche (unverändert) |
+| Navigation und Fuß | Menüpunkt "Immobilien" zur Suche (unverändert) |
+
+Quelle: `SucheHighlights` in `homepage.jsx`, `HeroWahl` in `hero-neu.jsx`.
+
 ---
 
 ## 4. Immobilien-Suche (`/immobilien3`, MP-32, MP-33, MP-34, MP-38)
 
 Ersetzt `app.unio.at/listing`. Der Menüpunkt "Immobilien" führt dorthin. Quelle: `ui_kits/homepage/suche-neu.jsx`, Daten `suche-daten.jsx` (echte Objekte der Live-Suche, Stand 01.12.2026).
 
+### 4.0 Zwei Wege: Suche oder Explore (Stand 04.12.2026)
+
+Die Immobilien-Seite bietet zuerst die Wahl, wie man suchen will (Vorgabe Daniel):
+
+| Weg | Inhalt |
+|---|---|
+| **Suche** (Standard) | Gezielt mit Filtern, in zwei Ansichten: **Liste** (4.3) und **Karte** (Objektkarten neben der Lagekarte, 4.2). Voreingestellt ist Karte |
+| **Explore** | Der mitlernende Feed, ein Objekt je Bildschirm (4.5). Hieß bisher "Feed" |
+
+Gestaltung, eine Ebene je Aufgabe (Vorbilder: Airbnb mit den Reitern Homes, Experiences, Services über der Suchleiste, Instagram mit Search und Explore, Apple Human Interface Guidelines zu Segmented Controls):
+
+| Teil | Schreibtisch | Handy |
+|---|---|---|
+| Suche oder Explore | Zwei Reiter direkt über der Filterleiste, links auf dem Raster: Symbol (Lupe, Telefon mit Abspielzeichen) und Wort, 19 Pixel. Der gewählte Reiter in Tinte mit einer Linie von 2 Pixel darunter, die zum gewählten Reiter gleitet (450 Millisekunden), der andere gedämpft. Bewusst eine andere Form als die Felder der Leiste, damit die erste Ebene klar über den Werkzeugen steht | Dieselben Reiter über der Leiste, 17 Pixel |
+| Liste oder Karte | Letztes Segment der Filterleiste (3 Spalten), zwei gleich breite Felder mit Symbol und Wort | Schwebend unten mittig (dunkle Pille, wie bisher), damit die Leiste oben nur Suchfeld und Filter trägt |
+| In Explore | Eigener dunkler Kopf: "Explore", Zähler ("1 von 34"), Filter, Umschalter "Suche, Explore". "Suche" führt zurück in die zuletzt gewählte Ansicht, ebenso Escape. Das Kreuz zum Schließen entfällt, weil "Suche" dasselbe tut | Leiste am unteren Rand: Suche, Explore, Filter (vorher Karte, Liste, Feed, Filter) |
+
+- Adresse: `?ansicht=liste` für die Liste, `?ansicht=explore` für Explore, ohne Angabe die Karte. Alte Links mit `?ansicht=feed` öffnen weiter Explore.
+- Satz unter dem Titel: "Jedes Objekt wird von einem Menschen aus dem CIRCLE betreut. Such gezielt in Liste und Karte, oder entdecke Objekt für Objekt in Explore, das mitlernt."
+- **Für die Plattform:** Beide Wege mit eigener Adresse anlegen, zum Beispiel `/immobilien` (Suche) und `/immobilien/explore`, damit man Explore direkt verlinken kann.
+
 ### 4.1 Kopf und Filterleiste
 
-- Titel "Immobilien.", darunter ein Satz. Viel Weißraum (Kartenreihen 48 Pixel Abstand).
-- **Eine Filterleiste** in der Form der Navigation (Rundung 16, Höhe 64), Segmente auf dem Raster: Wo (3 Spalten, freie Eingabe mit Bezirks-Vorschlägen und Zahl), Objektart (2, Fenster mit Kacheln, Bild aus echtem Objekt, Trefferzahl), Budget (2, Fenster mit Preisverteilung), Mehr Filter (2), Ansicht (3: Karte, Liste, Feed). Rundungen: 16 für Leisten, 12 für Segmente, rund nur für Chips.
+- Titel "Immobilien.", darunter ein Satz, dann die Reiter Suche und Explore (4.0). Viel Weißraum (Kartenreihen 48 Pixel Abstand).
+- **Eine Filterleiste** in der Form der Navigation (Rundung 16, Höhe 64), Segmente auf dem Raster: Wo (3 Spalten, freie Eingabe mit Bezirks-Vorschlägen und Zahl), Objektart (2, Fenster mit Kacheln, Bild aus echtem Objekt, Trefferzahl), Budget (2, Fenster mit Preisverteilung), Mehr Filter (2), Ansicht (3: Liste, Karte). Rundungen: 16 für Leisten, 12 für Segmente, rund nur für Chips.
 - Die Leiste haftet beim Scrollen oben. Darüber liegt eine deckende Fläche. Beim Scrollen nach unten gleitet die Navigation weg und die Leiste rückt ganz nach oben, beim Scrollen nach oben kommt die Navigation zurück.
 - In der Zeile darunter: Umschalter "Kaufen, Mieten" mit Zahl, Trefferzahl, aktive Filter als Chips mit Kreuz ("Alle entfernen" ab zwei), Schnellfilter mit Zahl (Neu, Projekte, Mit Freifläche, Mit Garten, Dachgeschoss und Penthouse, Altbau, Neubau, Ab 4 Zimmern, Bis 2 Zimmer). Optionen ohne Treffer verschwinden.
 - **Zahlen an allen Optionen:** jede Option zeigt die Treffer bei den übrigen Filtern, Optionen mit null sind gedämpft und nicht wählbar. Es gibt keine Sackgassen.
@@ -253,7 +288,7 @@ Ersetzt `app.unio.at/listing`. Der Menüpunkt "Immobilien" führt dorthin. Quell
 ### 4.4 Projekte in der Suche (MP-36, MP-38)
 
 - Projekte zählen als Projekte: "4 Projekte zum Kauf in 3 Wiener Bezirken. Zusammen 55 Einheiten, 41 davon frei. Kaufpreise von € 197.000 bis € 3.250.000."
-- **Freie Einheiten stehen zusätzlich einzeln** in der Objektliste, direkt nach ihrem Projekt, filter- und sortierbar wie jedes Objekt. Etikett "Im Projekt RUBAN" (ohne kurzen Namen nur "Im Projekt"), Top-Nummer, Ansprechperson des Projekts. Reservierte Einheiten stehen nur auf der Projektseite. Der Feed zeigt nur das Projekt.
+- **Freie Einheiten stehen zusätzlich einzeln** in der Objektliste, direkt nach ihrem Projekt, filter- und sortierbar wie jedes Objekt. Etikett "Im Projekt RUBAN" (ohne kurzen Namen nur "Im Projekt"), Top-Nummer, Ansprechperson des Projekts. Reservierte Einheiten stehen nur auf der Projektseite. Explore zeigt nur das Projekt.
 - Thema "Projekte" in der Liste (`/immobilien3?ansicht=liste&k=projekte`): jedes Projekt als **breite Projektkarte** (`ProjektKarte` in `projekt-neu.jsx`). Links das Bild mit Status, Zahl der Bilder und Ansprechperson. Rechts nach dem Muster ausgezeichneter Seiten (ERA Residence, Horizonte Village):
 
 | Zeile | Inhalt |
@@ -266,12 +301,12 @@ Ersetzt `app.unio.at/listing`. Der Menüpunkt "Immobilien" führt dorthin. Quell
 
 Nur zwei Schriftstufen (winzige Etiketten, eine große Zeile je Aussage), Haarlinien statt gefüllter Felder.
 
-### 4.5 Ansicht Feed
+### 4.5 Explore (der Feed)
 
 - Ein Objekt je Bildschirm, senkrecht einrastend, bis zu fünf Bilder je Objekt laufen wie eine Story durch.
 - **Lernt mit** (nur im Browser, `localStorage`, Schlüssel `unio_feed_v1`): Jedes Objekt hat Merkmale (Art, Bezirk, Ausstattung, Zimmerklasse, Preisklasse bis 300.000, bis 700.000, darüber, Baualter). Signale ändern das Gewicht aller Merkmale: Herz +3, Details geöffnet +2, länger als 5 Sekunden angesehen +1, in unter 1,5 Sekunden weitergescrollt -0,5, "Weniger davon" -3, Gewichte begrenzt auf -6 bis 12. Das nächste Objekt ist das mit der höchsten Summe der Gewichte, geteilt durch die Wurzel der Merkmal-Anzahl. Jeder vierte Platz zeigt bewusst etwas Seltenes ("Zum Entdecken"). Am Objekt steht der Grund ("Mehr davon: Dachgeschoss"). Der Feed respektiert die Filter.
 - Schreibtisch, linke Spalte: Lage (Bezirk groß, Karte mit Kreis von 500 Metern, fliegt zum nächsten Objekt), Preis im Vergleich (Verteilung derselben Art, dieses Objekt orange, "Günstiger als 7 von 32 anderen Objekten"), Gemerkt (die letzten fünf). Rechts "Dein Makler" mit Kreis und Name.
-- Handy: vollflächig, die Navigation der Seite bleibt oben bedienbar. Rechts am Rand der Makler als Kreis, darunter Merken, Weniger davon, Link kopieren. Unten links Preis, Bezeichnung, Eckdaten, Titel, "Objekt ansehen". Am unteren Rand eine Leiste: Karte, Liste, Feed, Filter.
+- Handy: vollflächig, die Navigation der Seite bleibt oben bedienbar. Rechts am Rand der Makler als Kreis, darunter Merken, Weniger davon, Link kopieren. Unten links Preis, Bezeichnung, Eckdaten, Titel, "Objekt ansehen". Am unteren Rand eine Leiste: Suche, Explore, Filter.
 - Der ganze Textblock führt zur Detailseite (Handy im selben Fenster, Schreibtisch in neuem Reiter). Wer zurückkommt, steht wieder beim selben Objekt (`sessionStorage`, Schlüssel `unio_feed_pos`).
 - **Für die Plattform:** Signale später für angemeldete Nutzer an die Plattform melden, dann lernt der Feed geräteübergreifend und LENS sieht, welche Merkmale gefragt sind.
 

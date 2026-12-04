@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 03.12.2026, Version 31 (zusätzlich: Zusammenfassung zur Umsetzung in [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md)) |
+| Stand dieses Dokuments | 04.12.2026, Version 32 (zusätzlich: Suche oder Explore auf der Immobilien-Seite, Startseite führt zur eigenen Suche) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -183,6 +183,32 @@ Startseite:
 CIRCLE-Seite:
 - Links über sieben Spalten Überschrift, Absatz, Knöpfe und drei Aussagen als Zeile mit Haarlinien (kein Glas mehr).
 - Rechts über fünf Spalten eine Karte im Format 4:5, in der die Makler nacheinander als Film erscheinen (alle fünf Sekunden, weiche Überblendung), mit Name, Region und Zähler im Bild.
+
+### MP-41 Suche oder Explore, Startseite führt zur eigenen Suche (Version 32)
+
+Status: Entwurf, Vorgabe Daniel vom 04.12.2026. Vorschau: `/immobilien3`, `/immobilien3?ansicht=explore`, `/3`. Variante 1 unverändert.
+
+Vorgabe: „Auf der Startseite soll man nicht zur Plattform, sondern zur Suche auf der Seite von den Immobilien kommen. Bei Immobilien soll es generell die Auswahl von Suche und Explore geben. Bei Explore gibt es den Feed, bei Suche die Liste sowie die Karte.“
+
+Vorbilder:
+
+| Vorbild | Was wir übernehmen | Quelle |
+|---|---|---|
+| Airbnb, Neugestaltung Sommer 2025 | Die Art zu suchen als Reiter ganz oben über der Suchleiste (Homes, Experiences, Services), die Werkzeuge darunter | [Airbnb 2025 Summer Release](https://news.airbnb.com/product-releases/airbnb-2025-summer-release/) |
+| Instagram, Search and Explore | Gezielt suchen und sich treiben lassen als zwei Wege an einem Ort, Explore empfiehlt nach dem, was man angesehen hat | [Instagram Search and Explore](https://about.instagram.com/features/search&explore/) |
+| Apple Human Interface Guidelines | Segmented Control nur für wenige, eng verwandte Wahlmöglichkeiten, Felder gleich breit | [Segmented controls](https://developer.apple.com/design/human-interface-guidelines/segmented-controls) |
+
+Wie Apple es lösen würde: zwei Ebenen, jede mit genau einem Element. Oben die Wahl Suche oder Explore, darunter in der Suche die Wahl Liste oder Karte. Vorher standen Karte, Liste und Feed gleichrangig in einem Umschalter, obwohl der Feed eine ganz andere Art zu suchen ist.
+
+| Teil | Umsetzung in der Vorschau |
+|---|---|
+| Reiter Suche, Explore | Direkt über der Filterleiste, links auf dem Raster, Schreibtisch 19 Pixel, Handy 17 Pixel. Symbol und Wort, gewählt in Tinte mit Linie darunter (2 Pixel, gleitet in 450 Millisekunden), sonst gedämpft. Andere Form als die Leiste, damit die erste Ebene klar über den Werkzeugen steht. `SModusReiter` in `suche-neu.jsx` |
+| Liste, Karte | Schreibtisch: letztes Segment der Leiste (3 Spalten), Reihenfolge Liste, Karte, voreingestellt Karte. Handy: schwebend unten mittig wie bisher, die Leiste oben trägt nur Suchfeld und Filter. Ein erster Entwurf mit Liste und Karte in der Handy-Leiste wurde verworfen: das Suchfeld wurde abgeschnitten, zwei schwarze Knöpfe standen nebeneinander |
+| Explore | Der bisherige Feed, unverändert in Inhalt und Lernlogik. Kopf am Schreibtisch "Explore" mit Zähler, Filter und Umschalter Suche, Explore (das Kreuz entfällt, "Suche" und Escape führen zurück in die zuletzt gewählte Ansicht). Am Handy unten die Leiste Suche, Explore, Filter |
+| Adresse | `?ansicht=liste`, `?ansicht=explore`, ohne Angabe Karte. `?ansicht=feed` gilt weiter |
+| Startseite | "Immobilie finden" führt direkt zur Suche. Abschnitt "Finde dein nächstes Zuhause.": neuer Text, Knopf "Alle Immobilien" statt "Alle Objekte in der App", das Projekt Maxingstraße 72 öffnet seine Projektseite auf der Website. Die Einzelobjekte Villa Ecoluxe und ObenZwei öffnen weiter die Objektseite der Plattform, weil es Objektseiten auf der Website noch nicht gibt. Beide stehen nicht in der Live-Suche vom 01.12.2026 |
+
+Geprüft bei 390, 1040, 1440 und 2560 Pixel Breite: kein seitlicher Überlauf, keine Fehler in der Konsole, Variante 1 unverändert.
 
 ### MP-40 Startscreen-Film: Besichtigung auf einer Dachterrasse mit Blick auf die Votivkirche (Version 30)
 
@@ -950,3 +976,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 03.12.2026 | 30c | Startscreen auf `/3` vorerst wieder mit dem Film vor dem Hintergrund-Tausch (Wunsch Daniel): Beim Einsetzen des neuen Hintergrunds blieb um die Personen ein heller Rand vom alten Hintergrund stehen. Die Korrektur entsteht lokal und kommt erst nach Daniels Freigabe auf die Seite. |
 | 03.12.2026 | 30d | Startscreen auf `/3` wieder mit Wiener Hintergrund (Freigabe Daniel), jetzt ohne hellen Rand um die Personen: Personen ohne Sicherheitsrand ausgespart, an den Kanten anteilig nach der Farbe der Person. Ohne neue KI-Erzeugung. |
 | 03.12.2026 | 31 | Neue Datei [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md): alle Änderungen im aktuellen Stand zur Umsetzung, nach Seiten geordnet (Grundlagen, Daten, Startseite, Suche, Projektseite, Objektseite, CIRCLE-Seite, Partner-Übersicht, Bauträger und Story, Dateien, Live-Fehler, Offenes, Fragen). Verworfenes ist dort nicht mehr enthalten, die Geschichte bleibt hier. |
+| 04.12.2026 | 32 | Suche oder Explore (MP-41): Die Immobilien-Seite bietet zuerst die Wahl Suche (Liste, Karte) oder Explore (der bisherige Feed), Reiter über der Filterleiste. Liste und Karte am Schreibtisch in der Leiste, am Handy schwebend unten. Adresse `?ansicht=explore`. Startseite: "Immobilie finden" und "Alle Immobilien" führen zur eigenen Suche, Maxingstraße 72 zur Projektseite auf der Website. [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md) nachgezogen (3.6, 4.0). |
