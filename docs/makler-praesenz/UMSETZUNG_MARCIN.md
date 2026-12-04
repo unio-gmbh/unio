@@ -21,7 +21,7 @@ Diese Datei fasst alle Änderungen zusammen, die gegenüber der heutigen Seite (
 | 1 | Überall | Raster, große Bildschirme, Schriften, Texte, Farben, Bedienung, Cookie-Hinweis | alle Seiten |
 | 2 | Daten | Makler je Objekt, Projektname, Merkmale der Einheiten, Zahlen für Filter | Schnittstelle |
 | 3 | Startseite | Neuer Startscreen mit Film, Makler im Objektbild, CIRCLE-Gesichter, Bildband zur Suche | `/3` |
-| 4 | Immobilien-Suche | Komplett neu: Wahl "Suche" (Liste, Karte) oder "Explore" (lernender Feed), eine Filterleiste | `/immobilien3` |
+| 4 | Immobilien-Suche | Komplett neu: Wahl "Suche" (Liste, Karte) oder "Explore" (Galerie, Feed), eine Filterleiste | `/immobilien3` |
 | 5 | Projektseite | Neu geordnet: Galerie zuerst, Einheiten als Preisliste, Kontaktkarte | `/immobilien3?projekt=ruban` |
 | 6 | Objektseite | Makler-Zeile unter dem Titel, Kontaktkarte ohne Schwarz | `/projekt3` |
 | 7 | CIRCLE-Seite | Startscreen mit Makler-Film, CIRCLE-Gesichter, Abschnitt International | `/makler3` |
@@ -224,7 +224,7 @@ Von der Startseite führt kein Weg mehr zur Suche der Plattform (`app.unio.at/li
 | Stelle | Ziel |
 |---|---|
 | Startscreen, Knopf "Immobilie finden" | Immobilien-Seite, Suche. Vorher sprang er zum Abschnitt mit den Beispielobjekten |
-| Abschnitt "Finde dein nächstes Zuhause." | Text jetzt "Kuratierte Projekte und Einzelobjekte, live und transparent vermarktet. Such gezielt in Liste und Karte, oder entdecke Objekt für Objekt in Explore, das mitlernt." Knopf "Alle Immobilien" (orange, mit Pfeil-Knauf) statt "Alle Objekte in der App" |
+| Abschnitt "Finde dein nächstes Zuhause." | Text jetzt "Kuratierte Projekte und Einzelobjekte, live und transparent vermarktet. Such gezielt in Liste und Karte, oder entdecke in Explore, was dir gefällt. Explore lernt mit." Knopf "Alle Immobilien" (orange, mit Pfeil-Knauf) statt "Alle Objekte in der App" |
 | Karten in diesem Abschnitt | Ein Projekt öffnet seine Projektseite auf der Website (Abschnitt 5), Beschriftung "Projekt ansehen" mit Pfeil nach rechts. Ein Einzelobjekt öffnet seine Objektseite (heute auf der Plattform, neuer Reiter), Beschriftung "Objekt ansehen" mit Pfeil schräg |
 | Bildband nach "Das UNIO-Versprechen." | Knopf "Alle Immobilien" zur Suche (unverändert) |
 | Navigation und Fuß | Menüpunkt "Immobilien" zur Suche (unverändert) |
@@ -244,19 +244,21 @@ Die Immobilien-Seite bietet zuerst die Wahl, wie man suchen will (Vorgabe Daniel
 | Weg | Inhalt |
 |---|---|
 | **Suche** (Standard) | Gezielt mit Filtern, in zwei Ansichten: **Liste** (4.3) und **Karte** (Objektkarten neben der Lagekarte, 4.2). Voreingestellt ist Karte |
-| **Explore** | Der mitlernende Feed, ein Objekt je Bildschirm (4.5). Hieß bisher "Feed" |
+| **Explore** | Entdecken statt filtern, ebenfalls in zwei Ansichten: **Galerie** (Bildermosaik wie die Explore-Seite von Instagram, endlos, 4.5a) und **Feed** (ein Objekt je Bildschirm, 4.5). Voreingestellt ist Galerie. Beide lernen mit |
 
 Gestaltung, eine Ebene je Aufgabe (Vorbilder: Airbnb mit den Reitern Homes, Experiences, Services über der Suchleiste, Instagram mit Search und Explore, Apple Human Interface Guidelines zu Segmented Controls):
 
 | Teil | Schreibtisch | Handy |
 |---|---|---|
-| Suche oder Explore | Zwei Reiter direkt über der Filterleiste, links auf dem Raster: Symbol (Lupe, Telefon mit Abspielzeichen) und Wort, 19 Pixel. Der gewählte Reiter in Tinte mit einer Linie von 2 Pixel darunter, die zum gewählten Reiter gleitet (450 Millisekunden), der andere gedämpft. Bewusst eine andere Form als die Felder der Leiste, damit die erste Ebene klar über den Werkzeugen steht | Dieselben Reiter über der Leiste, 17 Pixel |
-| Liste oder Karte | Letztes Segment der Filterleiste (3 Spalten), zwei gleich breite Felder mit Symbol und Wort | Schwebend unten mittig (dunkle Pille, wie bisher), damit die Leiste oben nur Suchfeld und Filter trägt |
-| In Explore | Eigener dunkler Kopf: "Explore", Zähler ("1 von 34"), Filter, Umschalter "Suche, Explore". "Suche" führt zurück in die zuletzt gewählte Ansicht, ebenso Escape. Das Kreuz zum Schließen entfällt, weil "Suche" dasselbe tut | Leiste am unteren Rand: Suche, Explore, Filter (vorher Karte, Liste, Feed, Filter) |
+| Suche oder Explore | Zwei Reiter direkt über der Filterleiste, links auf dem Raster: Symbol (Lupe, Kompass) und Wort, 19 Pixel. Der gewählte Reiter in Tinte mit einer Linie von 2 Pixel darunter, die zum gewählten Reiter gleitet (450 Millisekunden), der andere gedämpft. Bewusst eine andere Form als die Felder der Leiste, damit die erste Ebene klar über den Werkzeugen steht | Dieselben Reiter über der Leiste, 17 Pixel |
+| Zweite Ebene: Liste oder Karte, Galerie oder Feed | Letztes Segment der Filterleiste (3 Spalten), zwei gleich breite Felder mit Symbol und Wort. Es zeigt immer die zwei Ansichten des gewählten Wegs | Schwebend unten mittig (dunkle Pille), damit die Leiste oben nur Suchfeld und Filter trägt |
+| Im Feed | Eigener dunkler Kopf: "Explore", Zähler ("1 von 34"), Filter, Umschalter "Galerie, Feed". "Galerie" führt zurück an dieselbe Stelle der Galerie, ebenso Escape. Das Kreuz zum Schließen entfällt, weil "Galerie" dasselbe tut | Leiste am unteren Rand: Galerie, Feed, Filter |
 
-- Adresse: `?ansicht=liste` für die Liste, `?ansicht=explore` für Explore, ohne Angabe die Karte. Alte Links mit `?ansicht=feed` öffnen weiter Explore.
-- Satz unter dem Titel: "Jedes Objekt wird von einem Menschen aus dem CIRCLE betreut. Such gezielt in Liste und Karte, oder entdecke Objekt für Objekt in Explore, das mitlernt."
-- **Für die Plattform:** Beide Wege mit eigener Adresse anlegen, zum Beispiel `/immobilien` (Suche) und `/immobilien/explore`, damit man Explore direkt verlinken kann.
+- Jede Ebene merkt sich die zuletzt gewählte Ansicht: Wer von Explore zurück zur Suche wechselt, landet wieder in Liste oder Karte, je nachdem, was zuletzt offen war. In Explore entfällt die Sortierung (die Reihenfolge ist persönlich), die Zahl zeigt Objekte ohne einzelne Einheiten.
+
+- Adresse: ohne Angabe die Karte, `?ansicht=liste` die Liste, `?ansicht=explore` die Galerie, `?ansicht=feed` der Feed.
+- Satz unter dem Titel: "Jedes Objekt wird von einem Menschen aus dem CIRCLE betreut. Such gezielt in Liste und Karte, oder entdecke in Explore, was dir gefällt. Explore lernt mit."
+- **Für die Plattform:** Jede Ansicht mit eigener Adresse anlegen, zum Beispiel `/immobilien` (Suche), `/immobilien/explore` (Galerie) und `/immobilien/explore/feed`, damit man jede direkt verlinken kann.
 
 ### 4.1 Kopf und Filterleiste
 
@@ -301,7 +303,26 @@ Gestaltung, eine Ebene je Aufgabe (Vorbilder: Airbnb mit den Reitern Homes, Expe
 
 Nur zwei Schriftstufen (winzige Etiketten, eine große Zeile je Aussage), Haarlinien statt gefüllter Felder.
 
-### 4.5 Explore (der Feed)
+### 4.5a Explore, Ansicht Galerie (Stand 04.12.2026)
+
+Eine Explore-Seite wie bei Instagram, die endlos weitergeht (Vorgabe Daniel). Quelle: `SGalerie`, `SGalerieKachel`, `sGalerieRunde` in `suche-neu.jsx`.
+
+Vorbilder: Instagram Explore (drei Spalten, hochformatige Kacheln, große Kacheln über zwei Reihen), Pinterest (endloses Raster, Tippen öffnet das Bild über dem Raster, das Raster behält die Stelle), Apple Fotos (Bild zuerst, in Ruhe kein Text).
+
+| Teil | Gestaltung |
+|---|---|
+| Kachel | Ein Bild eines Objekts, Format 4:5. Jeder Block besteht aus zwei Reihen mit einer großen Kachel über beide Reihen, abwechselnd links und rechts, daneben die kleinen. Die große Kachel zoomt sehr langsam (16 Sekunden hin und zurück, bei reduzierter Bewegung still) |
+| Raster | Schreibtisch: vier Spalten zu je drei Rasterspalten, 24 Pixel Abstand, Rundung 16. Unter 1100 Pixel drei Spalten. Handy: drei Spalten randlos mit 2 Pixel Abstand wie bei Instagram |
+| Text | In Ruhe keiner. Am Schreibtisch beim Überfahren oder Tastaturfokus ein Verlauf von unten mit Preis (18 Pixel) und Bezeichnung ("Wohnung in Liesing", Projekte mit kurzem Namen), oben rechts der Makler als Kreis (36 Pixel) |
+| Reihenfolge | Nach derselben Lernlogik wie der Feed: zuerst das Titelbild jedes Objekts in der Reihenfolge, die zum Profil passt, dann die zweiten Bilder (leicht versetzt) und so weiter |
+| Endlos | Nachgeladen wird, sobald das Ende näher als gut zwei Bildschirmhöhen ist. Sind alle Bilder gezeigt (heute 154 beim Kauf), steht eine beige Kachel "Runde 2, Alle 154 Bilder gesehen. Es geht weiter, neu gemischt nach dem, was dir gefällt." im Raster und die nächste Runde folgt, neu gemischt nach dem inzwischen gelernten Profil |
+| Tippen | Öffnet den Feed bei genau diesem Objekt und Bild und zählt als Interesse (+1 auf die Merkmale des Objekts). Die Galerie bleibt darunter stehen, zurück geht es an dieselbe Stelle |
+| Fehlende Bilder | Bilder, die die Plattform nicht mehr ausliefert, fallen aus dem Raster, statt eine leere Kachel zu zeigen (siehe Abschnitt 11, Befund 15) |
+
+- Projekte stehen mit ihren Bildern in der Galerie, ihre einzelnen Einheiten nicht. Die Filter gelten auch hier.
+- **Für die Plattform:** Die Galerie wächst beim Scrollen. Für den Betrieb die Kacheln weit außerhalb des Bildschirms wieder abbauen (Virtualisierung) und die Bilder in passender Größe ausliefern (heute 640 Pixel, große Kacheln 1200 Pixel, Handy 384 und 640).
+
+### 4.5 Explore, Ansicht Feed
 
 - Ein Objekt je Bildschirm, senkrecht einrastend, bis zu fünf Bilder je Objekt laufen wie eine Story durch.
 - **Lernt mit** (nur im Browser, `localStorage`, Schlüssel `unio_feed_v1`): Jedes Objekt hat Merkmale (Art, Bezirk, Ausstattung, Zimmerklasse, Preisklasse bis 300.000, bis 700.000, darüber, Baualter). Signale ändern das Gewicht aller Merkmale: Herz +3, Details geöffnet +2, länger als 5 Sekunden angesehen +1, in unter 1,5 Sekunden weitergescrollt -0,5, "Weniger davon" -3, Gewichte begrenzt auf -6 bis 12. Das nächste Objekt ist das mit der höchsten Summe der Gewichte, geteilt durch die Wurzel der Merkmal-Anzahl. Jeder vierte Platz zeigt bewusst etwas Seltenes ("Zum Entdecken"). Am Objekt steht der Grund ("Mehr davon: Dachgeschoss"). Der Feed respektiert die Filter.
@@ -436,6 +457,7 @@ Personen mit Porträt und Film: Marcus Anthofer-Weiss, Lara Jonas, Wenzel Wächt
 12. Projekt in 1130: Unter "Grundrisse" steht ein Dateiname als Überschrift ("Vermessungsplan Maxingstraße 72 (1).pdf").
 13. Zwei Projekte geben jeder Einheit denselben Titel wie dem Projekt, Projekt und Einheit sind in Listen nicht zu unterscheiden.
 14. Im Designsystem-Bundle und in der LinkedIn-Adresse steht noch "Real Unio GmbH". Auf den Seiten nicht sichtbar, sollte aber bereinigt werden.
+15. Objekt 235 (Zinshaus in 1120): Zwei Galeriebilder (`media-files/public/property/235/7052` und `7055`) liefert die Plattform nicht mehr aus (404). Wo sie gezeigt werden, zum Beispiel im Feed, bleibt die Fläche leer. Die Galerie lässt sie weg.
 
 ---
 

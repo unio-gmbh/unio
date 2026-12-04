@@ -3,9 +3,11 @@
    Aufbau: eine Filterleiste auf dem Seitenraster (Wo, Objektart, Budget, Mehr Filter, Ansicht), darunter eine ruhige
    Zeile (Trefferzahl, Themen und aktive Filter, Sortierung). Seit 04.12.2026 (Vorgabe Daniel) zuerst die Wahl
    "Suche" oder "Explore": Suche hat zwei Ansichten, Liste (Kartenraster ohne Lagekarte, als geordnete Liste aus Artikeln
-   gut lesbar fuer Suchmaschinen und KI-Antworten) und Karte (Kacheln mit Lagekarte). Explore ist der Feed (ein Objekt je
-   Bildschirm, lernt mit). Suche und Explore stehen als Reiter ueber der Filterleiste wie bei Airbnb. Liste und Karte
-   stehen am Schreibtisch in der Leiste, am Handy schwebend unten (Daumenbereich). Kauf und Miete sind getrennt waehlbar.
+   gut lesbar fuer Suchmaschinen und KI-Antworten) und Karte (Kacheln mit Lagekarte). Explore hat seit 04.12.2026 ebenfalls
+   zwei Ansichten: Galerie (Bildermosaik wie die Explore-Seite von Instagram, endlos) und Feed (ein Objekt je Bildschirm).
+   Beide lernen mit. Suche und Explore stehen als Reiter ueber der Filterleiste wie bei Airbnb. Die zweite Ebene (Liste und
+   Karte, Galerie und Feed) steht am Schreibtisch in der Leiste, am Handy schwebend unten (Daumenbereich).
+   Kauf und Miete sind getrennt waehlbar.
    Jede Objektkarte zeigt oben rechts im Bild den Makler, der das Objekt laut Live-Plattform betreut.
    Muster der Vorbilder: Airbnb (Preisverteilung im Regler, Schnellfilter mit Bild, Knopf mit Trefferzahl, Vorschlag
    welcher Filter zu loesen ist), Zillow (Leiste bleibt oben stehen, Preis-Pins), Linear (aktive Filter als Chips),
@@ -84,7 +86,8 @@ function sLiesAdresse() {
   ["art", "bez", "m", "bau"].forEach((k) => { if (u.get(k)) f[k] = u.get(k).split(","); });
   if (S_SORT.some((x) => x[0] === u.get("sort"))) f.sort = u.get("sort");
   if (u.get("ansicht") === "liste") f.ansicht = "liste";
-  if (["explore", "feed"].includes(u.get("ansicht"))) f.ansicht = "feed"; /* intern heisst Explore weiter "feed", alte Links mit ansicht=feed gelten */
+  if (["explore", "galerie"].includes(u.get("ansicht"))) f.ansicht = "galerie"; /* Explore beginnt mit der Galerie */
+  if (u.get("ansicht") === "feed") f.ansicht = "feed";
   if (u.get("typ") === "miete") f.typ = "miete";
   return f;
 }
@@ -92,7 +95,7 @@ function sSchreibAdresse(f) {
   const u = new URLSearchParams(location.search);
   ["k", "q", "preis", "qm", "zi", "art", "bez", "m", "bau", "sort", "ansicht"].forEach((k) => u.delete(k));
   u.delete("typ");
-  if (f.ansicht !== "karte") u.set("ansicht", f.ansicht === "feed" ? "explore" : f.ansicht);
+  if (f.ansicht !== "karte") u.set("ansicht", f.ansicht === "galerie" ? "explore" : f.ansicht);
   if (f.typ === "miete") u.set("typ", "miete");
   if (f.k !== "alle") u.set("k", f.k);
   if (f.q) u.set("q", f.q);
@@ -198,6 +201,8 @@ html.u-feed-an{overflow:hidden !important}
 .s-feed::-webkit-scrollbar{display:none}
 @keyframes sLauf{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes sKen{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes sKen2{from{transform:scale(1)}to{transform:scale(1.08)}}
+.s-kachel:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
 `;
 
 /* Regler mit Verteilung: Balken zeigen, wo die Objekte liegen. Wurzel-Massstab, damit die vielen guenstigeren Objekte
@@ -325,6 +330,7 @@ function SFeld({ titel, wert, aktiv, offen, setOffen, children, breite = 400, en
 
 /* Zwei Ebenen, jede mit einem Element (Vorgabe Daniel, 04.12.2026):
    S_MODI: Suche oder Explore. S_ANSICHTEN: die zwei Ansichten der Suche, Liste (strukturiert, ohne Karte) und Karte (Kacheln mit Lagekarte).
+   S_EXPLORE: die zwei Ansichten von Explore, Galerie (Mosaik, endlos) und Feed (ein Objekt je Bildschirm).
    Vorbilder: Airbnb (Reiter Homes, Experiences, Services ueber der Suchleiste, Sommer 2025), Instagram (Search and Explore),
    Apple Human Interface Guidelines (Segmented Control: wenige eng verwandte Wahlmoeglichkeiten, gleich breite Felder). */
 const S_ANSICHTEN = [
@@ -333,7 +339,11 @@ const S_ANSICHTEN = [
 ];
 const S_MODI = [
   ["suche", "Suche", <React.Fragment><circle cx="7.8" cy="7.8" r="5" /><path d="M11.6 11.6l4.2 4.2" /></React.Fragment>],
-  ["explore", "Explore", <React.Fragment><rect x="4.5" y="2" width="9" height="14" rx="2.2" /><path d="M8 7.3v3.4l2.9-1.7z" fill="currentColor" stroke="none" /></React.Fragment>],
+  ["explore", "Explore", <React.Fragment><circle cx="9" cy="9" r="7" /><path d="M11.9 6.1l-1.7 4.1-4.1 1.7 1.7-4.1z" /></React.Fragment>],
+];
+const S_EXPLORE = [
+  ["galerie", "Galerie", <React.Fragment><rect x="2.5" y="2.5" width="5.6" height="13" rx="1.4" /><rect x="10" y="2.5" width="5.5" height="5.6" rx="1.4" /><rect x="10" y="9.9" width="5.5" height="5.6" rx="1.4" /></React.Fragment>],
+  ["feed", "Feed", <React.Fragment><rect x="4.5" y="2" width="9" height="14" rx="2.2" /><path d="M8 7.3v3.4l2.9-1.7z" fill="currentColor" stroke="none" /></React.Fragment>],
 ];
 function SAnsichtWahl({ wert, setze, dunkel, text = true, hoehe = 52, frei, optionen = S_ANSICHTEN, label = "Ansicht" }) {
   /* frei: Breite nach Inhalt (schwebender Umschalter am Handy), sonst gleich breite Felder in der Leiste */
@@ -628,7 +638,7 @@ function SEinordnung({ o }) {
   );
 }
 const S_FILTER_ICON = <React.Fragment><path d="M2 5h8M14 5h2M2 13h2M8 13h8" /><circle cx="12" cy="5" r="2" /><circle cx="6" cy="13" r="2" /></React.Fragment>;
-/* Handy: Leiste am unteren Rand wie in Feed-Apps. Zurueck zur Suche (in die zuletzt gewaehlte Ansicht), dazu die Filter. */
+/* Handy: Leiste am unteren Rand wie in Feed-Apps. Zurueck zur Galerie, dazu die Filter. */
 function SFeedLeiste({ zu, oeffneFilter, zahlFilter }) {
   const el = (k, t, icon, an, klick, zahl) => (
     <button key={k} type="button" onClick={klick} aria-current={an ? "page" : undefined} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, height: 56, border: 0, background: "none", cursor: "pointer", color: an ? "var(--signal)" : "rgba(247,245,241,0.84)", font: "500 11px " + SG }}>
@@ -639,14 +649,14 @@ function SFeedLeiste({ zu, oeffneFilter, zahlFilter }) {
       {t}
     </button>);
   return (
-    <nav aria-label="Suche, Explore und Filter" style={{ position: "absolute", left: 0, right: 0, bottom: 0, zIndex: 3, display: "flex", padding: "0 6px env(safe-area-inset-bottom)", background: "rgba(11,10,9,0.8)", WebkitBackdropFilter: "blur(18px)", backdropFilter: "blur(18px)", borderTop: "1px solid rgba(247,245,241,0.12)" }}>
-      {S_MODI.map(([k, t, icon]) => el(k, t, icon, k === "explore", k === "explore" ? () => {} : zu))}
+    <nav aria-label="Galerie, Feed und Filter" style={{ position: "absolute", left: 0, right: 0, bottom: 0, zIndex: 3, display: "flex", padding: "0 6px env(safe-area-inset-bottom)", background: "rgba(11,10,9,0.8)", WebkitBackdropFilter: "blur(18px)", backdropFilter: "blur(18px)", borderTop: "1px solid rgba(247,245,241,0.12)" }}>
+      {S_EXPLORE.map(([k, t, icon]) => el(k, t, icon, k === "feed", k === "feed" ? () => {} : zu))}
       {el("filter", "Filter", S_FILTER_ICON, false, oeffneFilter, zahlFilter)}
     </nav>
   );
 }
 
-function SFeed({ pool, zu, oeffneFilter, zahlFilter }) {
+function SFeed({ pool, anfang, zu, oeffneFilter, zahlFilter }) {
   const mob = sMob();
   const cookies = window.useCookies();
   const kartenOk = !!(cookies && cookies.karten);
@@ -665,7 +675,16 @@ function SFeed({ pool, zu, oeffneFilter, zahlFilter }) {
 
   /* Position merken: wer die Detailseite oeffnet und zurueckkommt, landet wieder beim selben Objekt */
   const sprung = React.useRef(null);
+  /* Aus der Galerie geoeffnet: der Feed beginnt bei genau diesem Objekt und Bild (nur beim ersten Start) */
+  const anf = React.useRef(anfang);
   const start = (frisch) => {
+    const a0 = anf.current; anf.current = null;
+    if (!frisch && a0 && pool.some((o) => o.id === a0.id)) {
+      const b0 = sFeedWahl(pool, [a0.id], profil.current, 1);
+      setFolge(b0 ? [{ id: a0.id, grund: null }, b0] : [{ id: a0.id, grund: null }]); setIdx(0); setBild(a0.bild || 0); weit.current = 0; tStart.current = performance.now();
+      if (rolle.current) rolle.current.scrollTop = 0;
+      return;
+    }
     let alt = null;
     if (!frisch) { try { alt = JSON.parse(sessionStorage.getItem(S_POS) || "null"); } catch (e) { /* kein Speicher */ } }
     if (alt && alt.key === poolKey && Array.isArray(alt.folge) && alt.folge.length && alt.folge.every((x) => pool.some((o) => o.id === x.id))) {
@@ -733,7 +752,7 @@ function SFeed({ pool, zu, oeffneFilter, zahlFilter }) {
 
   return (
     <div className="s-feedwurzel" role={mob ? "region" : "dialog"} aria-modal={mob ? undefined : "true"} aria-label="Explore" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: mob ? 55 : 110, display: "flex", flexDirection: "column", background: "#0B0A09", color: "var(--text-inverse)", animation: S_RUHIG ? "none" : "sDunkel 260ms ease both" }}>
-      {/* Desktop: eigener Kopf mit derselben Wahl Suche oder Explore (zurueck zur Suche auch mit Escape).
+      {/* Desktop: eigener Kopf mit der Wahl Galerie oder Feed (zurueck zur Galerie auch mit Escape).
           Am Handy bleibt die Navigation der Seite sichtbar, unten steht die Leiste. */}
       {!mob && (
         <div style={{ flex: "none", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "18px 6vw" }}>
@@ -746,7 +765,7 @@ function SFeed({ pool, zu, oeffneFilter, zahlFilter }) {
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">{S_FILTER_ICON}</svg>
               Filter{zahlFilter > 0 && <span style={{ minWidth: 20, height: 20, padding: "0 5px", borderRadius: 999, background: "var(--signal)", color: "var(--ink)", display: "inline-grid", placeItems: "center", font: "500 12px " + SG }}>{zahlFilter}</span>}
             </button>
-            <div style={{ padding: 4, borderRadius: 16, background: "rgba(247,245,241,0.12)" }}><SAnsichtWahl optionen={S_MODI} label="Suche oder Explore" wert="explore" setze={(k) => { if (k === "suche") zu(); }} dunkel hoehe={36} /></div>
+            <div style={{ padding: 4, borderRadius: 16, background: "rgba(247,245,241,0.12)" }}><SAnsichtWahl optionen={S_EXPLORE} label="Galerie oder Feed" wert="feed" setze={(k) => { if (k === "galerie") zu(); }} dunkel hoehe={36} /></div>
           </div>
         </div>
       )}
@@ -872,17 +891,125 @@ function SFeed({ pool, zu, oeffneFilter, zahlFilter }) {
   );
 }
 
+/* ---------- Explore, Ansicht Galerie: Bildermosaik wie die Explore-Seite von Instagram, endlos ----------
+   Vorgabe Daniel, 04.12.2026: Explore hat zwei Ansichten zum Hin- und Herwechseln, eine Explore-Seite wie bei Instagram,
+   die endlos weitergeht, und den Feed.
+   Vorbilder: Instagram Explore (drei Spalten, hochformatige Kacheln, dazwischen grosse Kacheln ueber zwei Reihen, abwechselnd
+   links und rechts), Pinterest (endloses Raster, Tippen oeffnet das Bild ueber dem Raster, das Raster bleibt stehen und
+   behaelt die Stelle), Apple Fotos (Bild zuerst, in Ruhe kein Text).
+   Jede Kachel ist ein Bild eines Objekts. Reihenfolge nach derselben Lernlogik wie der Feed (sFeedWahl): zuerst das
+   Titelbild jedes Objekts in der Reihenfolge, die zum Profil passt, dann die zweiten Bilder und so weiter. Sind alle Bilder
+   gezeigt, steht eine Kachel "Alle Bilder gesehen" im Raster und es geht mit einer neuen Runde weiter, neu gemischt nach dem
+   inzwischen gelernten Profil. So endet die Galerie nie, ohne etwas vorzutaeuschen.
+   Tippen oeffnet den Feed bei genau diesem Objekt und Bild und zaehlt als Interesse (+1). Am Schreibtisch zeigt das
+   Ueberfahren oder der Tastaturfokus Preis, Bezeichnung und den Makler im Bild.
+   Raster: am Schreibtisch vier Spalten zu je drei Rasterspalten mit 24 Pixel Abstand (unter 1100 Pixel drei Spalten),
+   am Handy drei Spalten randlos mit 2 Pixel Abstand wie bei Instagram. */
+function sGalerieRunde(pool, profil, runde) {
+  const rang = [], schon = [];
+  for (let i = 0; i < pool.length; i++) { const x = sFeedWahl(pool, schon, profil, i + runde); if (!x) break; schon.push(x.id); rang.push(pool.find((o) => o.id === x.id)); }
+  if (!rang.length) return [];
+  const dreh = (a, k) => { const s = k % a.length; return a.slice(s).concat(a.slice(0, s)); };
+  const basis = runde ? dreh(rang, runde * 5) : rang;
+  const max = Math.max(...basis.map((o) => o.bilder.length));
+  const out = [];
+  for (let b = 0; b < max; b++) dreh(basis, b * 3).forEach((o) => { if (o.bilder[b]) out.push({ o, b, runde, k: runde + "-" + o.id + "-" + b }); });
+  return out;
+}
+function SGalerieKachel({ x, gross, mob, oeffne, stil, fehlt }) {
+  const [h, setH] = React.useState(false);
+  const { o, b } = x;
+  const m = sMakler(o);
+  const zeig = h && !mob;
+  return (
+    <button type="button" onClick={() => oeffne(o, b)} onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)} onFocus={() => setH(true)} onBlur={() => setH(false)}
+      aria-label={sUeberschrift(o) + ", " + sPreis(o) + ". Im Feed ansehen"} className="s-kachel"
+      style={{ ...stil, position: "relative", display: "block", width: "100%", minWidth: 0, aspectRatio: gross ? "auto" : "4 / 5", padding: 0, border: 0, borderRadius: mob ? 0 : 16, overflow: "hidden", isolation: "isolate", background: "var(--paper-2)", cursor: "pointer", textAlign: "left" }}>
+      <img src={sBild(o.bilder[b], mob ? (gross ? 640 : 384) : (gross ? 1200 : 640))} alt="" loading="lazy" decoding="async" onError={() => fehlt(o.bilder[b])}
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: zeig ? "scale(1.04)" : "none", transition: `transform 800ms ${S_KURVE}`, animation: gross && !S_RUHIG ? "sKen2 16s ease-in-out infinite alternate" : "none" }} />
+      {!mob && <span aria-hidden="true" style={{ position: "absolute", inset: 0, opacity: zeig ? 1 : 0, transition: `opacity 450ms ${S_KURVE}`, background: "linear-gradient(180deg, rgba(11,10,9,0.28), rgba(11,10,9,0) 30%, rgba(11,10,9,0) 48%, rgba(11,10,9,0.78))" }}>
+        {m && <span style={{ position: "absolute", top: 12, right: 12, width: 36, height: 36, borderRadius: "50%", overflow: "hidden", display: "grid", placeItems: "center", background: "var(--ink)", color: "var(--paper)", font: "500 12px " + SG, boxShadow: "0 0 0 2px rgba(247,245,241,0.9)" }}>
+          {m.img ? <img src={m.img} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: m.pos || "center 24%" }} /> : m.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
+        </span>}
+        <span style={{ position: "absolute", left: 16, right: 16, bottom: 14, color: "var(--text-inverse)", transform: zeig ? "none" : "translateY(6px)", transition: `transform 450ms ${S_KURVE}` }}>
+          <span style={{ display: "block", font: "500 18px/1.15 " + SG, letterSpacing: "-0.01em", whiteSpace: "nowrap" }}>{sPreis(o)}</span>
+          <span style={{ display: "block", marginTop: 4, font: "400 13.5px/1.3 " + SG, color: "rgba(247,245,241,0.82)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{sUeberschrift(o)}</span>
+        </span>
+      </span>}
+    </button>
+  );
+}
+function SGalerie({ pool, mob, spalten, oeffne }) {
+  const poolKey = pool.map((o) => o.id).join(",");
+  const BLOCK = spalten * 2 - 1; /* ein Block: zwei Reihen, eine grosse Kachel und die kleinen daneben */
+  const [stand, setStand] = React.useState({ key: "", liste: [], runde: 0 });
+  const [menge, setMenge] = React.useState(BLOCK * 4);
+  /* Bilder, die die Plattform nicht mehr ausliefert (zum Beispiel 404), fallen aus dem Raster, statt eine leere Kachel zu zeigen */
+  const [kaputt, setKaputt] = React.useState(() => new Set());
+  const fehlt = (u) => setKaputt((s) => { if (s.has(u)) return s; const n = new Set(s); n.add(u); return n; });
+  React.useEffect(() => { setStand({ key: poolKey, liste: sGalerieRunde(pool, sProfilLaden(), 0), runde: 0 }); setMenge(BLOCK * 4); }, [poolKey]);
+  /* endlos: reicht die Liste nicht, kommt die naechste Runde dazu, mit dem inzwischen gelernten Profil */
+  React.useEffect(() => {
+    if (stand.key !== poolKey || !stand.liste.length || menge <= stand.liste.length) return;
+    const r = stand.runde + 1;
+    setStand((s) => ({ ...s, liste: s.liste.concat([{ ende: true, runde: r, k: "ende-" + r, anzahl: s.liste.filter((x) => x.runde === s.runde && !x.ende).length }], sGalerieRunde(pool, sProfilLaden(), r)), runde: r }));
+  }, [menge, stand]);
+  /* Nachladen, sobald das Ende naeher als gut ein Bildschirm ist (auch direkt nach dem Nachladen pruefen) */
+  const ende = React.useRef(null);
+  const pruefe = () => { const el = ende.current; if (el && el.getBoundingClientRect().top < window.innerHeight * 2.2) setMenge((m) => (m < stand.liste.length + BLOCK * 8 ? m + BLOCK * 4 : m)); };
+  React.useEffect(() => { let raf = 0; const on = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pruefe(); }); }; addEventListener("scroll", on, { passive: true }); addEventListener("resize", on); return () => { removeEventListener("scroll", on); removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); }; });
+  React.useEffect(() => { const t = setTimeout(pruefe, 60); return () => clearTimeout(t); }, [menge, stand.liste.length]);
+
+  /* Platzierung: je Block zwei Reihen, die grosse Kachel abwechselnd links und rechts, die uebrigen in Lesereihenfolge */
+  const zellen = [];
+  const sicht = stand.liste.filter((x) => x.ende || !kaputt.has(x.o.bilder[x.b])).slice(0, menge);
+  for (let i = 0, blk = 0; i < sicht.length; i += BLOCK, blk++) {
+    const teil = sicht.slice(i, i + BLOCK);
+    const gi = teil.findIndex((x) => !x.ende); if (gi > 0) teil.unshift(teil.splice(gi, 1)[0]);
+    const hs = blk % 2 === 0 ? 1 : spalten, z = blk * 2 + 1;
+    const frei = []; for (let r = 0; r < 2; r++) for (let c = 1; c <= spalten; c++) if (c !== hs) frei.push([z + r, c]);
+    teil.forEach((x, j) => {
+      const stil = j === 0 && !x.ende ? { gridColumn: hs, gridRow: z + " / span 2" } : { gridColumn: frei[j - 1] ? frei[j - 1][1] : "auto", gridRow: frei[j - 1] ? frei[j - 1][0] : "auto" };
+      zellen.push({ x, gross: j === 0 && !x.ende, stil });
+    });
+  }
+  return (
+    <div>
+      <div role="list" aria-label="Galerie" style={{ display: "grid", gridTemplateColumns: `repeat(${spalten}, minmax(0, 1fr))`, gap: mob ? 2 : 24, gridAutoFlow: "row" }}>
+        {zellen.map(({ x, gross, stil }) => x.ende ? (
+          <div key={x.k} role="listitem" style={{ ...stil, aspectRatio: "4 / 5", minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: mob ? 12 : 24, boxSizing: "border-box", borderRadius: mob ? 0 : 16, background: "var(--paper-2)" }}>
+            <span className="u-label" style={{ fontSize: mob ? 9 : 10, color: "var(--text-muted)" }}>Runde {x.runde + 1}</span>
+            <span style={{ marginTop: mob ? 6 : 10, font: `500 ${mob ? 14 : 22}px/1.15 ` + SG, letterSpacing: "-0.015em", color: "var(--ink)", textWrap: "balance" }}>Alle {x.anzahl} Bilder gesehen.</span>
+            {!mob && <span style={{ marginTop: 8, font: "400 14.5px/1.5 " + SG, color: "var(--text-muted)", textWrap: "pretty" }}>Es geht weiter, neu gemischt nach dem, was dir gefällt.</span>}
+          </div>
+        ) : (
+          <div key={x.k} role="listitem" style={{ ...stil, minWidth: 0, display: "grid" }}><SGalerieKachel x={x} gross={gross} mob={mob} oeffne={oeffne} stil={{}} fehlt={fehlt} /></div>
+        ))}
+      </div>
+      <div ref={ende} aria-hidden="true" style={{ height: 1 }}></div>
+    </div>
+  );
+}
+
 /* ---------- Seite ---------- */
 function SucheNeu() {
   const mob = sMob();
   const [f, setF] = React.useState(sLiesAdresse);
   React.useEffect(() => { sSchreibAdresse(f); }, [f]);
   const ansicht = f.ansicht;
-  const vorFeed = React.useRef(f.ansicht === "feed" ? "karte" : f.ansicht);
-  const setAnsicht = (a) => { if (a !== "feed") vorFeed.current = a; setF((x) => ({ ...x, ansicht: a })); };
-  /* Erste Ebene: Suche (Liste oder Karte, die zuletzt gewaehlte) oder Explore (intern "feed") */
-  const modus = ansicht === "feed" ? "explore" : "suche";
-  const setModus = (k) => setAnsicht(k === "explore" ? "feed" : vorFeed.current);
+  /* Erste Ebene: Suche (Liste oder Karte) oder Explore (Galerie oder Feed). Jede Ebene merkt sich die zuletzt gewaehlte Ansicht. */
+  const SUCH = ["karte", "liste"], EXPL = ["galerie", "feed"];
+  const vorSuche = React.useRef(SUCH.includes(f.ansicht) ? f.ansicht : "karte");
+  const vorExplore = React.useRef(EXPL.includes(f.ansicht) ? f.ansicht : "galerie");
+  const setAnsicht = (a) => { if (SUCH.includes(a)) vorSuche.current = a; else vorExplore.current = a; setF((x) => ({ ...x, ansicht: a })); };
+  const modus = EXPL.includes(ansicht) ? "explore" : "suche";
+  const setModus = (k) => setAnsicht(k === "explore" ? vorExplore.current : vorSuche.current);
+  /* Tippen auf ein Bild der Galerie: zaehlt als Interesse (+1) und oeffnet den Feed bei genau diesem Objekt und Bild */
+  const [anfang, setAnfang] = React.useState(null);
+  const oeffneFeed = (o, b) => {
+    const p = sProfilLaden(); sAttr(o).forEach(([k]) => { p.w[k] = Math.max(-6, Math.min(12, (p.w[k] || 0) + 1)); }); sProfilSpeichern(p);
+    setAnfang({ id: o.id, bild: b }); setAnsicht("feed");
+  };
   const [feld, setFeld] = React.useState(null);
   const [alle, setAlle] = React.useState(false);
   const [an, setAn] = React.useState(null);
@@ -894,7 +1021,9 @@ function SucheNeu() {
   React.useEffect(() => { const on = () => setWeite(window.innerWidth); addEventListener("resize", on); return () => removeEventListener("resize", on); }, []);
   const eng = mob || weite < 1040;
   const treffer = React.useMemo(() => sSortiert(SD.filter((o) => sPasst(o, f)), f.sort), [f]);
-  const n = useZahlLauf(treffer.length);
+  const pool = React.useMemo(() => treffer.filter((o) => !o.einheit), [treffer]); /* Explore zeigt Projekte, nicht ihre Einheiten */
+  const zl = modus === "explore" ? pool : treffer;
+  const n = useZahlLauf(zl.length);
   const zahlMehr = (f.qm ? 1 : 0) + (f.zi ? 1 : 0) + f.bez.length + f.m.length + f.bau.length;
   const zahlFilter = zahlMehr + (f.p ? 1 : 0) + f.art.length;
 
@@ -1026,7 +1155,7 @@ function SucheNeu() {
       {/* Kopf */}
       <div style={{ padding: "0 6vw", display: "grid", gridTemplateColumns: mob ? "1fr" : `${sSp(7)} minmax(0, 1fr)`, gap: mob ? 12 : 24, alignItems: "end" }}>
         <h1 style={{ margin: 0, font: `500 ${mob ? "clamp(40px, 11vw, 54px)" : "clamp(52px, 5.6vw, 96px)"}/0.98 ` + SG, letterSpacing: "-0.035em", color: "var(--ink)" }}>Immobilien<span style={{ color: "var(--signal)" }}>.</span></h1>
-        <p style={{ margin: 0, maxWidth: 420, font: "400 16.5px/1.6 " + SG, color: "var(--text-muted)" }}>Jedes Objekt wird von einem Menschen aus dem CIRCLE betreut. Such gezielt in Liste und Karte, oder entdecke Objekt für Objekt in Explore, das mitlernt.</p>
+        <p style={{ margin: 0, maxWidth: 420, font: "400 16.5px/1.6 " + SG, color: "var(--text-muted)" }}>Jedes Objekt wird von einem Menschen aus dem CIRCLE betreut. Such gezielt in Liste und Karte, oder entdecke in Explore, was dir gefällt. Explore lernt mit.</p>
       </div>
 
       {/* Suche oder Explore als Reiter direkt ueber der Leiste */}
@@ -1041,7 +1170,7 @@ function SucheNeu() {
             <button type="button" onClick={() => setAlle(true)} aria-label={"Alle Filter" + (zahlFilter ? ", " + zahlFilter + " aktiv" : "")} style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 44, padding: "0 14px", border: 0, borderRadius: 12, background: "var(--ink)", color: "var(--paper)", cursor: "pointer", font: "500 14.5px " + SG }}>
               {filterIcon}{!mob && "Filter"}{zahlFilter > 0 && <span style={{ minWidth: 20, height: 20, padding: "0 5px", borderRadius: 999, background: "var(--signal)", color: "var(--ink)", display: "inline-grid", placeItems: "center", font: "500 12px " + SG }}>{zahlFilter}</span>}
             </button>
-            {!mob && <SAnsichtWahl wert={ansicht} setze={setAnsicht} text={false} hoehe={44} />}
+            {!mob && <SAnsichtWahl optionen={modus === "explore" ? S_EXPLORE : S_ANSICHTEN} wert={ansicht} setze={setAnsicht} text={false} hoehe={44} />}
           </div>
         ) : (
           <div style={{ ...leisteStil, display: "grid", gridTemplateColumns: `${sSp(3)} ${sSp(2)} ${sSp(2)} ${sSp(2)} minmax(0, 1fr)`, columnGap: 24 }}>
@@ -1071,7 +1200,7 @@ function SucheNeu() {
                 {filterIcon}
               </button>
             </div>
-            <div style={{ minWidth: 0, padding: "6px 6px 6px 0" }}><SAnsichtWahl wert={ansicht} setze={setAnsicht} /></div>
+            <div style={{ minWidth: 0, padding: "6px 6px 6px 0" }}><SAnsichtWahl optionen={modus === "explore" ? S_EXPLORE : S_ANSICHTEN} wert={ansicht} setze={setAnsicht} /></div>
           </div>
         )}
       </div>
@@ -1079,17 +1208,17 @@ function SucheNeu() {
       {/* Eine ruhige Zeile: Zahl, Themen und aktive Filter, Sortierung */}
       <div style={{ padding: "0 6vw", marginTop: mob ? 14 : 20, display: "flex", alignItems: "center", gap: mob ? 10 : 16, flexWrap: mob ? "wrap" : "nowrap", minHeight: 44 }}>
         {!mob && typWahl}
-        <span style={{ flex: "none", font: "500 17px " + SG, color: "var(--ink)", whiteSpace: "nowrap" }}><span style={{ display: "inline-block", minWidth: "2ch", textAlign: "right" }}>{n}</span> {treffer.length && treffer.every((o) => o.projekt) ? (treffer.length === 1 ? "Projekt" : "Projekte") : treffer.length === 1 ? "Objekt" : "Objekte"}</span>
+        <span style={{ flex: "none", font: "500 17px " + SG, color: "var(--ink)", whiteSpace: "nowrap" }}><span style={{ display: "inline-block", minWidth: "2ch", textAlign: "right" }}>{n}</span> {zl.length && zl.every((o) => o.projekt) ? (zl.length === 1 ? "Projekt" : "Projekte") : zl.length === 1 ? "Objekt" : "Objekte"}</span>
         {!mob && themen}
         {mob && <span style={{ flex: 1 }}></span>}
         <button type="button" onClick={teilen} aria-label="Suche teilen" title="Suche teilen" style={{ ...sChip(false, false, 40), flex: "none", width: 40, padding: 0, justifyContent: "center" }}><SIcon d={S_KETTE} /></button>
-        {sortWahl}
+        {modus === "suche" && sortWahl}
         {mob && <div style={{ flex: "none", width: "100vw", minWidth: 0, margin: "0 -6vw", padding: "0 6vw", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 8, overflow: "hidden" }}>{themen}</div>}
       </div>
       {hinweis && <div role="status" style={{ position: "fixed", left: 0, right: 0, margin: "0 auto", width: "max-content", maxWidth: "86vw", bottom: 28, zIndex: 130, padding: "14px 22px", borderRadius: 999, background: "var(--ink)", color: "var(--paper)", font: "500 15px " + SG, whiteSpace: "nowrap", animation: S_RUHIG ? "none" : `sAuf 220ms ${S_KURVE} both` }}>{hinweis}</div>}
 
       {/* Ansicht Karte: Kacheln links, Lagekarte rechts */}
-      {ansicht !== "liste" && (
+      {ansicht === "karte" && (
         <div style={{ padding: mob ? "24px 6vw 0" : "40px 6vw 0", display: "grid", gridTemplateColumns: mob ? "1fr" : `${sSp(7)} minmax(0, 1fr)`, gap: 24, alignItems: "start" }}>
           <div ref={liste} style={{ order: mob ? 2 : 1, display: "grid", gridTemplateColumns: mob ? "1fr" : "repeat(2, minmax(0, 1fr))", gap: mob ? 20 : 24 }}>
             {treffer.map((o, i) => (
@@ -1102,7 +1231,7 @@ function SucheNeu() {
             {treffer.length === 0 && leer}
           </div>
           <div style={{ order: mob ? 1 : 2, position: mob ? "relative" : "sticky", top: mob ? "auto" : oben + 12, height: mob ? "42svh" : `calc(100svh - ${NAVH + bandH + 36}px)`, minHeight: mob ? 280 : 420, borderRadius: 20, overflow: "hidden", isolation: "isolate", zIndex: 0, background: "var(--paper-2)", boxShadow: "inset 0 0 0 1px var(--hairline-dark)", transition: `top 380ms ${S_KURVE}` }}>
-            {kartenOk ? <SKarteWien liste={treffer} an={an} setAn={setAn} sichtbar={ansicht !== "liste"} /> : <window.KarteGesperrt />}
+            {kartenOk ? <SKarteWien liste={treffer} an={an} setAn={setAn} sichtbar={ansicht === "karte"} /> : <window.KarteGesperrt />}
           </div>
         </div>
       )}
@@ -1112,14 +1241,20 @@ function SucheNeu() {
           {treffer.length ? <SListe treffer={treffer} mob={mob} spalten={mob ? 1 : weite >= 1100 ? 3 : 2} miete={miete} /> : leer}
         </div>
       )}
-      <div style={{ padding: "48px 6vw 0" }}>
+      {/* Explore: die Galerie steht auch unter dem geoeffneten Feed, so bleibt beim Zurueckkehren die Stelle erhalten */}
+      {modus === "explore" && (
+        <div style={{ padding: mob ? "20px 0 0" : "40px 6vw 0" }}>
+          {pool.length ? <SGalerie pool={pool} mob={mob} spalten={mob || weite < 1100 ? 3 : 4} oeffne={oeffneFeed} /> : <div style={{ padding: mob ? "0 6vw" : 0 }}>{leer}</div>}
+        </div>
+      )}
+      {modus === "suche" && <div style={{ padding: "48px 6vw 0" }}>
         <a href={window.UNIO_SEARCH_URL} className="u-ziel" style={{ font: "500 15px " + SG, color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 4 }}>Alle Objekte in der UNIO App öffnen</a>
-      </div>
+      </div>}
 
-      {/* Handy: Liste oder Karte schwebend unten mittig */}
-      {mob && ansicht !== "feed" && <div style={{ position: "fixed", left: "50%", bottom: 18, transform: "translateX(-50%)", width: "max-content", zIndex: 90, padding: 4, borderRadius: 16, background: "var(--ink)", boxShadow: "0 10px 30px rgba(11,10,9,0.3)" }}><SAnsichtWahl wert={ansicht} setze={setAnsicht} dunkel hoehe={44} frei /></div>}
+      {/* Handy: zweite Ebene schwebend unten mittig (Liste oder Karte, Galerie oder Feed) */}
+      {mob && ansicht !== "feed" && <div style={{ position: "fixed", left: "50%", bottom: 18, transform: "translateX(-50%)", width: "max-content", zIndex: 90, padding: 4, borderRadius: 16, background: "var(--ink)", boxShadow: "0 10px 30px rgba(11,10,9,0.3)" }}><SAnsichtWahl optionen={modus === "explore" ? S_EXPLORE : S_ANSICHTEN} wert={ansicht} setze={setAnsicht} dunkel hoehe={44} frei /></div>}
 
-      {ansicht === "feed" && <SFeed pool={treffer.filter((o) => !o.einheit)} zu={() => setAnsicht(vorFeed.current)} oeffneFilter={() => setAlle(true)} zahlFilter={zahlFilter} />}
+      {ansicht === "feed" && <SFeed pool={pool} anfang={anfang} zu={() => setAnsicht("galerie")} oeffneFilter={() => setAlle(true)} zahlFilter={zahlFilter} />}
       {alle && <SAlleFilter f={f} setF={setF} zu={() => setAlle(false)} treffer={treffer.length} />}
     </section>
   );

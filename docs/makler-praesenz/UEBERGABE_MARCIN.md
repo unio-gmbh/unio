@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 04.12.2026, Version 32 (zusätzlich: Suche oder Explore auf der Immobilien-Seite, Startseite führt zur eigenen Suche) |
+| Stand dieses Dokuments | 04.12.2026, Version 33 (zusätzlich: Explore mit Galerie und Feed) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -183,6 +183,34 @@ Startseite:
 CIRCLE-Seite:
 - Links über sieben Spalten Überschrift, Absatz, Knöpfe und drei Aussagen als Zeile mit Haarlinien (kein Glas mehr).
 - Rechts über fünf Spalten eine Karte im Format 4:5, in der die Makler nacheinander als Film erscheinen (alle fünf Sekunden, weiche Überblendung), mit Name, Region und Zähler im Bild.
+
+### MP-42 Explore mit zwei Ansichten: Galerie (endlos) und Feed (Version 33)
+
+Status: Entwurf, Vorgabe Daniel vom 04.12.2026. Vorschau: `/immobilien3?ansicht=explore` (Galerie), `/immobilien3?ansicht=feed` (Feed). Variante 1 unverändert.
+
+Vorgabe: „Bei Explore hätte ich auch gerne zwei Ansichten, einmal eine Art Explore-Page wie bei Instagram, die infinit geht, und einmal den scrollbasierten Feed, zum Hin- und Herwechseln.“
+
+Vorbilder:
+
+| Vorbild | Was wir übernehmen | Quelle |
+|---|---|---|
+| Instagram Explore | Drei Spalten, hochformatige Kacheln (Instagram seit 2025 im Format 3:4), große Kacheln über zwei Reihen, endlos | [Instagram Search and Explore](https://about.instagram.com/features/search&explore/), [Kapwing zum neuen Raster](https://www.kapwing.com/resources/instagrams-new-grid-layout-size-and-dimensions-2025/) |
+| Pinterest | Endloses Raster, das Öffnen eines Bildes legt sich über das Raster, das Raster bleibt stehen und behält die Stelle | [Pinterest-Raster, Systementwurf](https://www.techinterview.org/post/3233475025/frontend-system-design-pinterest-grid/?format=md) |
+| Apple Fotos | Bild zuerst, in Ruhe kein Text, Tippen öffnet das Bild groß | |
+
+Wie Apple es lösen würde: Explore bekommt dieselbe zweite Ebene wie die Suche, an derselben Stelle (Schreibtisch letztes Segment der Leiste, Handy schwebend unten). Oben bleibt die Wahl Suche oder Explore, darunter zeigt der Umschalter immer die zwei Ansichten des gewählten Wegs. Kein zusätzliches Element.
+
+| Teil | Umsetzung in der Vorschau |
+|---|---|
+| Galerie | Jede Kachel ein Bild eines Objekts (4:5). Je Block zwei Reihen mit einer großen Kachel über beide Reihen, abwechselnd links und rechts. Schreibtisch vier Spalten auf dem Raster (24 Pixel Abstand), unter 1100 Pixel drei, Handy drei Spalten randlos mit 2 Pixel Abstand. Beim Überfahren Preis, Bezeichnung und Makler im Bild |
+| Reihenfolge und endlos | Lernlogik des Feeds: erst die Titelbilder in der Reihenfolge des Profils, dann die zweiten Bilder und so weiter. Nach allen Bildern (heute 154) eine beige Kachel "Alle 154 Bilder gesehen. Es geht weiter, neu gemischt nach dem, was dir gefällt.", dann die nächste Runde. So endet die Galerie nie, ohne Wiederholungen zu verstecken |
+| Tippen | Öffnet den Feed bei genau diesem Objekt und Bild, zählt als Interesse (+1). Zurück (Umschalter, Leiste am Handy oder Escape) an dieselbe Stelle der Galerie |
+| Feed | Unverändert, Kopf und Handy-Leiste zeigen jetzt Galerie, Feed (und Filter) |
+| Reiter Explore | Symbol jetzt ein Kompass (das Telefon mit Abspielzeichen steht für den Feed) |
+| Adresse | `?ansicht=explore` Galerie, `?ansicht=feed` Feed |
+| Fehlende Bilder | Zwei Bilder von Objekt 235 liefert die Plattform nicht mehr aus (404). Die Galerie lässt solche Bilder weg. Befund in UMSETZUNG_MARCIN.md, Abschnitt 11, Punkt 15 |
+
+Geprüft bei 390, 1040, 1440 und 2560 Pixel Breite: kein seitlicher Überlauf, keine Fehler in der Konsole, Nachladen über mehr als 300 Kacheln, Variante 1 unverändert.
 
 ### MP-41 Suche oder Explore, Startseite führt zur eigenen Suche (Version 32)
 
@@ -977,3 +1005,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 03.12.2026 | 30d | Startscreen auf `/3` wieder mit Wiener Hintergrund (Freigabe Daniel), jetzt ohne hellen Rand um die Personen: Personen ohne Sicherheitsrand ausgespart, an den Kanten anteilig nach der Farbe der Person. Ohne neue KI-Erzeugung. |
 | 03.12.2026 | 31 | Neue Datei [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md): alle Änderungen im aktuellen Stand zur Umsetzung, nach Seiten geordnet (Grundlagen, Daten, Startseite, Suche, Projektseite, Objektseite, CIRCLE-Seite, Partner-Übersicht, Bauträger und Story, Dateien, Live-Fehler, Offenes, Fragen). Verworfenes ist dort nicht mehr enthalten, die Geschichte bleibt hier. |
 | 04.12.2026 | 32 | Suche oder Explore (MP-41): Die Immobilien-Seite bietet zuerst die Wahl Suche (Liste, Karte) oder Explore (der bisherige Feed), Reiter über der Filterleiste. Liste und Karte am Schreibtisch in der Leiste, am Handy schwebend unten. Adresse `?ansicht=explore`. Startseite: "Immobilie finden" und "Alle Immobilien" führen zur eigenen Suche, Maxingstraße 72 zur Projektseite auf der Website. [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md) nachgezogen (3.6, 4.0). |
+| 04.12.2026 | 33 | Explore mit Galerie und Feed (MP-42): Galerie als endloses Bildermosaik wie die Explore-Seite von Instagram, Tippen öffnet den Feed beim Objekt. Umschalter Galerie, Feed an derselben Stelle wie Liste, Karte. Adresse `?ansicht=explore` Galerie, `?ansicht=feed` Feed. [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md) nachgezogen (4.0, 4.5a, Befund 15). |
