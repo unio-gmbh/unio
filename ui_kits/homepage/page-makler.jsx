@@ -1232,7 +1232,7 @@ function App() {
       <SiteNav active="makler.html" cta={{ label: "Bewerben", onClick: () => (location.hash = "bewerben") }} />
       {window.IST_V2 && !/[?&]hero=alt(&|$)/.test(location.search) ? <window.HeroMkV2 /> : <HeroMk />}
       {/* Variante 2 bis 4: Fuenf Hebel als Liste mit Bild (vorteile-neu.jsx), ?hebel=0 zeigt die fruehere Fassung */}
-      {window.IST_V2 && window.HebelListe ? <window.HebelListe heute={<FragenMk />} kapitel={<Kap nr="02" label="Vorteile" />} /> : <FragenMk />}
+      {window.IST_V2 && window.HebelListe ? <window.HebelListe heute={<FragenMk />} /> : <FragenMk />}
       <AntwortMk />
       {/* Entwurf (?reihe=1, nur Variante 2 bis 4): Reihe statt des System-Rasters. Die Karten zur Pipeline stehen dann dazwischen,
           damit nicht zwei festgehaltene Abschnitte aufeinander folgen */}

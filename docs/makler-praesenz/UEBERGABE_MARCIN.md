@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 29.12.2026, Version 37 (zusätzlich: "Fünf Hebel" auf der CIRCLE-Seite als Liste mit Bild, davor Netz im Bezug auf Daten, Reihe auf Unterseiten, Analyse vonder.ai) |
+| Stand dieses Dokuments | 29.12.2026, Version 38 (zusätzlich: Liste mit Bild ruhiger und mit mehr Weißraum, davor "Fünf Hebel" auf der CIRCLE-Seite als Liste mit Bild, Netz im Bezug auf Daten, Reihe auf Unterseiten, Analyse vonder.ai) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -184,23 +184,39 @@ CIRCLE-Seite:
 - Links über sieben Spalten Überschrift, Absatz, Knöpfe und drei Aussagen als Zeile mit Haarlinien (kein Glas mehr).
 - Rechts über fünf Spalten eine Karte im Format 4:5, in der die Makler nacheinander als Film erscheinen (alle fünf Sekunden, weiche Überblendung), mit Name, Region und Zähler im Bild.
 
-### MP-46 "Fünf Hebel" als Liste mit Bild (Version 37)
+### MP-46 "Fünf Hebel" als Liste mit Bild (Version 38)
 
-Status: in der Vorschau eingebaut (Variante 2 bis 4), Freigabe durch Daniel offen. Auftrag Daniel vom 29.12.2026: Der Abschnitt "Fünf Hebel, die dich skalieren lassen." auf der CIRCLE-Seite bekommt die Fassung mit der Liste aus MP-44.
+Status: in der Vorschau eingebaut (Variante 2 bis 4), Freigabe durch Daniel offen. Auftrag Daniel vom 29.12.2026: Der Abschnitt "Fünf Hebel, die dich skalieren lassen." auf der CIRCLE-Seite bekommt die Fassung mit der Liste aus MP-44. Zweite Runde am selben Tag: mehr Weißraum, eleganter und hochwertiger, näher am Original. Die Fassung aus Version 37 ist damit ersetzt.
 
-Vorschau: `/makler3#hebel`. Vergleich mit Umschalter: `/makler3?hebel=1#hebel` (Liste) und `/makler3?hebel=0#hebel` (bisherige Fassung). Variante 1 ist unverändert.
+Vorschau: `/makler3#hebel`. Vergleich mit Umschalter: `/makler3?hebel=1#hebel` (Liste) und `/makler3?hebel=0#hebel` (bisherige Fassung). Dieselbe Gestaltung gilt für die Liste auf der Startseite (`/3?vorteile=a#produkte`). Variante 1 ist unverändert.
 
-| Hebel | Szene im Bild | Werte (unverändert aus der bisherigen Fassung) | Link |
+Maße, nach Daniels Bildschirmfoto des Originals (bei 1440 Pixel Fensterbreite):
+
+| Teil | Version 37 | Jetzt |
+|---|---|---|
+| Aufteilung | 5 zu 7 Spalten | zwei gleiche Hälften, Abstand 24 |
+| Überschrift | 43 Pixel, zwei Zeilen, dazu ein Satz | eine kleine Zeile in Versalien, 12 Pixel, Outfit 500, Laufweite 0.07em (bleibt im Quelltext eine `h2`) |
+| Titel der Punkte | 30 Pixel, Schnitt 500, Zeile 56 hoch | `clamp(20px, 1.7vw, 33px)`, Schnitt 400, Zeile 41 hoch, geschlossen in 48 % Schwarz |
+| Offener Text | Beschriftung, Text, Link, dazu Werte im Bild | nur Text (Breite 22.5vw, höchstens 440) und Link mit Plus |
+| Linie | nur neben der Liste, orange | über die ganze Höhe, 1 Pixel, der offene Punkt füllt sie in Schwarz |
+| Vorschaubilder | 58 breit | 44 mal 56, Rundung 5, Abstand 7, geschlossen 24 % Deckkraft und ohne Farbe |
+| Bild | 80 % der Fensterhöhe | `clamp(600px, 77svh, 900px)`, Rundung 18 |
+| Abstand oben und unten | 120 und 140 | 168 und 180 (Handy 110 und 120) |
+| Anhalten | Glasknopf im Bild | kleines Zeichen unten rechts neben der Liste, Trefferfläche 44 |
+
+Regel für die Bilder: genau ein Element im Bild, nie zwei.
+
+| Hebel | Szene im Bild | Werte | Link |
 |---|---|---|---|
-| Ownership statt Abhängigkeit | Orange Fläche steht bei 85 % der Höhe und füllt sich nach 3 Sekunden ganz, die Zahl zählt mit | 85 % bis, 100 % ab 150.000 Euro im Jahr | Rechner |
-| Infrastruktur & Technologie | Film mit Glasfeld: Lead-Management, Smart Matching, Exposés, Closing | 8+ Tech-Module, ~80 % weniger Admin | Objektanlage |
-| Unternehmertum mit Community | Film mit den Gesichtern aus dem CIRCLE | 25 % von UNIOs Anteil an geworbenen Deals, 49 % der Anteile für Top-Performer | Alle Partner |
-| Pipeline statt Zufall | Stapel mit vier Projekten (Das Albrecht, ObenZwei, Das Beheim, Albrechts Townhouses), das vorderste geht nach links hinaus | Exklusiv, kuratierter Dealflow aus dem UNIO Akquise-Team | Bewerben |
-| Deine authentische Marke | Website von Marcus Anthofer-Weiss, davor der eigene Film | Content und Website | Abschnitt Marke |
+| Ownership statt Abhängigkeit | Beige Fläche, der offene Ring aus dem UNIO Zeichen steht bei 85 % und schließt sich dann, die Zahl zählt mit | 85 % bis, 100 % ab 150.000 Euro im Jahr | Rechner |
+| Infrastruktur & Technologie | Ruhiges Interieur (`assets/img/int-bath.jpg`) mit Glasfeld: Leads, Matching, Exposés, Closing | 8+ Module und ~80 % weniger Admin stehen im Text | Objektanlage |
+| Unternehmertum mit Community | Film mit den Gesichtern aus dem CIRCLE, eine Glasleiste mit zwei wechselnden Aussagen | 25 % von UNIOs Anteil an geworbenen Deals, 49 % der Anteile für Top-Performer | Alle Partner |
+| Pipeline statt Zufall | Vier Projekte bildfüllend, alle 2,5 Sekunden überblendet, Glasleiste mit Name und Bezirk | Exklusiver Dealflow aus der UNIO Akquise | Bewerben |
+| Deine authentische Marke | Website von Marcus Anthofer-Weiss, an derselben Stelle danach der eigene Film | Content und Website | Abschnitt Marke |
 
-Technik: `HebelListe`, `V_HEBEL`, `VWerte`, `VAnteil`, `VStapel`, `VMarke` in `vorteile-neu.jsx`. `VorteileListe` nimmt jetzt eigene Gruppen, Überschrift und Rahmen entgegen, bei nur einer Gruppe entfallen die Reiter. Wechsel nach 7,5 Sekunden, hält beim Zeigen an und stoppt nach einem Klick. Bei reduzierter Bewegung wechselt nichts von selbst, die Anteil-Szene zeigt 100 %. Der Abschnitt Marke hat in Variante 2 bis 4 die Sprungmarke `#marke`.
+Technik: `VorteileListe`, `HebelListe`, `V_HEBEL`, `VAnteil`, `VPille`, `VProjekte`, `VBeteiligt`, `VMarke`, `useTakt` in `vorteile-neu.jsx`. Entfallen sind `VWerte` und `VStapel`. Bei nur einer Gruppe entfallen die Reiter. Wechsel nach 7,5 Sekunden, hält beim Zeigen mit der Maus an und stoppt nach einem Klick. Das Textfeld hat eine feste Höhe, deshalb bleibt der Abschnitt beim Wechsel gleich hoch. Bei reduzierter Bewegung wechselt nichts von selbst, die Anteil-Szene zeigt 100 %. Der Abschnitt Marke hat in Variante 2 bis 4 die Sprungmarke `#marke`.
 
-Texte: Titel auf eine Zeile und Texte auf ein bis zwei Sätze gekürzt. Weggefallen ist im Text der Zusatz, dass die 25 % dauerhaft gelten, solange der empfohlene Partner Teil der Community bleibt. Die Bedingung gehört in die Fragen oder in die Vertragsunterlagen.
+Texte: Titel auf eine Zeile und Texte auf ein bis zwei Sätze gekürzt. Weggefallen ist im Text der Zusatz, dass die 25 % dauerhaft gelten, solange der empfohlene Partner Teil der Community bleibt. Die Bedingung gehört in die Fragen oder in die Vertragsunterlagen. In der Liste auf der Startseite entfallen die Produktnamen über den Texten.
 
 Im Betrieb: Die vier Projekte durch aktuelle Objekte aus der Schnittstelle ersetzen.
 
@@ -1086,3 +1102,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 29.12.2026 | 35 | Entwürfe für die Produktvorteile auf der Startseite nach vonder.ai (MP-44): Liste, Reihe, Netz, Fragen und alle drei zusammen, nur über `?vorteile=` sichtbar. Zur Abstimmung, noch nicht umsetzen. |
 | 29.12.2026 | 36 | Netz neu gebaut und vor die Zahlen gesetzt, dichte Fassung bei NOVA. Reihe als Entwurf auf CIRCLE- und Bauträger-Seite (`?reihe=1`). Analyse von vonder.ai in `ANALYSE_VONDER.md` (MP-45). Zur Abstimmung, noch nicht umsetzen. |
 | 29.12.2026 | 37 | "Fünf Hebel" auf der CIRCLE-Seite als Liste mit fünf eigenen Szenen (MP-46), `?hebel=0` zeigt die bisherige Fassung. |
+| 29.12.2026 | 38 | Liste mit Bild überarbeitet: mehr Weißraum, kleine Überschrift, leichtere Titel, ein Element je Bild (MP-46). Gilt für "Fünf Hebel" und den Entwurf A der Startseite. |
