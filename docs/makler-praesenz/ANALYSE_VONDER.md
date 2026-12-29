@@ -28,7 +28,7 @@ Für UNIO heißt das vor allem Regel 1 und 5: "Weniger Aufwand. Mehr Zuhause.", 
 | Nr. | Abschnitt bei Vonder | Was passiert | Übertragung auf UNIO | Wert, Aufwand |
 |---|---|---|---|---|
 | 1 | Einstiegssatz "made for your prescription, without compromising on style or privacy" | Einzelne Wörter im Satz sind unterstrichen und öffnen beim Zeigen ein Bild | Story, Abschnitt "Einzeln lindert man Symptome": Die Wörter Vertrieb, Marketing und Technologie öffnen je ein Bild | mittel, klein |
-| 2 | "Watch the film (03:07)" | Kleines, laufendes Vorschaubild mit Laufzeit, öffnet den Film groß | Startseite und Story: Der Film "Hinter UNIO" liegt schon im Projekt und braucht nur diesen Einstieg | hoch, klein |
+| 2 | "Watch the film (03:07)" | Kleines, laufendes Vorschaubild mit Laufzeit, öffnet den Film groß | Startseite und Story: Der Film "Hinter UNIO" liegt schon im Projekt (`assets/video/hinter-unio.mp4`, 58 MB). Er muss vorher verkleinert und von Daniel freigegeben werden | hoch, klein |
 | 3 | "A day with VONDER" | Zifferblatt mit zwölf Stunden, ein Punkt wandert, sieben Szenen mit Frage und Antwort | CIRCLE-Seite: "Ein Tag mit UNIO", vom ersten Anruf bis zum Kaufanbot. Entwurf D zeigt die Bewegung schon | hoch, mittel |
 | 4 | "Style leads. Function completes it." | Brille in der Mitte, Farbfelder für Rahmen und Gläser, das Bild wechselt sofort | Projektseite: Stockwerk und Einheit wählen, Haus und Grundriss wechseln mit | hoch, groß |
 | 5 | "Timeless Design", Produktkarten | Beim Zeigen wechselt das Bild, darunter erscheinen nacheinander die Farbvarianten | Objektkarten in der Suche: zweites Bild und eine kleine Leiste mit weiteren Räumen. Bis zu fünf Bilder je Objekt sind vorhanden | hoch, klein |
@@ -67,7 +67,7 @@ Regel: höchstens eine Reihe je Seite, und nie direkt nach einem anderen festgeh
 | Story | Wir kannten dieselben Probleme von fünf verschiedenen Seiten. | Der Abschnitt läuft heute schon quer, aber nur mit Text und großen Ziffern. Jede der fünf Seiten bekommt ein Bild oder eine kleine Szene | bestehender Abschnitt | Vorschlag |
 | Immobilien, Kontakt | keine Reihe | Wer sucht oder schreiben will, soll sofort anfangen können | | bewusst nicht |
 
-## Das Netz: was am Original nachgemessen wurde
+## Das Netz: Vergleich mit dem Bildschirmfoto des Originals
 
 | Merkmal | Original | Erste Fassung | Jetzt |
 |---|---|---|---|
