@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 29.12.2026, Version 36 (zusätzlich: Netz neu im Bezug auf Daten, Reihe auf CIRCLE- und Bauträger-Seite, Analyse vonder.ai, alles zur Abstimmung) |
+| Stand dieses Dokuments | 29.12.2026, Version 37 (zusätzlich: "Fünf Hebel" auf der CIRCLE-Seite als Liste mit Bild, davor Netz im Bezug auf Daten, Reihe auf Unterseiten, Analyse vonder.ai) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -183,6 +183,26 @@ Startseite:
 CIRCLE-Seite:
 - Links über sieben Spalten Überschrift, Absatz, Knöpfe und drei Aussagen als Zeile mit Haarlinien (kein Glas mehr).
 - Rechts über fünf Spalten eine Karte im Format 4:5, in der die Makler nacheinander als Film erscheinen (alle fünf Sekunden, weiche Überblendung), mit Name, Region und Zähler im Bild.
+
+### MP-46 "Fünf Hebel" als Liste mit Bild (Version 37)
+
+Status: in der Vorschau eingebaut (Variante 2 bis 4), Freigabe durch Daniel offen. Auftrag Daniel vom 29.12.2026: Der Abschnitt "Fünf Hebel, die dich skalieren lassen." auf der CIRCLE-Seite bekommt die Fassung mit der Liste aus MP-44.
+
+Vorschau: `/makler3#hebel`. Vergleich mit Umschalter: `/makler3?hebel=1#hebel` (Liste) und `/makler3?hebel=0#hebel` (bisherige Fassung). Variante 1 ist unverändert.
+
+| Hebel | Szene im Bild | Werte (unverändert aus der bisherigen Fassung) | Link |
+|---|---|---|---|
+| Ownership statt Abhängigkeit | Orange Fläche steht bei 85 % der Höhe und füllt sich nach 3 Sekunden ganz, die Zahl zählt mit | 85 % bis, 100 % ab 150.000 Euro im Jahr | Rechner |
+| Infrastruktur & Technologie | Film mit Glasfeld: Lead-Management, Smart Matching, Exposés, Closing | 8+ Tech-Module, ~80 % weniger Admin | Objektanlage |
+| Unternehmertum mit Community | Film mit den Gesichtern aus dem CIRCLE | 25 % von UNIOs Anteil an geworbenen Deals, 49 % der Anteile für Top-Performer | Alle Partner |
+| Pipeline statt Zufall | Stapel mit vier Projekten (Das Albrecht, ObenZwei, Das Beheim, Albrechts Townhouses), das vorderste geht nach links hinaus | Exklusiv, kuratierter Dealflow aus dem UNIO Akquise-Team | Bewerben |
+| Deine authentische Marke | Website von Marcus Anthofer-Weiss, davor der eigene Film | Content und Website | Abschnitt Marke |
+
+Technik: `HebelListe`, `V_HEBEL`, `VWerte`, `VAnteil`, `VStapel`, `VMarke` in `vorteile-neu.jsx`. `VorteileListe` nimmt jetzt eigene Gruppen, Überschrift und Rahmen entgegen, bei nur einer Gruppe entfallen die Reiter. Wechsel nach 7,5 Sekunden, hält beim Zeigen an und stoppt nach einem Klick. Bei reduzierter Bewegung wechselt nichts von selbst, die Anteil-Szene zeigt 100 %. Der Abschnitt Marke hat in Variante 2 bis 4 die Sprungmarke `#marke`.
+
+Texte: Titel auf eine Zeile und Texte auf ein bis zwei Sätze gekürzt. Weggefallen ist im Text der Zusatz, dass die 25 % dauerhaft gelten, solange der empfohlene Partner Teil der Community bleibt. Die Bedingung gehört in die Fragen oder in die Vertragsunterlagen.
+
+Im Betrieb: Die vier Projekte durch aktuelle Objekte aus der Schnittstelle ersetzen.
 
 ### MP-45 Netz im Bezug auf Daten, Reihe auf Unterseiten (Version 36)
 
@@ -1065,3 +1085,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 04.12.2026 | 34 | Galerie näher an Instagram (MP-43): fast ohne Abstand, unregelmäßig mit hohen und großen Kacheln, dicht gepackt, Handy immer drei Spalten, Bildfolge in hohen Kacheln, Symbole, Werte beim Überfahren in der Mitte. Feed Version 2 mit Beiträgen zur Abstimmung (`?feed=2`). [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md) nachgezogen (4.5a, 4.5b). |
 | 29.12.2026 | 35 | Entwürfe für die Produktvorteile auf der Startseite nach vonder.ai (MP-44): Liste, Reihe, Netz, Fragen und alle drei zusammen, nur über `?vorteile=` sichtbar. Zur Abstimmung, noch nicht umsetzen. |
 | 29.12.2026 | 36 | Netz neu gebaut und vor die Zahlen gesetzt, dichte Fassung bei NOVA. Reihe als Entwurf auf CIRCLE- und Bauträger-Seite (`?reihe=1`). Analyse von vonder.ai in `ANALYSE_VONDER.md` (MP-45). Zur Abstimmung, noch nicht umsetzen. |
+| 29.12.2026 | 37 | "Fünf Hebel" auf der CIRCLE-Seite als Liste mit fünf eigenen Szenen (MP-46), `?hebel=0` zeigt die bisherige Fassung. |

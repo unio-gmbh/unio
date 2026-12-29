@@ -485,6 +485,7 @@ Personen mit Porträt und Film: Marcus Anthofer-Weiss, Lara Jonas, Wenzel Wächt
 | Weitere Startscreens | `/3?hero=a`, `d`, `e`, `f` und `alt` sind nur zum Vergleich da. Ebenso der Eckhaus-Film (`?hero=eckhaus`) |
 | Animationen | Bestandsaufnahme und Vorschläge (MP-21), Auswahl offen |
 | Produktvorteile auf der Startseite | Vier Entwürfe nach vonder.ai unter `/3?vorteile=a`, `b`, `c`, `d` und zusammen unter `s` (MP-44). Auswahl durch Daniel offen, bis dahin gelten die heutigen Produktkacheln |
+| "Fünf Hebel" auf der CIRCLE-Seite | In Variante 2 bis 4 als Liste mit Bild eingebaut (`/makler3#hebel`, MP-46). Freigabe durch Daniel offen |
 | Reihe auf CIRCLE- und Bauträger-Seite | Entwürfe unter `/makler3?reihe=1` und `/bautraeger3?reihe=1` (MP-45), weitere Vorschläge in `ANALYSE_VONDER.md`. Auswahl durch Daniel offen |
 | Große Bildschirme | Umgesetzt ist der Weg von Apple (1.2). Ob die Seite stattdessen mitwachsen soll wie die Awwwards-Vorbilder, ist offen |
 | Filme in höherer Auflösung | Die Straßenfilme liegen in 1280 mal 720 Pixel vor und wirken ab 2560 Pixel weich, ebenso das Gruppenbild der Story (1853 Pixel breit) |

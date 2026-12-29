@@ -1062,7 +1062,7 @@ function MarkeAssetMk() {
   const dur = 58;
   const stats = [["116.525", "Aufrufe · 1 Reel · 16 Sek."], ["4.391", "Follower organisch"], ["541", "Saves = warme Leads"], ["173", "Profil-Klicks aus 1 Reel"]];
   return (
-    <section data-screen-label="Marke" className="u-grain" style={{ position: "relative", zIndex: 7, background: "var(--paper-2)", padding: mob ? "100px 6vw" : "175px 7vw", borderRadius: "28px 28px 0 0", marginTop: -28, boxShadow: "0 -20px 44px -26px rgba(11,10,9,0.3)" }}>
+    <section id={window.IST_V2 ? "marke" : undefined} data-screen-label="Marke" className="u-grain" style={{ position: "relative", zIndex: 7, background: "var(--paper-2)", padding: mob ? "100px 6vw" : "175px 7vw", borderRadius: "28px 28px 0 0", marginTop: -28, boxShadow: "0 -20px 44px -26px rgba(11,10,9,0.3)" }}>
       <div style={{ display: "grid", gridTemplateColumns: mob ? "1fr" : "minmax(0, 0.9fr) minmax(0, 1.1fr)", gap: mob ? 32 : 56, alignItems: "center" }}>
         <div>
           <span className="u-label" style={{ color: "var(--signal-deep)" }}>Personal Brand in Aktion</span>
@@ -1231,7 +1231,8 @@ function App() {
     <div style={{ fontFamily: "var(--font-display)" }}>
       <SiteNav active="makler.html" cta={{ label: "Bewerben", onClick: () => (location.hash = "bewerben") }} />
       {window.IST_V2 && !/[?&]hero=alt(&|$)/.test(location.search) ? <window.HeroMkV2 /> : <HeroMk />}
-      <FragenMk />
+      {/* Variante 2 bis 4: Fuenf Hebel als Liste mit Bild (vorteile-neu.jsx), ?hebel=0 zeigt die fruehere Fassung */}
+      {window.IST_V2 && window.HebelListe ? <window.HebelListe heute={<FragenMk />} kapitel={<Kap nr="02" label="Vorteile" />} /> : <FragenMk />}
       <AntwortMk />
       {/* Entwurf (?reihe=1, nur Variante 2 bis 4): Reihe statt des System-Rasters. Die Karten zur Pipeline stehen dann dazwischen,
           damit nicht zwei festgehaltene Abschnitte aufeinander folgen */}

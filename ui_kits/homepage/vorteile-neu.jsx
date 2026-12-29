@@ -14,6 +14,7 @@
      D  VorteileFragen  "A day with VONDER": ein Kreis, ein wandernder Punkt, Frage und Antwort ueber einem Bild.
      s  Netz, Liste und Reihe zusammen, so wie sie auf der Startseite stehen koennten (Reihe statt des System-Rasters).
 
+   CIRCLE-Seite: HebelListe zeigt "Fuenf Hebel, die dich skalieren lassen." als Liste mit eigenen Szenen (V_HEBEL).
    Unterseiten: ReiheProbe zeigt die Reihe mit eigenen Karten auf der CIRCLE- und der Bautraeger-Seite (?reihe=1).
    Auswertung der ganzen Vorlage: docs/makler-praesenz/ANALYSE_VONDER.md
 
@@ -68,15 +69,15 @@ function VBild({ name, film, pos, alt = "", an = true, stil }) {
   const ref = React.useRef(null);
   const [da, setDa] = React.useState(false);
   const [war, setWar] = React.useState(false);
-  const laeuft = film && an && !V_RUHIG;
+  const laeuft = film && an && !V_RUHIG, datei = /\//.test(name) ? name : V_PFAD + name;
   React.useEffect(() => { if (laeuft) setWar(true); }, [laeuft]);
   React.useEffect(() => { const v = ref.current; if (!v) return; if (laeuft) { const q = v.play(); if (q && q.catch) q.catch(() => {}); } else v.pause(); }, [laeuft, war]);
   /* zwei Pixel groesser als der Rahmen: manche Filme haben am Rand eine dunkle Zeile */
   const voll = { position: "absolute", left: -2, top: -2, width: "calc(100% + 4px)", height: "calc(100% + 4px)", maxWidth: "none", objectFit: "cover", objectPosition: pos || "center" };
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: "var(--paper-2)", ...stil }}>
-      <img src={vEd(V_PFAD + name + ".jpg")} alt={alt} loading="lazy" decoding="async" style={voll} />
-      {film && war && <video ref={ref} src={vEd(V_PFAD + name + ".mp4")} muted loop playsInline preload="auto" aria-hidden="true" onPlaying={() => setDa(true)} style={{ ...voll, opacity: da ? 1 : 0, transition: "opacity 300ms ease" }} />}
+      <img src={vEd(datei + ".jpg")} alt={alt} loading="lazy" decoding="async" style={voll} />
+      {film && war && <video ref={ref} src={vEd(datei + ".mp4")} muted loop playsInline preload="auto" aria-hidden="true" onPlaying={() => setDa(true)} style={{ ...voll, opacity: da ? 1 : 0, transition: "opacity 300ms ease" }} />}
     </div>
   );
 }
@@ -122,25 +123,25 @@ function VSchilder({ liste, an, klein }) {
   );
 }
 /* Die Gesichter aus dem CIRCLE Film, der Name in einer Glasleiste. Laeuft nur, wenn die Szene gebraucht wird */
-function VGesichterFilm({ klein }) {
+function VGesichterFilm({ klein, ohneName }) {
   const { leute, i, vid } = window.useCircleSchnitt();
   const m = leute[i] || leute[0], voll = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 18%" };
   return (
     <React.Fragment>
       <video ref={vid} src={vEd(V_CIRCLE + ".mp4")} poster={vEd(V_CIRCLE + ".jpg")} muted loop playsInline preload="auto" aria-hidden="true" style={voll} />
-      <div className="v-glas" style={{ position: "absolute", left: "50%", bottom: klein ? 18 : "9%", translate: "-50% 0", display: "inline-flex", alignItems: "baseline", gap: 10, padding: klein ? "11px 20px" : "17px 30px", borderRadius: 999, background: "rgba(27,26,22,0.34)", whiteSpace: "nowrap" }}>
+      {!ohneName && <div className="v-glas" style={{ position: "absolute", left: "50%", bottom: klein ? 18 : "9%", translate: "-50% 0", display: "inline-flex", alignItems: "baseline", gap: 10, padding: klein ? "11px 20px" : "17px 30px", borderRadius: 999, background: "rgba(27,26,22,0.34)", whiteSpace: "nowrap" }}>
         <span style={{ font: `500 ${klein ? 15 : 19}px ` + VG, letterSpacing: "-0.01em" }}>{m.name}</span>
         {m.region && <span style={{ font: `400 ${klein ? 13 : 15}px ` + VG, color: "rgba(247,245,241,0.75)" }}>{m.region}</span>}
-      </div>
+      </div>}
     </React.Fragment>
   );
 }
 const V_CIRCLE = "../../assets/team/editorial/circle-schnitt";
-function VGesichter({ an, klein }) {
+function VGesichter({ an, klein, ohneName }) {
   return (
     <div style={{ position: "absolute", inset: 0, background: "var(--paper-2)" }}>
       <img src={vEd(V_CIRCLE + ".jpg")} alt="Porträts der Menschen im CIRCLE" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 18%" }} />
-      {an && !V_RUHIG && <VGesichterFilm klein={klein} />}
+      {an && !V_RUHIG && <VGesichterFilm klein={klein} ohneName={ohneName} />}
     </div>
   );
 }
@@ -181,7 +182,9 @@ function useSicht(schwelle) {
   React.useEffect(() => { if (!ref.current || !window.IntersectionObserver) { setS(true); return; } const io = new IntersectionObserver(([e]) => setS(e.isIntersecting), { threshold: schwelle }); io.observe(ref.current); return () => io.disconnect(); }, []);
   return [ref, s];
 }
-function VorteileListe({ id = "produkte" }) {
+/* gruppen: Reiter mit ihren Punkten (bei einer Gruppe ohne Reiter). zeilen, unter: Ueberschrift und Satz darunter.
+   rahmen, davor, spur: Angaben fuer den Abschnitt, in dem die Liste steht (CIRCLE-Seite) */
+function VorteileListe({ id = "produkte", gruppen = V_A, zeilen, unter, rahmen, davor, spur, name = "Produkte" }) {
   const mob = useEng(960);
   const [g, setG] = React.useState(0);
   const [i, setI] = React.useState(0);
@@ -189,19 +192,22 @@ function VorteileListe({ id = "produkte" }) {
   const [laeuft, setLaeuft] = React.useState(!V_RUHIG);
   const [halt, setHalt] = React.useState(false);
   const [buehne, sicht] = useSicht(0.35);
-  const liste = V_A[g][2];
+  const liste = gruppen[g][2];
   const zeige = (gg, ii) => { if (gg === g && ii === i) return; setVor([g, i]); setG(gg); setI(ii); };
   const lagen = [vor, [g, i]].filter(Boolean).filter((x, k, a) => k === a.length - 1 || x[0] !== g || x[1] !== i);
   const zeilenH = mob ? 156 : 158;
-  const titel = <span>Raum. Technologie.<br />Mensch<span style={{ color: "var(--signal)" }}>.</span></span>;
+  const viele = liste.length > 4;
+  const titel = zeilen ? <span>{zeilen[0]}<br />{zeilen[1]}</span> : <span>Raum. Technologie.<br />Mensch<span style={{ color: "var(--signal)" }}>.</span></span>;
   const kopf = { margin: 0, fontFamily: VG, fontWeight: 500, fontSize: mob ? "clamp(34px, 9.4vw, 44px)" : "clamp(30px, 3vw, 56px)", lineHeight: 1.03, letterSpacing: "-0.035em", color: "var(--ink)", whiteSpace: "nowrap" };
   return (
-    <section id={id} data-screen-label="Produkte" style={{ background: "var(--paper)", padding: mob ? "100px 6vw 110px" : "120px 6vw 140px" }}>
-      {mob && <h2 style={{ ...kopf, marginBottom: 28 }}>{titel}</h2>}
+    <section id={id} data-track={spur} data-screen-label={name} className={rahmen ? "u-grain" : undefined} style={{ background: "var(--paper)", padding: mob ? "100px 6vw 110px" : "120px 6vw 140px", ...rahmen }}>
+      {davor}
+      {mob && <h2 style={{ ...kopf, marginBottom: unter ? 14 : 28 }}>{titel}</h2>}
+      {mob && unter && <p style={{ margin: "0 0 28px", font: "400 16px/1.5 " + VG, color: "var(--text-muted)", textWrap: "pretty" }}>{unter}</p>}
       <div style={{ display: "grid", gridTemplateColumns: mob ? "1fr" : `${vSp(5)} minmax(0, 1fr)`, gap: mob ? 16 : 24, alignItems: "stretch" }}>
         {/* Buehne: das Bild zum gewaehlten Vorteil zieht sich von unten auf */}
         <div ref={buehne} style={{ order: mob ? 1 : 2, position: "relative", height: mob ? "clamp(280px, 38svh, 460px)" : "clamp(640px, 80svh, 860px)", borderRadius: mob ? 18 : 22, overflow: "hidden", isolation: "isolate", background: "var(--paper-2)" }}>
-          {lagen.map(([lg, li]) => { const v = V_A[lg][2][li]; const oben = lg === g && li === i; const an = oben && sicht; const neu = oben && vor && !V_RUHIG; return (
+          {lagen.map(([lg, li]) => { const v = gruppen[lg][2][li]; const oben = lg === g && li === i; const an = oben && sicht; const neu = oben && vor && !V_RUHIG; return (
             <div key={lg + "-" + li} aria-hidden={!oben} style={{ position: "absolute", inset: 0, zIndex: oben ? 2 : 1, overflow: "hidden", animation: neu ? `vAuf 900ms ${V_KURVE} both` : "none" }} onAnimationEnd={(e) => { if (e.target === e.currentTarget) setVor(null); }}>
               <div style={{ position: "absolute", inset: 0, animation: neu ? `vHoch 1100ms ${V_KURVE} both` : "none" }}>{v.bild(an, mob)}</div>
               {v.glas && v.glas(an, mob)}
@@ -214,20 +220,20 @@ function VorteileListe({ id = "produkte" }) {
           )}
         </div>
         <div style={{ order: mob ? 2 : 1, position: "relative", display: "flex", flexDirection: "column", justifyContent: "space-between", minWidth: 0 }}>
-          {!mob && <h2 style={kopf}>{titel}</h2>}
+          {!mob && <div><h2 style={kopf}>{titel}</h2>{unter && <p style={{ margin: "18px 0 0", maxWidth: "min(330px, calc(100% - 90px))", font: "400 16px/1.5 " + VG, color: "var(--text-muted)", textWrap: "pretty" }}>{unter}</p>}</div>}
           {/* Vorschaubilder: das aktive in Farbe, die anderen blass */}
           {!mob && (
             <div aria-hidden="true" style={{ position: "absolute", right: 0, top: 0, display: "grid", gap: 8 }}>
-              {liste.map((v, k) => <button key={g + "-" + k} type="button" tabIndex={-1} onClick={() => { setLaeuft(false); zeige(g, k); }} style={{ display: "block", width: 58, height: 74, padding: 0, border: 0, borderRadius: 10, overflow: "hidden", cursor: "pointer", background: "var(--paper-3)" }}><img src={vEd(v.klein)} alt="" loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", opacity: k === i ? 1 : 0.28, filter: k === i ? "none" : "grayscale(1)", transition: "opacity 600ms ease, filter 600ms ease" }} /></button>)}
+              {liste.map((v, k) => <button key={g + "-" + k} type="button" tabIndex={-1} onClick={() => { setLaeuft(false); zeige(g, k); }} style={{ display: "block", width: 58, height: viele ? "clamp(40px, 5.2svh, 58px)" : 74, padding: 0, border: 0, borderRadius: 10, overflow: "hidden", cursor: "pointer", background: "var(--paper-3)" }}><img src={vEd(v.klein)} alt="" loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: v.kleinPos, opacity: k === i ? 1 : 0.28, filter: k === i ? "none" : "grayscale(1)", transition: "opacity 600ms ease, filter 600ms ease" }} /></button>)}
             </div>
           )}
           <div onMouseEnter={() => setHalt(true)} onMouseLeave={() => setHalt(false)}>
-            <div role="tablist" aria-label="Vorteile nach Zielgruppe" style={{ display: "flex", gap: mob ? 22 : 28, marginBottom: mob ? 14 : 22 }}>
-              {V_A.map(([k, t], gi) => { const an = g === gi; return (
+            {gruppen.length > 1 && <div role="tablist" aria-label="Vorteile nach Zielgruppe" style={{ display: "flex", gap: mob ? 22 : 28, marginBottom: mob ? 14 : 22 }}>
+              {gruppen.map(([k, t], gi) => { const an = g === gi; return (
                 <button key={k} type="button" role="tab" aria-selected={an} className="v-knopf" onClick={() => zeige(gi, 0)} style={{ position: "relative", height: 44, padding: 0, border: 0, background: "none", cursor: "pointer", font: `500 ${mob ? 15.5 : 16.5}px ` + VG, whiteSpace: "nowrap", color: an ? "var(--ink)" : "var(--text-muted)", transition: "color var(--dur-fast) var(--ease-unio)" }}>
                   {t}<span aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: 4, height: 2, borderRadius: 2, background: "var(--ink)", transformOrigin: an ? "left" : "right", transform: an ? "scaleX(1)" : "scaleX(0)", transition: V_RUHIG ? "none" : `transform 450ms ${V_KURVE}` }}></span>
                 </button>); })}
-            </div>
+            </div>}
             {/* Liste an der senkrechten Linie. Beim offenen Punkt fuellt sie sich, dann kommt der naechste */}
             <div style={{ position: "relative", paddingLeft: mob ? 20 : 26 }}>
               <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 1, background: "var(--hairline-dark)" }}></span>
@@ -238,7 +244,7 @@ function VorteileListe({ id = "produkte" }) {
                   <h3 style={{ margin: 0 }}>
                     <button type="button" className="v-zeile" aria-expanded={an} aria-controls={id + "-" + g + "-" + k} onClick={() => { setLaeuft(false); zeige(g, k); }}
                       style={{ display: "block", width: "100%", padding: mob ? "9px 0" : "10px 0", border: 0, background: "none", cursor: "pointer", textAlign: "left" }}>
-                      <span className="v-titel" style={{ display: "block", font: `500 ${mob ? "23px" : "clamp(23px, 2.1vw, 38px)"}/1.12 ` + VG, letterSpacing: "-0.028em", whiteSpace: "nowrap", color: an ? "var(--ink)" : "var(--text-muted)", transition: "color 450ms ease" }}>{v.t}</span>
+                      <span className="v-titel" style={{ display: "block", font: `500 ${mob ? (viele ? "clamp(18px, 5.4vw, 23px)" : "23px") : viele ? "clamp(20px, 2.1vw, 38px)" : "clamp(23px, 2.1vw, 38px)"}/1.12 ` + VG, letterSpacing: "-0.028em", whiteSpace: "nowrap", color: an ? "var(--ink)" : "var(--text-muted)", transition: "color 450ms ease" }}>{v.t}</span>
                     </button>
                   </h3>
                   <div id={id + "-" + g + "-" + k} aria-hidden={!an} style={{ height: an ? zeilenH : 0, overflow: "hidden", opacity: an ? 1 : 0, transition: V_RUHIG ? "none" : `height 700ms ${V_KURVE}, opacity 420ms ease ${an ? 180 : 0}ms` }}>
@@ -254,6 +260,77 @@ function VorteileListe({ id = "produkte" }) {
     </section>
   );
 }
+
+/* ---------- Fuenf Hebel (CIRCLE-Seite): die Liste mit eigenen Szenen ----------
+   Texte, Werte und Reihenfolge aus PILLARS_MK (page-makler.jsx), auf eine Zeile Titel und zwei Saetze gekuerzt. */
+/* Die Werte eines Hebels: grosse Angabe, darunter ein kurzer Text. Glas auf Bildern und Filmen, hell auf Beige */
+function VWerte({ werte, an, klein, hell }) {
+  return (
+    <div className={hell ? undefined : "v-glas"} style={{ position: "absolute", left: klein ? 12 : 20, bottom: klein ? 12 : 20, maxWidth: `calc(100% - ${klein ? 80 : 104}px)`, boxSizing: "border-box", display: "flex", gap: klein ? 18 : 34, padding: klein ? "11px 16px" : "18px 26px", borderRadius: klein ? 16 : 20, ...(hell ? { background: "var(--surface-raised)", color: "var(--ink)", boxShadow: "0 0 0 1px var(--hairline-dark), 0 18px 44px -22px rgba(11,10,9,0.3)" } : { background: "rgba(27,26,22,0.4)" }), animation: an && !V_RUHIG ? `vDa 800ms ${V_KURVE} 500ms both` : "none" }}>
+      {werte.map(([w, s]) => (
+        <span key={w} style={{ display: "block", minWidth: 0 }}>
+          <span style={{ display: "block", font: `500 ${klein ? 21 : 32}px/1 ` + VG, letterSpacing: "-0.03em", whiteSpace: "nowrap" }}>{w}</span>
+          <span style={{ display: "block", marginTop: klein ? 5 : 8, maxWidth: (klein ? 128 : 190) * (werte.length > 1 ? 1 : 1.35), font: `400 ${klein ? 11.5 : 14}px/1.3 ` + VG, textWrap: "balance", opacity: hell ? 0.66 : 0.86 }}>{s}</span>
+        </span>))}
+    </div>
+  );
+}
+/* Anteil: Die orange Flaeche steht bei 85 Prozent der Hoehe und fuellt sich dann ganz, die Zahl zaehlt mit */
+function VAnteil({ an }) {
+  const [voll, setVoll] = React.useState(V_RUHIG), [zahl, setZahl] = React.useState(V_RUHIG ? 100 : 85);
+  React.useEffect(() => {
+    if (!an || V_RUHIG) return;
+    let raf = 0; setVoll(false); setZahl(85);
+    const t = setTimeout(() => { setVoll(true); const ab = performance.now(); const lauf = (jetzt) => { const f = Math.min(1, (jetzt - ab) / 1100); setZahl(Math.round(85 + 15 * (1 - Math.pow(1 - f, 3)))); if (f < 1) raf = requestAnimationFrame(lauf); }; raf = requestAnimationFrame(lauf); }, 3000);
+    return () => { clearTimeout(t); cancelAnimationFrame(raf); };
+  }, [an]);
+  const satz = (da) => ({ gridArea: "1 / 1", opacity: da ? 1 : 0, transform: da || V_RUHIG ? "none" : "translateY(8px)", transition: V_RUHIG ? "none" : `opacity 420ms ease ${da ? 240 : 0}ms, transform 620ms ${V_KURVE} ${da ? 240 : 0}ms` });
+  return (
+    <div className="v-szene" role="img" aria-label="85 Prozent Provision bis 150.000 Euro im Jahr, 100 Prozent ab 150.000 Euro im Jahr" style={{ position: "absolute", inset: 0, background: "var(--paper-3)", color: "var(--on-signal)" }}>
+      <span style={{ position: "absolute", inset: 0, background: "var(--signal)", transformOrigin: "bottom", transform: voll ? "none" : "scaleY(0.85)", transition: V_RUHIG ? "none" : `transform 1200ms ${V_KURVE}` }}></span>
+      <div aria-hidden="true" style={{ position: "absolute", left: "7cqw", bottom: "8.5cqh" }}>
+        <span style={{ display: "block", font: "500 23cqw/0.9 " + VG, letterSpacing: "-0.055em", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>{zahl} %</span>
+        <span style={{ display: "grid", marginTop: "3cqh", font: "500 clamp(14px, 3cqw, 23px)/1.3 " + VG, letterSpacing: "-0.015em", whiteSpace: "nowrap" }}><span style={satz(!voll)}>Provision bis 150.000 Euro im Jahr</span><span style={satz(voll)}>Provision ab 150.000 Euro im Jahr</span>{V_RUHIG && <span>Darunter 85 %</span>}</span>
+      </div>
+    </div>
+  );
+}
+/* Stapel: Das vorderste Projekt geht nach links hinaus, das naechste rueckt nach */
+const V_STAPEL = [["Das Albrecht", "Wien 1170, Hernals", "projekt-albrecht"], ["ObenZwei", "Wien 1020, Leopoldstadt", "projekt-obenzwei"], ["Das Beheim", "Wien 1170, Hernals", "projekt-beheim"], ["Albrechts Townhouses", "Wien", "projekt-townhouses"]];
+function VStapel({ an, klein }) {
+  const [k, setK] = React.useState(0), n = V_STAPEL.length;
+  React.useEffect(() => { if (!an || V_RUHIG) return; const t = setInterval(() => setK((x) => x + 1), 2300); return () => clearInterval(t); }, [an]);
+  const lage = ["none", "translateY(-8.5cqh) scale(0.9)", "translateY(-16cqh) scale(0.8)", "translateX(-104cqw) rotate(-7deg)"];
+  return (
+    <div className="v-szene" style={{ position: "absolute", inset: 0, background: "var(--paper-3)" }}>
+      <div style={{ position: "absolute", left: "13cqw", right: "13cqw", top: klein ? "17cqh" : "23cqh", height: klein ? "46cqh" : "50cqh" }}>
+        {V_STAPEL.map(([name, ort, bild], i) => { const p = ((i - k) % n + n) % n; return (
+          <div key={bild} aria-hidden={p !== 0} style={{ position: "absolute", inset: 0, zIndex: p === 3 ? 9 : 5 - p, overflow: "hidden", borderRadius: klein ? 14 : 20, background: "var(--paper-2)", transformOrigin: "50% 0", transform: lage[p], opacity: p === 3 ? 0 : 1, boxShadow: "0 24px 60px -30px rgba(11,10,9,0.45)", transition: V_RUHIG ? "none" : p === 2 ? "opacity 600ms ease 120ms" : p === 3 ? `transform 900ms ${V_KURVE}, opacity 420ms ease 200ms` : `transform 900ms ${V_KURVE}` }}>
+            <img src={vEd(V_PFAD + bild + ".jpg")} alt={name} loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
+            <span className="v-glas" style={{ position: "absolute", left: klein ? 10 : 18, bottom: klein ? 10 : 18, display: "inline-flex", alignItems: "baseline", gap: klein ? 7 : 9, padding: klein ? "8px 12px" : "12px 20px", borderRadius: 999, background: "rgba(27,26,22,0.42)", whiteSpace: "nowrap", opacity: p === 0 || p === 3 ? 1 : 0, transition: V_RUHIG ? "none" : "opacity 500ms ease 250ms" }}><span style={{ font: `500 ${klein ? 12.5 : 17}px ` + VG, letterSpacing: "-0.01em" }}>{name}</span><span style={{ font: `400 ${klein ? 11 : 14}px ` + VG, opacity: 0.8 }}>{ort}</span></span>
+          </div>); })}
+      </div>
+    </div>
+  );
+}
+/* Marke: die eigene Website, davor der eigene Film derselben Person */
+function VMarke({ an, klein }) {
+  return (
+    <div className="v-szene" style={{ position: "absolute", inset: 0, background: "var(--paper-3)", overflow: "hidden" }}>
+      <img src={vEd(V_PFAD + "marke.jpg")} alt="Eigene Website von Marcus Anthofer-Weiss" loading="lazy" decoding="async" style={{ position: "absolute", left: "6cqw", top: klein ? "7cqh" : "13cqh", width: klein ? "72cqw" : "78cqw", borderRadius: klein ? 9 : 14, boxShadow: "0 0 0 1px var(--hairline-dark), 0 30px 80px -24px rgba(11,10,9,0.35)" }} />
+      <div style={{ position: "absolute", right: "6cqw", top: klein ? "17cqh" : "34cqh", width: klein ? "26cqw" : "30cqw", aspectRatio: "4 / 5", borderRadius: klein ? 12 : 18, overflow: "hidden", boxShadow: "0 30px 70px -26px rgba(11,10,9,0.6)", animation: an && !V_RUHIG ? `vDa 900ms ${V_KURVE} 650ms both` : "none" }}>
+        <VBild name="../../assets/team/editorial/marcus-anthofer-weiss" film an={an} pos="center 20%" alt="Marcus Anthofer-Weiss im Film" />
+      </div>
+    </div>
+  );
+}
+const V_HEBEL = [["hebel", "Hebel", [
+  { t: "Ownership statt Abhängigkeit", p: "Provision", s: "Deine Kunden, deine Marke, deine Provision. Du baust dein Unternehmen auf, nicht das eines anderen.", ziel: ["Was bleibt für dich?", "#rechner"], klein: V_PFAD + "hebel-anteil.jpg", bild: (an) => <VAnteil an={an} /> },
+  { t: "Infrastruktur & Technologie", p: "UNIO Plattform", s: "Technologie übernimmt die Routine, damit du dich auf Menschen konzentrieren kannst.", ziel: ["So läuft ein Objekt", "#objektanlage"], klein: V_LEB_KLEIN("herbst-circle"), bild: () => <VLeb bild="herbst" pos="center" stil={{ position: "absolute", inset: 0 }} />, glas: (an, k) => <React.Fragment><div style={{ position: "absolute", inset: k ? "0 0 58px" : "0 0 84px" }}><VGlas an={an} klein={k} punkte={["Lead-Management", "Smart Matching", "Exposés", "Closing"]} /></div><VWerte an={an} klein={k} werte={[["8+", "Tech-Module"], ["~80 %", "weniger Admin"]]} /></React.Fragment> },
+  { t: "Unternehmertum mit Community", p: "CIRCLE", s: "Bleib unabhängig, aber niemals allein. Wer die Community wachsen lässt, verdient mit.", ziel: ["Alle Partner ansehen", "partner.html"], klein: V_CIRCLE + ".jpg", bild: (an, k) => <VGesichter an={an} klein={k} ohneName />, glas: (an, k) => <VWerte an={an} klein={k} werte={[["25 %", "von UNIOs Anteil an geworbenen Deals"], ["49 %", "der Anteile für Top-Performer"]]} /> },
+  { t: "Pipeline statt Zufall", p: "Dealflow", s: "Kuratierte Objekte, exklusiv für dich bei UNIO, vorbereitet und bereit für die Vermarktung.", ziel: ["Jetzt bewerben", "#bewerben"], klein: V_PFAD + "projekt-albrecht.jpg", bild: (an, k) => <VStapel an={an} klein={k} />, glas: (an, k) => <VWerte hell an={an} klein={k} werte={[["Exklusiv", "kuratierter Dealflow aus dem UNIO Akquise-Team"]]} /> },
+  { t: "Deine authentische Marke", p: "Personal Brand", s: "Wir entwickeln deine Positionierung und produzieren Content unter deinem Namen, für deine Zielgruppe.", ziel: ["Deine Marke ansehen", "#marke"], klein: V_PFAD + "marke.jpg", bild: (an, k) => <VMarke an={an} klein={k} />, glas: (an, k) => <VWerte hell an={an} klein={k} werte={[["Content", "Video, Foto, Grafik unter deinem Namen"], ["Website", "Personal Brand und Funnel inklusive"]]} /> },
+]]];
 
 /* ---------- B: Reihe mit kleinen Szenen ---------- */
 /* Glasleiste mit Sprache: vier Striche schlagen aus, die Woerter erscheinen nacheinander, dann der naechste Satz */
@@ -720,4 +797,19 @@ function ReiheProbe({ art, heute }) {
     </React.Fragment>
   );
 }
-Object.assign(window, { VorteileWahl, VorteileListe, VorteileReihe, VorteileNetz, VorteileFragen, ReiheProbe, REIHE_AN: V_REIHE_AN === "1" });
+/* CIRCLE-Seite, "Fuenf Hebel": Die Liste ist in Variante 2 bis 4 eingebaut (Vorgabe Daniel, 29.12.2026).
+   ?hebel=0 zeigt die fruehere Fassung, mit ?hebel=0 oder 1 erscheint der Umschalter zum Vergleichen */
+const V_HEBEL_AN = (/[?&]hebel=([01])/.exec(location.search) || [])[1];
+function HebelListe({ heute, kapitel }) {
+  const mob = vMob();
+  vSprungNachLaden(["hebel"]);
+  return (
+    <React.Fragment>
+      <style dangerouslySetInnerHTML={{ __html: V_STIL }} />
+      {V_HEBEL_AN === "0" ? <div id="hebel">{heute}</div> : <VorteileListe id="hebel" name="Vorteile" spur="chapter_view_02" gruppen={V_HEBEL} zeilen={["Fünf Hebel, die dich", "skalieren lassen."]} unter="Für bessere Beziehungen, mehr Freiheit und nachhaltiges Wachstum." davor={kapitel}
+        rahmen={{ position: "relative", zIndex: 2, padding: mob ? "96px 6vw 100px" : "130px 6vw 140px", borderRadius: "28px 28px 0 0", marginTop: "-4vh", boxShadow: "0 -30px 60px -30px rgba(11,10,9,0.4)" }} />}
+      {V_HEBEL_AN !== undefined && <VLeiste ids={["hebel"]} aktiv={V_HEBEL_AN} waehle={(k) => { if (k !== V_HEBEL_AN) { const u = new URLSearchParams(location.search); u.set("hebel", k); location.assign(location.pathname + "?" + u.toString() + "#hebel"); } }} punkte={[["1", "Liste"], ["0", "Bisher"]]} />}
+    </React.Fragment>
+  );
+}
+Object.assign(window, { HebelListe, VorteileWahl, VorteileListe, VorteileReihe, VorteileNetz, VorteileFragen, ReiheProbe, REIHE_AN: V_REIHE_AN === "1" });
