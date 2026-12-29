@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 04.12.2026, Version 34 (zusätzlich: Galerie wie Instagram, Feed Version 2 zur Abstimmung) |
+| Stand dieses Dokuments | 29.12.2026, Version 35 (zusätzlich: Entwürfe für die Produktvorteile auf der Startseite, zur Abstimmung) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -183,6 +183,27 @@ Startseite:
 CIRCLE-Seite:
 - Links über sieben Spalten Überschrift, Absatz, Knöpfe und drei Aussagen als Zeile mit Haarlinien (kein Glas mehr).
 - Rechts über fünf Spalten eine Karte im Format 4:5, in der die Makler nacheinander als Film erscheinen (alle fünf Sekunden, weiche Überblendung), mit Name, Region und Zähler im Bild.
+
+### MP-44 Produktvorteile auf der Startseite, Entwürfe nach vonder.ai (Version 35)
+
+Status: Entwürfe zur Abstimmung, **noch nicht umsetzen**. Auftrag Daniel vom 29.12.2026. Vorschau: `/3?vorteile=a#produkte` (Liste), `b` (Reihe), `c` (Netz), `d` (Fragen), `s` (Netz, Liste und Reihe zusammen). Unten ein Umschalter, auch zum heutigen Stand (`x`). Ohne die Angabe in der Adresse bleibt die Startseite, wie sie ist. Variante 1 unverändert.
+
+Anlass: Die heutigen Produktkacheln bestehen nur aus Text und stellen den Produktnamen vor den Nutzen. Vorbild ist [vonder.ai](https://www.vonder.ai), Daniel hat fünf Bildschirmfotos der gewünschten Elemente geschickt. Was dort gut funktioniert: Der Vorteil ist die Überschrift, ein großes Bild zeigt ihn im Einsatz, es kommt ein Gedanke nach dem anderen.
+
+Quelle der Bewegungen: Die Seite weist automatisierte Browser mit einer Sicherheitsprüfung ab. Aufbau und Texte stammen aus dem Quelltext des ersten Aufrufs, die Bewegungen sind aus dem Vergleich der Bildschirmfotos abgelesen und selbst gebaut. Dauer und Kurven sind deshalb unsere eigenen Werte. Code, Bilder und Filme von Vonder werden nicht verwendet.
+
+| Entwurf | Vorbild | Umsetzung für UNIO |
+|---|---|---|
+| A Liste (`VorteileListe`) | "What you will love" | Links Überschrift, Zielgruppe (Interessenten, Makler, Bauträger) und vier Vorteile an einer senkrechten Linie. Beim offenen Punkt füllt sie sich in 7,5 Sekunden, dann kommt der nächste. Daneben Vorschaubilder, rechts ein großes Bild. Darauf ein Glasfeld, in dem die Auswahl von Feld zu Feld gleitet (Lage, Fläche, Zustand, Vergleich), oder kleine Schilder. Klick oder Knopf hält den Wechsel an, die Höhe bleibt immer gleich |
+| B Reihe (`VorteileReihe`) | "Less phone. More presence." | "Weniger Aufwand. Mehr Zuhause." bleibt stehen, fünf Karten (4:3) ziehen beim Scrollen quer durch, mit leichter Trägheit. Jede Karte ist eine kleine Szene: Glasleiste mit Frage und Antwort Wort für Wort, Foto, Text und Grundriss fügen sich zum Exposé, eine Rolle mit Meldungen, der Film mit den Gesichtern und Namen. Handy: Reihe zum Wischen |
+| C Netz (`VorteileNetz`) | "A living map of your mind" | "Ganz Wien in einem Netz": Ein Netz wächst beim Scrollen aus der Mitte Wiens. Die Enden liegen auf den echten Lagen von 16 Objekten der Live-Suche (je Bezirk eines, Stand 01.12.2026). Orange Impulse laufen nach außen, am Ende erscheint das Schild des Objekts und führt in die Suche dieses Bezirks |
+| D Fragen (`VorteileFragen`) | "A day with VONDER" | Vier Fragen über bildschirmfüllenden Bildern (Was ist meine Immobilie wert? Wer kümmert sich darum? Wo finde ich alles? Wie weit sind wir?), ein Punkt wandert dabei um einen Ring, die Form aus dem UNIO Zeichen |
+
+Bewusst anders als das Vorbild: keine schwarze Karte (die Meldungen stehen auf Beige), Rundungen, Schriften und Raster von UNIO, Orange als einziger Akzent. Keine erfundenen Zahlen. Echten Personen werden keine Sätze in den Mund gelegt, Fragen und Antworten in den Glasleisten sind Beispiele ohne Namen.
+
+Technik: `vorteile-neu.jsx`, nur in Variante 2 bis 4 geladen (Bau-Schritt 3a). Material in `assets/vorteile`. Bei reduzierter Bewegung stehen alle Szenen still, B wird zur normalen Reihe, D zu vier ruhigen Karten. Filme und Netz laufen nur, solange sie zu sehen sind.
+
+Vor einer Umsetzung zu klären: ob die Aussagen zur KI-Objektanlage ("Fotos, Texte und Grundriss hineinziehen") und zur Terminbuchung aus der Anfrage dem Stand der Plattform entsprechen, und die Objekte im Netz aus der Schnittstelle zu laden.
 
 ### MP-43 Galerie näher an Instagram, Feed Version 2 mit Beiträgen (Version 34)
 
@@ -1025,3 +1046,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 04.12.2026 | 32 | Suche oder Explore (MP-41): Die Immobilien-Seite bietet zuerst die Wahl Suche (Liste, Karte) oder Explore (der bisherige Feed), Reiter über der Filterleiste. Liste und Karte am Schreibtisch in der Leiste, am Handy schwebend unten. Adresse `?ansicht=explore`. Startseite: "Immobilie finden" und "Alle Immobilien" führen zur eigenen Suche, Maxingstraße 72 zur Projektseite auf der Website. [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md) nachgezogen (3.6, 4.0). |
 | 04.12.2026 | 33 | Explore mit Galerie und Feed (MP-42): Galerie als endloses Bildermosaik wie die Explore-Seite von Instagram, Tippen öffnet den Feed beim Objekt. Umschalter Galerie, Feed an derselben Stelle wie Liste, Karte. Adresse `?ansicht=explore` Galerie, `?ansicht=feed` Feed. [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md) nachgezogen (4.0, 4.5a, Befund 15). |
 | 04.12.2026 | 34 | Galerie näher an Instagram (MP-43): fast ohne Abstand, unregelmäßig mit hohen und großen Kacheln, dicht gepackt, Handy immer drei Spalten, Bildfolge in hohen Kacheln, Symbole, Werte beim Überfahren in der Mitte. Feed Version 2 mit Beiträgen zur Abstimmung (`?feed=2`). [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md) nachgezogen (4.5a, 4.5b). |
+| 29.12.2026 | 35 | Entwürfe für die Produktvorteile auf der Startseite nach vonder.ai (MP-44): Liste, Reihe, Netz, Fragen und alle drei zusammen, nur über `?vorteile=` sichtbar. Zur Abstimmung, noch nicht umsetzen. |

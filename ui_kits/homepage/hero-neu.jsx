@@ -514,4 +514,4 @@ function HeroWahl({ alt }) {
   );
 }
 
-Object.assign(window, { HeroV2, HeroMkV2, HeroB, HeroC, HeroD, HeroE, HeroF, HeroG, HeroWahl, CircleFilm, InternationalMk });
+Object.assign(window, { HeroV2, HeroMkV2, HeroB, HeroC, HeroD, HeroE, HeroF, HeroG, HeroWahl, CircleFilm, useCircleSchnitt, InternationalMk });

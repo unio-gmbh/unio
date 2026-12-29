@@ -376,8 +376,10 @@ function App() {
       {!heroAlt && <window.CircleGesichter fuer="suchende" />}
       <Markt />
       {window.IST_V2 && <window.StoererBand />}
-      <Produkte />
-      <window.SystemBento />
+      {/* Entwuerfe fuer die Produktvorteile (vorteile-neu.jsx), nur Variante 2 bis 4 mit ?vorteile=a, b, c, d, s oder x (heute, mit
+          Umschalter). s zeigt Netz, Liste und Reihe zusammen, die Reihe steht dann an der Stelle des System-Rasters. */}
+      {window.IST_V2 && window.VorteileWahl && /[?&]vorteile=/.test(location.search) ? <window.VorteileWahl heute={<Produkte />} /> : <Produkte />}
+      {window.IST_V2 && /[?&]vorteile=s(&|$)/.test(location.search) ? null : <window.SystemBento />}
       {heroAlt && <window.CircleGesichter fuer="suchende" />}
       <Zielgruppen />
       <SiteFooter />

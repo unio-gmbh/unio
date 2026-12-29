@@ -105,7 +105,7 @@ const V2_PAGES = PAGES.filter((p) => /^(index|makler|bautraeger|immobilien|story
 /* Wissens-Hub: statische Seiten unter /wissen (werden separat gepflegt) */
 const WISSEN_DIR = join(ROOT, "wissen");
 
-const JSX_FILES = ["site-shared.jsx", "hero-neu.jsx", "bento.jsx", "strecke.jsx", "bt-system.jsx", "homepage.jsx", "page-makler.jsx", "page-bautraeger.jsx", "suche-daten.jsx", "suche-neu.jsx", "projekt-daten.jsx", "projekt-neu.jsx", "page-immobilien.jsx", "page-story.jsx", "page-kontakt.jsx", "page-partner.jsx", "page-vorlagen.jsx"];
+const JSX_FILES = ["site-shared.jsx", "hero-neu.jsx", "bento.jsx", "strecke.jsx", "bt-system.jsx", "vorteile-neu.jsx", "homepage.jsx", "page-makler.jsx", "page-bautraeger.jsx", "suche-daten.jsx", "suche-neu.jsx", "projekt-daten.jsx", "projekt-neu.jsx", "page-immobilien.jsx", "page-story.jsx", "page-kontakt.jsx", "page-partner.jsx", "page-vorlagen.jsx"];
 
 /* interne Links + Asset-Pfade auf saubere URLs umschreiben */
 /* v2 = Variante 2: gleiche Seiten unter Adressen mit einer 2 am Ende
@@ -200,6 +200,7 @@ const ED_STAND = Object.fromEntries([
   ...readdirSync(join(ROOT, "assets", "team", "editorial")).filter((f) => /\.(jpg|mp4)$/.test(f)).map((f) => [f, join(ROOT, "assets", "team", "editorial", f)]),
   /* Seit 03.12.2026 auch die bewegten Bilder (assets/video/leb-*): Der Startscreen-Film der Dachterrasse wurde ersetzt (Hintergrund wie in Wien) */
   ...readdirSync(join(ROOT, "assets", "video")).filter((f) => /^leb-.*\.(jpg|mp4)$/.test(f)).map((f) => [f, join(ROOT, "assets", "video", f)]),
+  ...readdirSync(join(ROOT, "assets", "vorteile")).filter((f) => /\.(jpg|mp4)$/.test(f)).map((f) => [f, join(ROOT, "assets", "vorteile", f)]),
 ].map(([f, pfad]) => [f, createHash("md5").update(readFileSync(pfad)).digest("hex").slice(0, 8)]));
 function ohneStriche(t) {
   return t
@@ -373,6 +374,8 @@ async function main() {
   for (const p of V2_PAGES) {
     const eigene = p.src.replace(".html", "2.html");
     let s = readFileSync(join(SRC, existsSync(join(SRC, eigene)) ? eigene : p.src), "utf8");
+    /* Entwuerfe fuer die Produktvorteile (29.12.2026): nur in Variante 2 bis 4 geladen, die Seite der Variante 1 bleibt gleich */
+    if (p.src === "index.html") s = s.replace('<script type="text/babel" src="homepage.jsx">', '<script type="text/babel" src="vorteile-neu.jsx"></script>\n<script type="text/babel" src="homepage.jsx">');
     s = productionReact(s);
     s = rewriteUrls(s, true);
     s = s.replace(/<script src="https:\/\/unpkg\.com\/@babel\/standalone[^>]*><\/script>\n?/, "");
