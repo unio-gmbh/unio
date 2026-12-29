@@ -376,6 +376,8 @@ async function main() {
     let s = readFileSync(join(SRC, existsSync(join(SRC, eigene)) ? eigene : p.src), "utf8");
     /* Entwuerfe fuer die Produktvorteile (29.12.2026): nur in Variante 2 bis 4 geladen, die Seite der Variante 1 bleibt gleich */
     if (p.src === "index.html") s = s.replace('<script type="text/babel" src="homepage.jsx">', '<script type="text/babel" src="vorteile-neu.jsx"></script>\n<script type="text/babel" src="homepage.jsx">');
+    /* Entwurf der Reihe auf CIRCLE- und Bautraeger-Seite (?reihe=1) */
+    if (p.src === "makler.html" || p.src === "bautraeger.html") s = s.replace(/<script type="text\/babel" src="page-(makler|bautraeger)\.jsx">/, '<script type="text/babel" src="vorteile-neu.jsx"></script>\n$&');
     s = productionReact(s);
     s = rewriteUrls(s, true);
     s = s.replace(/<script src="https:\/\/unpkg\.com\/@babel\/standalone[^>]*><\/script>\n?/, "");

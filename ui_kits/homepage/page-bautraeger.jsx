@@ -1089,8 +1089,11 @@ function App() {
           und die Referenz-Strecke ("Nicht inseriert. Inszeniert.") sind auf Wunsch
           ausgeblendet; nach dem Bento folgt direkt das Anfrage-Formular. */}
       <LensShowcaseBt />
-      <BentoBt />
-      <MandateBt />
+      {/* Entwurf (?reihe=1, nur Variante 2 bis 4): Reihe statt der Kacheln "Was du davon hast.", nach den Ausgangslagen und direkt
+          vor dem Formular, damit nach LENS erst ein ruhiger Abschnitt kommt */}
+      {window.REIHE_AN
+        ? <React.Fragment><MandateBt /><window.ReiheProbe art="bautraeger" /></React.Fragment>
+        : <React.Fragment>{window.IST_V2 && window.ReiheProbe ? <window.ReiheProbe art="bautraeger" heute={<BentoBt />} /> : <BentoBt />}<MandateBt /></React.Fragment>}
       <FunnelBt />
       <EinwaendeBt />
       <StickyCTA />

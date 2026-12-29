@@ -1233,9 +1233,10 @@ function App() {
       {window.IST_V2 && !/[?&]hero=alt(&|$)/.test(location.search) ? <window.HeroMkV2 /> : <HeroMk />}
       <FragenMk />
       <AntwortMk />
-      <window.SystemBento makler />
-      <AdminMk />
-      <BenefitsMk />
+      {/* Entwurf (?reihe=1, nur Variante 2 bis 4): Reihe statt des System-Rasters. Die Karten zur Pipeline stehen dann dazwischen,
+          damit nicht zwei festgehaltene Abschnitte aufeinander folgen */}
+      {window.IST_V2 && window.ReiheProbe ? <window.ReiheProbe art="makler" heute={<window.SystemBento makler />} /> : <window.SystemBento makler />}
+      {window.REIHE_AN ? <React.Fragment><BenefitsMk /><AdminMk /></React.Fragment> : <React.Fragment><AdminMk /><BenefitsMk /></React.Fragment>}
       <RechnerMk />
       <BeteiligungMk />
       <MarkeAssetMk />

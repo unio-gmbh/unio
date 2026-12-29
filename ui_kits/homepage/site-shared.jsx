@@ -1156,7 +1156,34 @@ if (IST_V2 && typeof document !== "undefined") {
 }
 
 
+/* Ein durchgehender Film: Jedes Mal, wenn vorne jemand am Makler vorbeigeht, steht dahinter der naechste.
+   Geschnitten aus den sechs Einzelfilmen an den Momenten, in denen das Gesicht verdeckt ist
+   (assets/team/editorial/circle-schnitt.mp4, 6,9 Sekunden, Schleife, zwoelf Menschen). Vor dem Schnitt
+   wird jedes Gesicht erkannt und auf dieselbe Groesse und Lage gebracht, damit die Koepfe deckungsgleich
+   uebereinander liegen. Die Zeiten sagen, wer wann zu sehen ist. */
+const CIRCLE_SCHNITT = [["marcus-weiss", 0], ["lara-jonas", 0.542], ["wenzel-waechter", 1.042], ["philipp-trattner", 1.542], ["alexander-maurer", 2.083], ["nikita-neznamov", 2.75], ["johannes-lindner", 3.667], ["florian-hoermann", 4.167], ["fabian-fuhrmann", 4.667], ["jacob-kapsch", 5.208], ["daniel-hayden", 5.792], ["marcin-fituch", 6.458]];
+function useCircleSchnitt() {
+  const leute = CIRCLE_SCHNITT.map(([slug]) => ({ slug, ...window.MAKLER_DB[slug] })).filter((m) => m.name);
+  const [i, setI] = React.useState(0);
+  const vid = React.useRef(null);
+  React.useEffect(() => {
+    const v = vid.current; if (!v || U_RM) return;
+    let lauf = 0;
+    const takt = () => {
+      const t = v.currentTime; let k = 0;
+      for (let n = 0; n < CIRCLE_SCHNITT.length; n++) if (t >= CIRCLE_SCHNITT[n][1]) k = n;
+      setI((alt) => (alt === k ? alt : k));
+      lauf = requestAnimationFrame(takt);
+    };
+    const los = () => { const q = v.play(); if (q && q.catch) q.catch(() => {}); };
+    v.addEventListener("canplay", los); los();
+    lauf = requestAnimationFrame(takt);
+    return () => { cancelAnimationFrame(lauf); v.removeEventListener("canplay", los); };
+  }, []);
+  return { leute, i, vid };
+}
 Object.assign(window, {
+  useCircleSchnitt,
   UNIO_APP_URL: APP_URL, UNIO_BEWERTUNG_URL: BEWERTUNG_URL, UNIO_SEARCH_URL: SEARCH_URL,
   useTick, useMobile, Reveal, SiteNav, PageHero, Chapter, PropCard, OBJEKT_DB, SiteFooter, FaqBlock,
   MAKLER_DB, maklerVon, MaklerKreis, MaklerMarke, CircleGesichter, CirclePortraet, spalten, RASTER_ABSTAND, IST_V2,

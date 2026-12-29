@@ -8,10 +8,14 @@
                         daneben, rechts ein grosses Bild mit einem Glasfeld, in dem die Auswahl von Feld zu Feld gleitet.
      B  VorteileReihe   "Less phone. More presence.": die Ueberschrift bleibt stehen, die Karten ziehen beim Scrollen quer durch.
                         Jede Karte ist eine kleine Szene: Glasleiste mit Sprache, Bausteine, die sich zusammenfuegen, Meldungen.
-     C  VorteileNetz    "A living map of your mind": ein Netz waechst, Impulse laufen durch die Aeste, Schilder erscheinen am
-                        Ende. Bei UNIO liegen die Enden auf den echten Lagen der Objekte in Wien.
+     C  VorteileNetz    "A living map of your mind": ein Baum im Raum, Impulse laufen durch die Aeste und teilen sich an den
+                        Gabeln, am Ende erscheint ein Schild. Zweite Fassung, steht vor den Zahlen (homepage.jsx). Dichte
+                        Fassung (VNetzDicht) in der Liste, Bautraeger, "Wissen, bevor du baust".
      D  VorteileFragen  "A day with VONDER": ein Kreis, ein wandernder Punkt, Frage und Antwort ueber einem Bild.
      s  Netz, Liste und Reihe zusammen, so wie sie auf der Startseite stehen koennten (Reihe statt des System-Rasters).
+
+   Unterseiten: ReiheProbe zeigt die Reihe mit eigenen Karten auf der CIRCLE- und der Bautraeger-Seite (?reihe=1).
+   Auswertung der ganzen Vorlage: docs/makler-praesenz/ANALYSE_VONDER.md
 
    Abweichungen vom Vorbild wegen unserer Regeln: keine schwarzen Karten (die Meldungen stehen auf Beige), Rundungen und
    Schriften von UNIO, Orange als einziger Akzent. Keine erfundenen Zahlen oder Stimmen: Die Szenen zeigen Ablaeufe,
@@ -41,6 +45,13 @@ const V_STIL = `
 @keyframes vTeilA{0%{opacity:0;transform:translate(96cqw,-34cqh) scale(1.24)}12%,20%{opacity:1;transform:translate(48cqw,14cqh) scale(1.24)}40%,86%{opacity:1;transform:none}100%{opacity:0;transform:translate(0,-6cqh) scale(.96)}}
 @keyframes vTeilB{0%{opacity:0;transform:translate(-70cqw,20cqh) scale(1.24)}12%,20%{opacity:1;transform:translate(-9cqw,13cqh) scale(1.24)}40%,86%{opacity:1;transform:none}100%{opacity:0;transform:translate(0,-6cqh) scale(.96)}}
 @keyframes vTeilC{0%{opacity:0;transform:translate(-30cqw,-70cqh) scale(1.24)}12%,20%{opacity:1;transform:translate(-32cqw,-30cqh) scale(1.24)}40%,86%{opacity:1;transform:none}100%{opacity:0;transform:translate(0,-6cqh) scale(.96)}}
+/* Kalender: die Anfrage gleitet in den freien Termin. Schnittstellen: drei Ansprechpartner werden zu einem */
+@keyframes vTermin{0%{opacity:0;transform:translate(-39cqw,31cqh) scale(1.12)}10%,24%{opacity:1;transform:translate(-39cqw,25cqh) scale(1.12)}46%,90%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes vFarbe{0%,44%{background:var(--surface-raised);color:var(--ink)}54%,100%{background:var(--signal);color:var(--on-signal)}}
+@keyframes vEinA{0%{opacity:0;transform:translate(-26cqw,-30cqh)}10%,30%{opacity:1;transform:translate(-26cqw,-23cqh)}50%,100%{opacity:0;transform:scale(.5)}}
+@keyframes vEinB{0%{opacity:0;transform:translate(25cqw,-14cqh)}14%,30%{opacity:1;transform:translate(25cqw,-7cqh)}50%,100%{opacity:0;transform:scale(.5)}}
+@keyframes vEinC{0%{opacity:0;transform:translate(-11cqw,18cqh)}18%,30%{opacity:1;transform:translate(-11cqw,25cqh)}50%,100%{opacity:0;transform:scale(.5)}}
+@keyframes vEins{0%,37%{opacity:0;transform:scale(.72)}49%,90%{opacity:1;transform:none}100%{opacity:0;transform:scale(.98)}}
 .v-glas{background:rgba(247,245,241,.15);-webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,.35),0 24px 60px -24px rgba(11,10,9,.5);color:var(--text-inverse)}
 .v-szene{container-type:size}
 .v-zeile:hover .v-titel{color:var(--ink) !important}
@@ -155,7 +166,7 @@ const V_A = [
     { t: "Nachfrage mit Plan", p: "LEAD ENGINE", s: "Anfragen über die relevanten Kanäle, mit sauberem Tracking und kreativer Iteration.", ziel: ["Projekt prüfen lassen", "bautraeger.html"], klein: V_LEB_KLEIN("herbst-circle"), bild: () => <VLeb bild="herbst" pos="center" stil={{ position: "absolute", inset: 0 }} />, glas: (an, k) => <VGlas an={an} klein={k} einmal punkte={["Zielgruppe", "Anfrage", "Qualifiziert", "Makler"]} /> },
     { t: "Die stärksten Makler", p: "CIRCLE", s: "Sie verkaufen dein Projekt gemeinsam: kuratiert, gesteuert, mit vorgemerkten Käufern.", ziel: ["Projekt prüfen lassen", "bautraeger.html"], klein: V_CIRCLE + ".jpg", bild: (an, k) => <VGesichter an={an} klein={k} /> },
     { t: "Jeder Schritt sichtbar", p: "LENS", s: "Projekte, Leads und Vertrieb in Echtzeit, von der Planung bis zum Abschluss.", ziel: ["Projekt prüfen lassen", "bautraeger.html"], klein: V_PFAD + "lens-projekt.jpg", bild: () => <VSchirm name="lens-projekt" alt="Auswertung in der UNIO Plattform" /> },
-    { t: "Wissen, bevor du baust", p: "NOVA, Zukunftsvision", s: "Zeigt, ob Projekt, Preis und Grundrisse den Nerv der Zielgruppe treffen.", ziel: ["Mehr erfahren", "bautraeger.html"], klein: V_PFAD + "plan.jpg", bild: () => <VBild name="plan" pos="center 40%" alt="Ein Plan wird gegen das Licht gehalten" />, glas: (an, k) => <VSchilder an={an} klein={k} liste={[["Projekt", 10, 20], ["Preis", 64, 66], ["Grundrisse", 30, 82]]} /> },
+    { t: "Wissen, bevor du baust", p: "NOVA, Zukunftsvision", s: "Zeigt, ob Projekt, Preis und Grundrisse den Nerv der Zielgruppe treffen.", ziel: ["Mehr erfahren", "bautraeger.html"], klein: V_PFAD + "netz.jpg", bild: (an, k) => <VNetzDicht an={an} klein={k} /> },
   ]],
 ];
 const V_DAUER = 7500;
@@ -280,12 +291,12 @@ function VBausteine({ an }) {
 }
 /* Meldungen: eine Rolle, die mittlere Karte tritt nach links heraus. Auf Beige statt auf Schwarz (Hausregel) */
 const V_MELD = [["Neue Anfrage", "Heute", "klein-1"], ["Besichtigung bestätigt", "Termin", "klein-2"], ["Unterlagen geöffnet", "Smart Exposé", "klein-3"], ["Finanzierung geprüft", "Kaufanbot", "klein-4"], ["Kaufanbot liegt vor", "Entscheidung bei dir", "klein-5"], ["Vertrag vorbereitet", "Unterlagen", "klein-6"], ["Termin beim Notar", "Abschluss", "klein-1"]];
-function VMeldungen({ an }) {
-  const [i, setI] = React.useState(0); const n = V_MELD.length, h = Math.floor(n / 2);
+function VMeldungen({ an, liste = V_MELD }) {
+  const [i, setI] = React.useState(0); const n = liste.length, h = Math.floor(n / 2);
   React.useEffect(() => { if (!an || V_RUHIG) return; const t = setInterval(() => setI((x) => (x + 1) % n), 1900); return () => clearInterval(t); }, [an]);
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: "var(--paper-3)" }}>
-      {V_MELD.map(([t, s, b], k) => { const d = ((k - i + n + h) % n) - h, a = Math.abs(d); return (
+      {liste.map(([t, s, b], k) => { const d = ((k - i + n + h) % n) - h, a = Math.abs(d); return (
         <div key={t} aria-hidden={d !== 0} style={{ position: "absolute", left: "17%", width: "66%", height: "23%", top: "38.5%", boxSizing: "border-box", padding: "2.2cqw", display: "flex", alignItems: "center", gap: "3.6cqw", borderRadius: "3.4cqw", background: d === 0 ? "var(--surface-raised)" : "rgba(253,252,250,0.62)", boxShadow: d === 0 ? "0 3cqw 7cqw -3cqw rgba(11,10,9,0.35)" : "none", opacity: a === 0 ? 1 : a === 1 ? 0.62 : a === 2 ? 0.28 : 0, transform: `translate(${d === 0 ? "-5cqw" : "0"}, ${d * 25.5}cqh)`, transition: V_RUHIG || a === h ? "none" : `transform 820ms ${V_KURVE}, opacity 700ms ease, background 500ms ease, box-shadow 700ms ease` }}>
           <img src={vEd(V_PFAD + b + ".jpg")} alt="" loading="lazy" style={{ flex: "none", height: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: "2cqw" }} />
           <span style={{ minWidth: 0, color: "var(--ink)" }}>
@@ -296,6 +307,67 @@ function VMeldungen({ an }) {
     </div>
   );
 }
+/* Szenen fuer die Reihen auf den Unterseiten */
+function VKalender({ an }) {
+  const tage = ["Mo", "Di", "Mi", "Do", "Fr"], belegt = [[0, 0, 1], [0, 2, 2], [1, 1, 1], [2, 0, 2], [2, 3, 1], [4, 1, 2]]; /* Spalte, Zeile, Hoehe */
+  const lauf = (n) => (V_RUHIG || !an ? "none" : `${n} 7s ${V_KURVE} infinite both`);
+  const feld = (s, z, l) => ({ position: "absolute", left: s * 20 + 1.2 + "%", width: "17.6%", top: z * 25 + 2 + "%", height: l * 25 - 4 + "%", borderRadius: "1.5cqw" });
+  return (
+    <div style={{ position: "absolute", inset: 0, background: "var(--paper-3)" }}>
+      <div style={{ position: "absolute", left: "11%", right: "11%", top: "15%", bottom: "15%", borderRadius: "3.4cqw", background: "var(--surface-raised)", boxShadow: "0 3cqw 7cqw -4cqw rgba(11,10,9,0.3)", padding: "3.4cqw 3cqw 3cqw", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "2.2cqw" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)" }}>{tage.map((d) => <span key={d} style={{ textAlign: "center", font: "500 clamp(11px, 2.5cqw, 18px) " + VG, color: d === "Do" ? "var(--ink)" : "var(--text-muted)" }}>{d}</span>)}</div>
+        <div style={{ position: "relative", flex: 1 }}>
+          {[0, 1, 2, 3, 4].map((z) => <span key={z} style={{ position: "absolute", left: 0, right: 0, top: z * 25 + "%", height: 1, background: "var(--hairline-dark)" }}></span>)}
+          {belegt.map(([s, z, l]) => <span key={s + "-" + z} style={{ ...feld(s, z, l), background: "var(--paper-2)" }}></span>)}
+          <span style={{ ...feld(3, 1, 2), display: "grid", placeItems: "center", boxShadow: "0 1.6cqw 4cqw -1.6cqw rgba(11,10,9,0.4)", background: "var(--signal)", color: "var(--on-signal)", font: "500 clamp(9.5px, 1.95cqw, 15px)/1.2 " + VG, textAlign: "center", animation: V_RUHIG || !an ? "none" : `vTermin 7s ${V_KURVE} infinite both, vFarbe 7s ease infinite both` }}>Termin</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+function VEinheiten({ an }) {
+  /* Haus mit Einheiten: frei, reserviert, verkauft. Reihenfolge fest, keine echte Preisliste */
+  const folge = [9, 4, 14, 1, 11, 6, 16, 3, 12, 8, 18, 0]; const [k, setK] = React.useState(V_RUHIG ? 9 : 2);
+  React.useEffect(() => { if (!an || V_RUHIG) return; const t = setInterval(() => setK((x) => (x >= folge.length + 2 ? 0 : x + 1)), 800); return () => clearInterval(t); }, [an]);
+  const farbe = (n) => { const i = folge.indexOf(n); return i < 0 || i >= k ? "var(--paper-2)" : i >= k - 2 ? "rgba(255,170,9,0.42)" : "var(--signal)"; };
+  return (
+    <div style={{ position: "absolute", inset: 0, background: "var(--paper-3)" }}>
+      <div style={{ position: "absolute", left: "26%", right: "26%", top: "12%", bottom: 0, borderRadius: "3.2cqw 3.2cqw 0 0", background: "var(--surface-raised)", boxShadow: "0 3cqw 7cqw -4cqw rgba(11,10,9,0.35)", padding: "3.4cqw 3.4cqw 0", boxSizing: "border-box", display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gridAutoRows: "11.2cqh", gap: "1.7cqw", alignContent: "start" }}>
+        {Array.from({ length: 20 }, (_, n) => <span key={n} style={{ borderRadius: "1.2cqw", background: farbe(n), transition: "background 700ms ease" }}></span>)}
+      </div>
+      <div className="v-glas" style={{ position: "absolute", left: "50%", bottom: "9%", translate: "-50% 0", display: "flex", gap: "3.4cqw", padding: "0 4cqw", height: "8.6cqw", alignItems: "center", borderRadius: 999, background: "rgba(27,26,22,0.62)", font: "500 clamp(11.5px, 2.5cqw, 18px) " + VG, whiteSpace: "nowrap" }}>
+        {[["Frei", "var(--paper-2)"], ["Reserviert", "rgba(255,170,9,0.55)"], ["Verkauft", "var(--signal)"]].map(([w, f]) => <span key={w} style={{ display: "inline-flex", alignItems: "center", gap: "1.3cqw" }}><span style={{ width: "1.7cqw", height: "1.7cqw", borderRadius: "50%", background: f }}></span>{w}</span>)}
+      </div>
+    </div>
+  );
+}
+function VFormate({ an }) {
+  /* Dasselbe Projekt in drei Formaten: der Rahmen wechselt seine Form, das Bild bleibt */
+  const f = [["Website", 76, 60], ["Anzeige", 46, 61], ["Story", 28, 66]]; const [k, setK] = React.useState(0);
+  React.useEffect(() => { if (!an || V_RUHIG) return; setK(0); const t = setInterval(() => setK((x) => (x + 1) % f.length), 2300); return () => clearInterval(t); }, [an]);
+  return (
+    <div style={{ position: "absolute", inset: 0, background: "var(--paper-3)" }}>
+      <div style={{ position: "absolute", left: "50%", top: "43%", translate: "-50% -50%", width: f[k][1] + "%", height: f[k][2] + "%", borderRadius: "3cqw", overflow: "hidden", isolation: "isolate", boxShadow: "0 3cqw 7cqw -3cqw rgba(11,10,9,0.4)", transition: V_RUHIG ? "none" : `width 900ms ${V_KURVE}, height 900ms ${V_KURVE}` }}>
+        <div style={{ position: "absolute", left: "50%", top: "50%", translate: "-50% -50%", width: "78cqw", height: "68cqh" }}><VBild name="haus" film an={an} pos="38% center" alt="Haus mit Pool in der Abendsonne" /></div>
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: "7.5%", display: "flex", justifyContent: "center", gap: "1.4cqw" }}>
+        {f.map(([w], n) => <span key={w} style={{ height: "7.6cqw", padding: "0 3.4cqw", display: "inline-flex", alignItems: "center", borderRadius: 999, font: "500 clamp(11.5px, 2.5cqw, 18px) " + VG, background: n === k ? "var(--signal)" : "transparent", color: n === k ? "var(--on-signal)" : "var(--text-muted)", transition: "background 400ms ease, color 400ms ease" }}>{w}</span>)}
+      </div>
+    </div>
+  );
+}
+function VEiner({ an }) {
+  const lauf = (n) => (V_RUHIG ? "none" : an ? `${n} 7s ${V_KURVE} infinite both` : "none");
+  const karte = { gridArea: "1 / 1", display: "inline-flex", alignItems: "center", gap: "2cqw", height: "13cqw", padding: "0 5cqw", borderRadius: "3.4cqw", background: "var(--surface-raised)", boxShadow: "0 2cqw 5cqw -2.4cqw rgba(11,10,9,0.35)", font: "500 clamp(14px, 3.5cqw, 26px) " + VG, letterSpacing: "-0.015em", color: "var(--ink)", whiteSpace: "nowrap" };
+  return (
+    <div style={{ position: "absolute", inset: 0, background: "var(--paper-3)", display: "grid", placeItems: "center" }}>
+      {!V_RUHIG && [["Agentur", "vEinA"], ["Makler", "vEinB"], ["Portale", "vEinC"]].map(([w, n]) => <span key={w} style={{ ...karte, opacity: 0, animation: lauf(n) }}>{w}</span>)}
+      <span style={{ ...karte, height: "15cqw", padding: "0 6cqw 0 4.6cqw", gap: "3cqw", animation: lauf("vEins") }}><span style={{ width: "5.4cqw", height: "5.4cqw", boxSizing: "border-box", borderRadius: "50%", border: "0.85cqw solid var(--signal)", borderRightColor: "transparent", transform: "rotate(-45deg)" }}></span>Ein Ansprechpartner</span>
+    </div>
+  );
+}
+const V_SCHRITTE = [["Rückruf vereinbaren", "Jetzt", "klein-2"], ["Termin vorschlagen", "Heute", "klein-3"], ["Exposé nachsenden", "Heute", "klein-4"], ["Kaufanbot vorbereiten", "Morgen", "klein-5"], ["Unterlagen anfordern", "Diese Woche", "klein-6"]];
+const V_PROJEKT = [["Neue Anfrage", "Aus der Kampagne", "klein-1"], ["Besichtigung bestätigt", "Termin", "klein-2"], ["Einheit reserviert", "Preisliste", "klein-3"], ["Kaufanbot liegt vor", "Entscheidung bei dir", "klein-4"], ["Anzeige angepasst", "Marketing", "klein-5"]];
 const V_B = [
   { t: "Der richtige Preis", s: "NOVA zeigt dir kostenlos, was deine Immobilie am echten Markt wert ist.", szene: (an) => <React.Fragment><VBild name="paar" alt="Ein Paar am Abend auf der Terrasse" pos="center 40%" /><VSprechen an={an} saetze={["Was ist unsere Wohnung heute wert?", "NOVA vergleicht Lage, Fläche und Zustand mit dem echten Markt."]} /></React.Fragment> },
   { t: "Aus Unterlagen wird ein Exposé", s: "Fotos, Texte und Grundriss hineinziehen. Die KI macht daraus ein fertiges Exposé.", szene: (an) => <VBausteine an={an} /> },
@@ -303,6 +375,26 @@ const V_B = [
   { t: "Du weißt immer, was passiert", s: "LENS meldet dir jede Anfrage und jeden Schritt, live bis zum Notar.", szene: (an) => <VMeldungen an={an} /> },
   { t: "Ein Mensch an deiner Seite", s: "Die Besten ihres Fachs begleiten dich persönlich, von der ersten Frage bis zum Notar.", szene: (an) => <VGesichter an={an} klein /> },
 ];
+const V_CIRCLE_REIHE = [
+  { t: "Frag einfach", s: "Such in normaler Sprache nach Objekten oder Käufern. Das System findet die passenden Treffer.", szene: (an) => <React.Fragment><VLeb bild="cafe" pos="center" stil={{ position: "absolute", inset: 0 }} /><VSprechen an={an} saetze={["Wer sucht ein Dachgeschoss mit Terrasse?", "Diese Suchprofile passen zu deinem Objekt."]} /></React.Fragment> },
+  { t: "Der Termin steht im Kalender", s: "Besichtigungen buchst du direkt aus der Anfrage, abgestimmt mit deinem Kalender.", szene: (an) => <VKalender an={an} /> },
+  { t: "Du weißt, was als Nächstes zählt", s: "Das System schlägt dir den nächsten Schritt vor, sortiert nach Wirkung.", szene: (an) => <VMeldungen an={an} liste={V_SCHRITTE} /> },
+  { t: "Deine Marke steht vorne", s: "Content, Fotografie und eigene Website laufen unter deinem Namen.", szene: () => <VSchirm name="marke" ganz alt="Eigene Website von Marcus Anthofer-Weiss" /> },
+  { t: "Aus Unterlagen wird ein Exposé", s: "Die KI liest deine Dokumente und baut daraus Exposé, Inserat und Suchprofil.", szene: (an) => <VBausteine an={an} /> },
+];
+const V_PROJEKT_REIHE = [
+  { t: "Ein Projekt, jedes Format", s: "Kampagnen von Menschen, die nur Immobilien vermarkten. Laufend getestet und verbessert.", szene: (an) => <VFormate an={an} /> },
+  { t: "Die stärksten Makler der Stadt", s: "Eine kuratierte Community verkauft dein Projekt gemeinsam, gesteuert statt gehofft.", szene: (an) => <VGesichter an={an} klein /> },
+  { t: "Einheit für Einheit", s: "Vorgemerkte Käufer aus dem CIRCLE. Du siehst jederzeit, was frei, reserviert und verkauft ist.", szene: (an) => <VEinheiten an={an} /> },
+  { t: "Du siehst alles, live", s: "Jede Anfrage und jeder Schritt in LENS. Entscheidungen statt Reporting-Meetings.", szene: (an) => <VMeldungen an={an} liste={V_PROJEKT} /> },
+  { t: "Ein Ansprechpartner statt drei", s: "Agentur, Makler und Portale fallen in ein System. Keine Abstimmungsrunden.", szene: (an) => <VEiner an={an} /> },
+];
+/* Die Reihe je Seite: Ueberschrift in zwei Teilen, ein Satz, fuenf Karten */
+const V_REIHEN = {
+  start: { titel: ["Weniger Aufwand.", "Mehr Zuhause."], text: "Technologie übernimmt das Rechnen und Verwalten,\nMenschen übernehmen Beratung und Entscheidung.", karten: V_B },
+  makler: { titel: ["Weniger Büro.", "Mehr Begegnung."], text: "Das System erledigt die Routine.\nDu berätst, begleitest und baust Vertrauen auf.", karten: V_CIRCLE_REIHE },
+  bautraeger: { lang: true, titel: ["Weniger Abstimmung.", "Mehr Abverkauf."], text: "Marketing, Makler und Zahlen laufen in einem System zusammen.\nDie Entscheidungen bleiben bei dir.", karten: V_PROJEKT_REIHE },
+};
 function VReiheKarte({ v, breite }) {
   const [ref, an] = useSicht(0.4);
   return (
@@ -313,7 +405,8 @@ function VReiheKarte({ v, breite }) {
     </article>
   );
 }
-function VorteileReihe({ id = "produkte" }) {
+function VorteileReihe({ id = "produkte", art = "start" }) {
+  const { titel, text, karten, lang } = V_REIHEN[art];
   const mob = vMob();
   const frei = mob || V_RUHIG; /* Handy und reduzierte Bewegung: normale Reihe zum Wischen, nichts wird festgehalten */
   const huelle = React.useRef(null), spur = React.useRef(null), fenster = React.useRef(null);
@@ -331,7 +424,7 @@ function VorteileReihe({ id = "produkte" }) {
     /* Die Reihe folgt dem Scrollen mit einer kleinen Traegheit, wie im Vorbild. Sie holt immer ganz auf */
     const lauf = () => {
       raf = 0;
-      if (frei) { const s = fenster.current; if (s) setPos(Math.round(s.scrollLeft / Math.max(1, s.scrollWidth - s.clientWidth) * (V_B.length - 1))); return; }
+      if (frei) { const s = fenster.current; if (s) setPos(Math.round(s.scrollLeft / Math.max(1, s.scrollWidth - s.clientWidth) * (karten.length - 1))); return; }
       const h = huelle.current, s = spur.current; if (!h || !s || !strecke) return;
       const soll = Math.min(1, Math.max(0, -h.getBoundingClientRect().top / strecke));
       ist += (soll - ist) * 0.16; if (Math.abs(soll - ist) < 0.0004) ist = soll;
@@ -344,126 +437,158 @@ function VorteileReihe({ id = "produkte" }) {
     ziel.addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
     return () => { ziel.removeEventListener("scroll", on); removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); };
   }, [frei, weg]);
-  const geh = (k) => { const s = fenster.current; s.scrollTo({ left: k / (V_B.length - 1) * (s.scrollWidth - s.clientWidth), behavior: V_RUHIG ? "auto" : "smooth" }); };
+  const geh = (k) => { const s = fenster.current; s.scrollTo({ left: k / (karten.length - 1) * (s.scrollWidth - s.clientWidth), behavior: V_RUHIG ? "auto" : "smooth" }); };
   return (
     <section id={id} ref={huelle} data-screen-label="Vorteile" style={{ position: "relative", background: "var(--paper)", height: frei ? "auto" : `calc(100svh + ${strecke}px)` }}>
       <div style={{ position: frei ? "relative" : "sticky", top: 0, height: frei ? "auto" : "100svh", minHeight: frei ? 0 : 600, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", overflow: "hidden", padding: mob ? "100px 0" : frei ? "150px 0" : "92px 0 24px" }}>
         <div style={{ padding: "0 6vw", textAlign: "center" }}>
-          <h2 style={{ margin: 0, font: `500 ${mob ? "clamp(34px, 9.4vw, 44px)" : "clamp(36px, 4vw, 72px)"}/1.03 ` + VG, letterSpacing: "-0.035em", color: "var(--ink)" }}>Weniger Aufwand.{mob ? <br /> : " "}Mehr Zuhause.</h2>
-          <p style={{ margin: mob ? "16px auto 0" : "18px auto 0", maxWidth: 430, font: `400 ${mob ? 15.5 : 17}px/1.5 ` + VG, color: "var(--text-muted)", textWrap: "balance" }}>Technologie übernimmt das Rechnen und Verwalten, Menschen übernehmen Beratung und Entscheidung.</p>
+          <h2 style={{ margin: 0, font: `500 ${mob ? (lang ? "clamp(27px, 8.2vw, 40px)" : "clamp(34px, 9.4vw, 44px)") : "clamp(36px, 4vw, 72px)"}/1.03 ` + VG, letterSpacing: "-0.035em", color: "var(--ink)" }}>{titel[0]}{mob ? <br /> : " "}{titel[1]}</h2>
+          <p style={{ margin: mob ? "16px auto 0" : "18px auto 0", maxWidth: 580, font: `400 ${mob ? 15.5 : 17}px/1.5 ` + VG, color: "var(--text-muted)", textWrap: "balance", whiteSpace: mob ? "normal" : "pre-line" }}>{text}</p>
         </div>
         <div ref={fenster} className="v-reihe" style={{ marginTop: mob ? 36 : "clamp(28px, 6svh, 64px)", padding: "0 6vw", scrollPaddingLeft: "6vw", overflowX: frei ? "auto" : "visible", overflowY: frei ? "hidden" : "visible", scrollSnapType: frei ? "x mandatory" : "none" }}>
           <div ref={spur} style={{ display: "flex", gap: mob ? 14 : 24, width: frei ? "max-content" : "auto", willChange: frei ? "auto" : "transform" }}>
-            {V_B.map((v) => <VReiheKarte key={v.t} v={v} breite={mob ? "82vw" : frei ? 500 : `min(${vSp(5)}, calc((100svh - 420px) * 1.36))`} />)}
+            {karten.map((v) => <VReiheKarte key={v.t} v={v} breite={mob ? "82vw" : frei ? 500 : `min(${vSp(5)}, calc((100svh - 420px) * 1.36))`} />)}
           </div>
         </div>
-        {frei && <div style={{ display: "flex", justifyContent: "center", marginTop: 14 }}>{V_B.map((v, k) => <button key={v.t} type="button" className="v-knopf" aria-label={v.t} aria-current={pos === k ? "step" : undefined} onClick={() => geh(k)} style={{ width: 28, height: 44, padding: 0, border: 0, background: "none", cursor: "pointer", display: "grid", placeItems: "center" }}><span style={{ width: pos === k ? 18 : 7, height: 7, borderRadius: 7, background: pos === k ? "var(--signal)" : "var(--paper-3)", transition: "width 300ms ease, background 300ms ease" }}></span></button>)}</div>}
+        {frei && <div style={{ display: "flex", justifyContent: "center", marginTop: 14 }}>{karten.map((v, k) => <button key={v.t} type="button" className="v-knopf" aria-label={v.t} aria-current={pos === k ? "step" : undefined} onClick={() => geh(k)} style={{ width: 28, height: 44, padding: 0, border: 0, background: "none", cursor: "pointer", display: "grid", placeItems: "center" }}><span style={{ width: pos === k ? 18 : 7, height: 7, borderRadius: 7, background: pos === k ? "var(--signal)" : "var(--paper-3)", transition: "width 300ms ease, background 300ms ease" }}></span></button>)}</div>}
       </div>
     </section>
   );
 }
 
-/* ---------- C: Das Netz ----------
-   Ein Netz waechst aus der Mitte Wiens. Die Enden der Aeste liegen auf den echten Lagen von Objekten der Live-Suche
-   (suche-daten.jsx, Stand 01.12.2026, auf 500 Meter genau). Impulse laufen von der Mitte nach aussen; kommt einer an,
-   erscheint das Schild des Objekts. Ein Klick darauf fuehrt in die Suche dieses Bezirks. */
-const V_ORTE = [["Wohnung in Leopoldstadt", "1020", 48.219, 16.407], ["Wohnung in Landstraße", "1030", 48.195, 16.407], ["Wohnung in Margareten", "1050", 48.189, 16.365], ["RUBAN in Neubau", "1070", 48.201, 16.341], ["Wohnung in Favoriten", "1100", 48.171, 16.377], ["Zinshaus in Meidling", "1120", 48.189, 16.341], ["Dachgeschoss in Hietzing", "1130", 48.189, 16.257], ["Dachgeschoss in Penzing", "1140", 48.195, 16.281], ["Wohnung in Rudolfsheim", "1150", 48.195, 16.335], ["Doppelhaus in Ottakring", "1160", 48.219, 16.293], ["Wohnung in Hernals", "1170", 48.225, 16.317], ["Wohnung in Währing", "1180", 48.231, 16.335], ["Penthouse in Döbling", "1190", 48.255, 16.341], ["Wohnung in Brigittenau", "1200", 48.231, 16.365], ["Wohnung in Donaustadt", "1220", 48.225, 16.455], ["Wohnung in Liesing", "1230", 48.141, 16.275]];
-function vNetzBau() {
-  let saat = 41; const zuf = () => { saat |= 0; saat = (saat + 0x6D2B79F5) | 0; let t = Math.imul(saat ^ (saat >>> 15), 1 | saat); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  const um = (w) => (zuf() - 0.5) * 2 * w;
-  /* Kilometer von der Kartenmitte, geteilt durch 7,6: Wien fuellt dann etwa -1 bis 1 */
-  const lage = (lat, lng) => ({ x: ((lng - 16.353) * 74.1) / 7.6, y: (-(lat - 48.2) * 111.2) / 7.6 });
-  const mitte = { ...lage(48.2085, 16.3731), z: 0 };
-  const kanten = [];
-  const ast = (a, b, d0, krumm) => {
-    const dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 0.001, k = um(krumm) * l, cx = (a.x + b.x) / 2 - (dy / l) * k, cy = (a.y + b.y) / 2 + (dx / l) * k, p = [];
-    const N = 8; for (let i = 0; i <= N; i++) { const t = i / N, u = 1 - t, r = i && i < N ? 0.006 : 0; p.push({ x: u * u * a.x + 2 * u * t * cx + t * t * b.x + um(r), y: u * u * a.y + 2 * u * t * cy + t * t * b.y + um(r), z: a.z + (b.z - a.z) * t }); }
-    let s = d0; const w = [s]; for (let i = 1; i <= N; i++) { s += Math.hypot(p[i].x - p[i - 1].x, p[i].y - p[i - 1].y); w.push(s); }
-    const e = { p, w, ende: s }; kanten.push(e); return e;
+/* ---------- C: Das Netz (zweite Fassung, 29.12.2026) ----------
+   Daniel: "soll mehr wie beim Original aussehen und mehr in Bezug auf Daten platziert werden". Am Bildschirmfoto nachgemessen:
+   wenige Hauptaeste, jeder gabelt sich mehrmals; glatte, helle Linien mit kleinen Punkten; der Baum steht im Raum und dreht
+   sich langsam (vorne dunkler, hinten blasser); in der Mitte kein Zeichen; schwarze Impulse mit langem Schweif laufen nach
+   aussen und teilen sich an jeder Gabel; am Ende erscheint ein graues Schild mit einem Punkt.
+   Bei UNIO ist jeder Hauptast eine Art von Daten, die Schilder an den Enden sind echte Werte aus der Live-Suche
+   (suche-daten.jsx, Stand 01.12.2026), dazu die Nachfrage. Die Karte von Wien aus der ersten Fassung ist entfallen. */
+const V_DATEN = [
+  ["Penthouse in Döbling", "Villa in Hietzing", "Wohnung in Neubau"],
+  ["154 Quadratmeter", "31 Quadratmeter", "323 Quadratmeter"],
+  ["Neue Anfrage", "Suchprofil gespeichert", "Besichtigung bestätigt"],
+  ["Baujahr 1877", "Baujahr 1914", "Baujahr 2025"],
+  ["Mit Loggia", "Mit Garten", "Mit Terrasse"],
+  ["Zwei Zimmer", "Fünf Zimmer", "Sieben Zimmer"],
+  ["Zinshaus in Meidling", "Dachgeschoss in Penzing", "Doppelhaus in Ottakring"],
+];
+/* Drehen um die senkrechte Achse, leicht von oben gesehen, mit Fluchtpunkt */
+const V_NEIGUNG = [Math.cos(0.16), Math.sin(0.16)];
+const vSicht = (p, co, si) => { const x = p[0] * co + p[2] * si, z1 = -p[0] * si + p[2] * co, y = p[1] * V_NEIGUNG[0] - z1 * V_NEIGUNG[1], z = p[1] * V_NEIGUNG[1] + z1 * V_NEIGUNG[0], k = 3.2 / (3.2 - z); return [x * k, y * k, z]; };
+function vBaum({ saat, aeste, tiefe, laenge = 0.34, stueck = 6 }) {
+  const zuf = () => { saat |= 0; saat = (saat + 0x6D2B79F5) | 0; let t = Math.imul(saat ^ (saat >>> 15), 1 | saat); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const norm = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+  /* Richtung d um den Winkel w kippen, in eine zufaellige Seite */
+  const kipp = (d, w) => { const r = [zuf() - 0.5, zuf() - 0.5, zuf() - 0.5], s = r[0] * d[0] + r[1] * d[1] + r[2] * d[2], q = norm([r[0] - s * d[0], r[1] - s * d[1], r[2] - s * d[2]]), c = Math.cos(w), n = Math.sin(w); return norm([d[0] * c + q[0] * n, d[1] * c + q[1] * n, d[2] * c + q[2] * n]); };
+  const kanten = [], spitzen = [];
+  const ast = (a, d, l, w0, stufe, haupt) => {
+    const ziel = kipp(d, 0.18 + zuf() * 0.5), p = [a]; let q = a, r = d;
+    for (let i = 1; i <= stueck; i++) { const f = i / stueck; r = norm([d[0] + (ziel[0] - d[0]) * f, d[1] + (ziel[1] - d[1]) * f, d[2] + (ziel[2] - d[2]) * f]); q = [q[0] + r[0] * l / stueck, q[1] + r[1] * l / stueck, q[2] + r[2] * l / stueck]; p.push(q); }
+    kanten.push({ p, w0, l, haupt, ende: stufe >= tiefe });
+    if (stufe >= tiefe) { spitzen.push({ p: q, w: w0 + l, haupt, r: Math.hypot(q[0], q[1]) }); return; }
+    const n = zuf() < 0.14 ? 1 : 2;
+    for (let i = 0; i < n; i++) { const kurz = zuf() < 0.16; ast(q, kipp(r, (0.3 + zuf() * 0.55) * (n > 1 ? 1 : 0.6)), l * (kurz ? 0.28 + zuf() * 0.2 : 0.7 + zuf() * 0.4), w0 + l, kurz ? tiefe : stufe + 1, haupt); }
   };
-  /* Zweige ohne Schild, damit das Netz dicht und lebendig wirkt */
-  const zweig = (a, winkel, d0, tief) => { const l = 0.1 + zuf() * 0.2, w = winkel + um(0.95), b = { x: a.x + Math.cos(w) * l, y: a.y + Math.sin(w) * l, z: a.z + um(0.4) }; const e = ast(a, b, d0, 0.3); if (tief > 0) { zweig(b, w, e.ende, tief - 1); if (zuf() > 0.45) zweig(b, w, e.ende, tief - 1); } };
-  const ziele = V_ORTE.map(([t, plz, la, ln]) => { const p = lage(la, ln); return { t, plz, x: p.x + um(0.02), y: p.y + um(0.02), z: um(0.7), w: Math.atan2(p.y - mitte.y, p.x - mitte.x), r: Math.hypot(p.x - mitte.x, p.y - mitte.y) }; }).sort((a, b) => a.w - b.w);
-  const gruppen = []; ziele.forEach((z) => { const g = gruppen[gruppen.length - 1]; if (g && z.w - g[0].w < 0.62 && g.length < 3) g.push(z); else gruppen.push([z]); });
-  gruppen.forEach((g) => {
-    const mx = g.reduce((s, z) => s + z.x, 0) / g.length, my = g.reduce((s, z) => s + z.y, 0) / g.length, f = 0.36 + zuf() * 0.1;
-    const s1 = { x: mitte.x + (mx - mitte.x) * f + um(0.05), y: mitte.y + (my - mitte.y) * f + um(0.05), z: um(0.35) }, k1 = ast(mitte, s1, 0, 0.2);
-    g.forEach((z) => {
-      const s2 = { x: s1.x + (z.x - s1.x) * 0.52 + um(0.05), y: s1.y + (z.y - s1.y) * 0.52 + um(0.05), z: (s1.z + z.z) / 2 }, k2 = ast(s1, s2, k1.ende, 0.22), k3 = ast(s2, z, k2.ende, 0.22);
-      z.pfad = [k1, k2, k3]; zweig(s2, z.w + um(1), k2.ende, 1); if (zuf() > 0.25) zweig(z, z.w, k3.ende, 1);
-    });
-  });
-  for (let i = 0; i < 5; i++) zweig(mitte, i * 1.3 + 0.4, 0, 2); /* kurze Aeste rund um die Mitte */
-  return { mitte, kanten, ziele, weit: Math.max(...kanten.map((k) => k.ende)) };
+  for (let i = 0; i < aeste; i++) { /* gleichmaessig auf einer Kugel verteilt, leicht verschoben */
+    const y = 1 - (2 * (i + 0.5)) / aeste, r = Math.sqrt(1 - y * y), w = i * 2.39996 + 0.6; ast([0, 0, 0], kipp(norm([Math.cos(w) * r, y, Math.sin(w) * r]), zuf() * 0.3), laenge * (0.8 + zuf() * 0.5), 0, 1, i);
+  }
+  /* groesste Ausdehnung ueber eine ganze Drehung: so passt der Baum in jeder Lage in sein Feld */
+  let mx = 0, my = 0, oben = 0, unten = 0; for (let g = 0; g < 24; g++) { const co = Math.cos(g * Math.PI / 12), si = Math.sin(g * Math.PI / 12); spitzen.forEach(({ p }) => { const [a, b] = vSicht(p, co, si); mx = Math.max(mx, Math.abs(a)); oben = Math.min(oben, b); unten = Math.max(unten, b); }); } my = (unten - oben) / 2;
+  return { kanten, spitzen, weit: Math.max(...spitzen.map((s) => s.w)), aeste, mx, my, schwer: (unten + oben) / 2 };
 }
-function VorteileNetz({ id = "produkte" }) {
+/* Zeichnet einen Baum. farbe: "r,g,b" der Linien, hell: Deckkraft hinten und vorne, schilder: Texte je Hauptast,
+   fest: dauerhafte Schilder mit Wunschstelle (dichte Fassung, pendelt statt zu kreisen), wuchs: waechst beim ersten Erscheinen aus der Mitte */
+function VNetzBild({ baum, texte, an, farbe = "11,10,9", hell = [0.09, 0.27], linie = 1.4, punkt = 1, impuls = "11,10,9", takt = 1, gross = 1, tempo = 0.06, gleichzeitig = 1, wellenMax = 4, fest, schild, beschreibung }) {
   const mob = vMob();
-  const [feld, sicht] = useSicht(0.05);
-  const lw = React.useRef(null), schilder = React.useRef([]), ring = React.useRef(null);
-  const netz = React.useMemo(vNetzBau, []);
+  const feld = React.useRef(null), lw = React.useRef(null), els = React.useRef([]), merk = React.useRef({ zeit: 0, wuchs: V_RUHIG ? 1 : 0 });
+  /* Jeder Text bekommt eine Spitze seines Hauptastes, die weit aussen liegt */
+  const ziele = React.useMemo(() => {
+    if (fest) { const co = Math.cos(0.35), si = Math.sin(0.35); return fest.map(([t, x, y]) => { let q = null, nah = 9; baum.spitzen.forEach((s) => { const [a, b] = vSicht(s.p, co, si), d = Math.hypot(a / baum.mx * gross / 2 + 0.5 - x, (b - baum.schwer) / baum.my * gross / 2 + 0.5 - y); if (d < nah) { nah = d; q = s; } }); return { t, q }; }); }
+    const z = []; texte.forEach((gr, j) => { const s = baum.spitzen.filter((q) => q.haupt % texte.length === j).sort((a, b) => b.r - a.r); gr.forEach((t, n) => { const q = s[Math.floor(n * Math.max(1, s.length * 0.7) / gr.length)]; if (q && !z.some((o) => o.q === q)) z.push({ t, q }); }); }); return z;
+  }, [baum]);
   React.useEffect(() => {
-    const c = lw.current, box = feld.current; if (!c || !box || !sicht) return;
-    const x = c.getContext("2d"); let b = 0, h = 0, raf = 0, alt = performance.now(), zeit = netz.zeit || 0, gross = netz.gross || (V_RUHIG ? 1 : 0), neu = 0, maus = 0, mausSoll = 0;
-    const impulse = [], an = new Map();
-    const miss = () => { const d = Math.min(2, devicePixelRatio || 1); b = box.clientWidth; h = box.clientHeight; c.width = b * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); };
-    miss(); const ro = new ResizeObserver(miss); ro.observe(box);
-    const bewegt = (e) => { mausSoll = (e.clientX / innerWidth - 0.5) * 0.3; }; addEventListener("pointermove", bewegt, { passive: true });
-    if (V_RUHIG) [3, 6, 9, 12, 15].forEach((k) => an.set(k, Infinity));
+    const c = lw.current, box = feld.current; if (!c || !box || !an) return;
+    const x = c.getContext("2d"), M = merk.current; let b = 0, h = 0, raf = 0, alt = performance.now(), maus = 0, mausSoll = 0;
+    const wellen = [], naechste = Array.from({ length: baum.aeste }, (_, i) => ((i * 0.618) % 1) * 4 / takt), zeigt = new Map(), S = 0.42;
+    const miss = () => { const d = Math.min(2, devicePixelRatio || 1); b = box.clientWidth; h = box.clientHeight; c.width = Math.round(b * d); c.height = Math.round(h * d); x.setTransform(d, 0, 0, d, 0, 0); if (V_RUHIG) bild(performance.now()); };
+    const bewegt = (e) => { mausSoll = (e.clientX / innerWidth - 0.5) * 0.35; };
+    if (fest) ziele.forEach((z, k) => zeigt.set(k, Infinity));
+    /* ruhige Bewegung: drei Schilder, die weit genug auseinander liegen */
+    else if (V_RUHIG) { const da = []; ziele.forEach((z, k) => { const [a, b] = vSicht(z.q.p, Math.cos(0.35), Math.sin(0.35)), r = Math.hypot(a, b); if (da.length < 3 && r > 0.45 && !da.some((o) => Math.abs(o[1] - b) < 0.3)) { da.push([a, b]); zeigt.set(k, Infinity); } }); }
     const bild = (t) => {
-      const dt = Math.min(60, t - alt) / 1000; alt = t; zeit += dt;
-      /* waechst mit dem Scrollen, geht aber nicht zurueck */
-      const r = box.getBoundingClientRect(), soll = V_RUHIG ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.92 - r.top) / (innerHeight * 0.85)));
-      if (soll > gross) gross += (soll - gross) * Math.min(1, dt * 2.6); netz.gross = gross; netz.zeit = zeit;
-      maus += (mausSoll - maus) * Math.min(1, dt * 3);
-      const wink = V_RUHIG ? 0 : Math.sin(zeit * 0.22) * 0.13 + maus, co = Math.cos(wink), si = Math.sin(wink), m = Math.min(b / 2.5, h / 2.12), mx = b / 2, my = h / 2 + h * 0.01;
-      const auf = (p) => { const px = p.x * co + p.z * si * 0.55, tief = -p.x * si + p.z * co; return [mx + px * m, my + p.y * m, tief]; };
-      const bis = gross * netz.weit * 1.02;
+      const dt = Math.min(50, t - alt) / 1000; alt = t; M.zeit += dt; if (M.wuchs < 1) M.wuchs = Math.min(1, M.wuchs + dt / 2.8);
+      maus += (mausSoll - maus) * Math.min(1, dt * 2.5);
+      const wi = 0.35 + (V_RUHIG ? 0 : fest ? Math.sin(M.zeit * tempo * 2.4) * 0.3 : M.zeit * tempo) + maus, co = Math.cos(wi), si = Math.sin(wi), m = Math.min(b * 0.5 / baum.mx, h * 0.5 / baum.my) * gross, mx = b / 2, my = h / 2 - baum.schwer * m;
+      const auf = (p) => { const v = vSicht(p, co, si); return [mx + v[0] * m, my + v[1] * m, v[2]]; };
+      const bis = (1 - Math.pow(1 - M.wuchs, 2.2)) * baum.weit * 1.001, N = 7, bahn = Array.from({ length: N }, () => new Path2D()), punkte = Array.from({ length: N }, () => new Path2D());
+      const stufe = (z) => Math.max(0, Math.min(N - 1, Math.round((z / 0.95 * 0.5 + 0.5) * (N - 1)))), deck = (n) => hell[0] + (hell[1] - hell[0]) * n / (N - 1);
       x.clearRect(0, 0, b, h); x.lineCap = "round"; x.lineJoin = "round";
-      netz.kanten.forEach((k) => {
-        if (k.w[0] >= bis) return;
-        for (let i = 1; i < k.p.length; i++) {
-          if (k.w[i - 1] >= bis) break;
-          const a = auf(k.p[i - 1]); let e = auf(k.p[i]); if (k.w[i] > bis) { const f = (bis - k.w[i - 1]) / (k.w[i] - k.w[i - 1]); e = [a[0] + (e[0] - a[0]) * f, a[1] + (e[1] - a[1]) * f, e[2]]; }
-          const hell = Math.max(0.1, Math.min(0.42, 0.24 + e[2] * 0.22));
-          x.strokeStyle = `rgba(11,10,9,${hell})`; x.lineWidth = mob ? 1.1 : 1.5; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(e[0], e[1]); x.stroke();
-          if (i % 2 === 0 || i === k.p.length - 1) { x.fillStyle = `rgba(11,10,9,${hell + 0.14})`; x.beginPath(); x.arc(e[0], e[1], (i === k.p.length - 1 ? 2.1 : 1.2) * (mob ? 0.68 : 1), 0, 7); x.fill(); }
+      baum.kanten.forEach((k) => {
+        if (k.w0 >= bis) { k.s = null; return; } const n = k.p.length - 1; k.s = k.p.map(auf);
+        for (let i = 1; i <= n; i++) {
+          const w1 = k.w0 + k.l * (i - 1) / n; if (w1 >= bis) break; const f = Math.min(1, (bis - w1) / (k.l / n)), a = k.s[i - 1], e = k.s[i], q = stufe((a[2] + e[2]) / 2);
+          bahn[q].moveTo(a[0], a[1]); bahn[q].lineTo(a[0] + (e[0] - a[0]) * f, a[1] + (e[1] - a[1]) * f);
+          if (f === 1 && punkt) { const g = i === n ? 1.75 : i % 2 ? 0 : 0.95; if (g) { punkte[q].moveTo(e[0] + g * punkt, e[1]); punkte[q].arc(e[0], e[1], g * punkt, 0, 7); } }
         }
       });
-      /* Impulse */
-      if (!V_RUHIG && gross > 0.72) {
-        neu -= dt; if (neu <= 0) { const frei = netz.ziele.map((z, k) => k).filter((k) => !an.has(k) && !impulse.some((q) => q.k === k) && ![...an.keys(), ...impulse.map((q) => q.k)].some((j) => Math.abs(netz.ziele[j].y - netz.ziele[k].y) < 0.17 && Math.abs(netz.ziele[j].x - netz.ziele[k].x) < (mob ? 1.1 : 0.85))); if (frei.length) impulse.push({ k: frei[Math.floor(Math.random() * frei.length)], s: 0 }); neu = mob ? 1.15 : 0.7; }
-        for (let n = impulse.length - 1; n >= 0; n--) {
-          const q = impulse[n], z = netz.ziele[q.k], ende = z.pfad[2].ende; q.s += dt * 0.46;
-          z.pfad.forEach((k) => { for (let i = 1; i < k.p.length; i++) { const v = Math.max(k.w[i - 1], q.s - 0.17), w = Math.min(k.w[i], q.s); if (w <= v) continue; const l = k.w[i] - k.w[i - 1], a = auf(k.p[i - 1]), e = auf(k.p[i]), f1 = (v - k.w[i - 1]) / l, f2 = (w - k.w[i - 1]) / l; x.strokeStyle = `rgba(255,170,9,${Math.max(0.15, 1 - (q.s - w) / 0.17)})`; x.lineWidth = mob ? 2.4 : 3.2; x.beginPath(); x.moveTo(a[0] + (e[0] - a[0]) * f1, a[1] + (e[1] - a[1]) * f1); x.lineTo(a[0] + (e[0] - a[0]) * f2, a[1] + (e[1] - a[1]) * f2); x.stroke(); } });
-          if (q.s >= ende && !q.da) { q.da = true; an.set(q.k, zeit + (mob ? 2.6 : 3.4)); }
-          if (q.s > ende + 0.17) impulse.splice(n, 1);
+      for (let n = 0; n < N; n++) { x.strokeStyle = `rgba(${farbe},${deck(n)})`; x.lineWidth = linie * (0.8 + 0.4 * n / (N - 1)); x.stroke(bahn[n]); x.fillStyle = `rgba(${farbe},${Math.min(1, deck(n) * 1.7)})`; x.fill(punkte[n]); }
+      /* Wellen: Von der Mitte laeuft ein Impuls in einen Hauptast und teilt sich an jeder Gabel */
+      if (!V_RUHIG && M.wuchs > 0.6) {
+        for (let i = 0; i < naechste.length; i++) { naechste[i] -= dt; if (naechste[i] <= 0 && wellen.length < wellenMax) { wellen.push({ haupt: i, s: 0 }); naechste[i] = (5 + ((i * 0.37 + M.zeit) % 1) * 4) / takt; } }
+        const schweif = 0.42;
+        for (let j = wellen.length - 1; j >= 0; j--) {
+          const w = wellen[j], vor = w.s; w.s += dt * S;
+          baum.kanten.forEach((k) => {
+            if (k.haupt !== w.haupt || !k.s || k.w0 > w.s || k.w0 + k.l < w.s - schweif) return; const n = k.p.length - 1;
+            for (let i = 0; i < n * 2; i++) { const l = k.l / (n * 2), v = Math.max(k.w0 + l * i, w.s - schweif), u = Math.min(k.w0 + l * (i + 1), w.s); if (u <= v) continue; const p = (g) => { const o = (g - k.w0) / k.l * n, q = Math.min(n - 1, Math.floor(o)), f = o - q; return [k.s[q][0] + (k.s[q + 1][0] - k.s[q][0]) * f, k.s[q][1] + (k.s[q + 1][1] - k.s[q][1]) * f]; }, a = p(v), e = p(u), kraft = Math.pow(Math.max(0, 1 - (w.s - u) / schweif), 2.4); x.strokeStyle = `rgba(${impuls},${(0.04 + 0.92 * kraft).toFixed(3)})`; x.lineWidth = linie * (1 + 0.75 * kraft); x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(e[0], e[1]); x.stroke(); }
+          });
+          if (!fest && zeigt.size < gleichzeitig) ziele.forEach((z, k) => { if (zeigt.size >= gleichzeitig || z.q.haupt !== w.haupt || z.q.w <= vor || z.q.w > w.s || M.letzt === k) return; const p = auf(z.q.p); if (p[0] < b * 0.12 || p[0] > b * 0.88 || p[1] < h * 0.04 || p[1] > h * 0.96 || Math.hypot(p[0] - mx, p[1] - my) < h * 0.2 || [...zeigt.keys()].some((q) => { const o = auf(ziele[q].q.p); return Math.abs(o[1] - p[1]) < 60 && Math.abs(o[0] - p[0]) < 280; })) return; zeigt.set(k, M.zeit + 2.9); M.letzt = k; });
+          if (w.s > baum.weit + schweif) wellen.splice(j, 1);
         }
       }
-      an.forEach((bisZeit, k) => { if (zeit > bisZeit) an.delete(k); });
-      /* Schilder und Ring sitzen auf ihren Punkten */
-      netz.ziele.forEach((z, k) => { const el = schilder.current[k]; if (!el) return; const p = auf(z), da = an.has(k), br = el.offsetWidth / 2 + 8; el.style.transform = `translate(${Math.min(b - br, Math.max(br, p[0] + Math.cos(z.w) * br * 0.62))}px, ${p[1] + (Math.sin(z.w) > 0.2 ? 26 : -26)}px) translate(-50%, -50%)`; el.style.opacity = da ? 1 : 0; el.style.pointerEvents = da ? "auto" : "none"; });
-      if (ring.current) { const p = auf(netz.mitte); ring.current.style.transform = `translate(${p[0]}px, ${p[1]}px) translate(-50%, -50%) scale(${Math.min(1, gross * 5)})`; }
+      zeigt.forEach((e, k) => { if (M.zeit > e) zeigt.delete(k); });
+      ziele.forEach((z, k) => { const el = els.current[k]; if (!el) return; const p = auf(z.q.p), da = zeigt.has(k) && M.wuchs > 0.85, br = el.offsetWidth / 2 + 10; el.style.transform = `translate(${Math.min(b - br, Math.max(br, p[0]))}px, ${Math.min(h - 26, Math.max(26, p[1]))}px) translate(-50%, -50%)`; el.style.opacity = da ? 1 : 0; });
       if (!V_RUHIG) raf = requestAnimationFrame(bild);
     };
-    raf = requestAnimationFrame(bild);
+    miss(); const ro = new ResizeObserver(miss); ro.observe(box); addEventListener("pointermove", bewegt, { passive: true });
+    if (!V_RUHIG) raf = requestAnimationFrame(bild);
     return () => { cancelAnimationFrame(raf); ro.disconnect(); removeEventListener("pointermove", bewegt); };
-  }, [sicht, mob]);
+  }, [an, mob, baum]);
+  const form = { position: "absolute", left: 0, top: 0, display: "inline-flex", alignItems: "center", gap: 9, height: mob ? 26 : 30, padding: mob ? "0 12px 0 10px" : "0 16px 0 13px", borderRadius: 999, background: "var(--paper-3)", color: "var(--ink)", fontSize: mob ? 9.5 : 11, whiteSpace: "nowrap", opacity: 0, transition: "opacity 420ms ease", ...schild };
   return (
-    <section id={id} data-screen-label="Netz" style={{ background: "var(--paper)", padding: mob ? "80px 0 110px" : "90px 0 150px", overflow: "hidden" }}>
-      <div ref={feld} style={{ position: "relative", height: mob ? "min(108vw, 60svh)" : "clamp(460px, 68svh, 820px)" }}>
-        <canvas ref={lw} role="img" aria-label="Netz aus Linien über Wien, an den Enden stehen Objekte der Suche" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}></canvas>
-        <span ref={ring} aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, width: mob ? 26 : 34, height: mob ? 26 : 34, boxSizing: "border-box", borderRadius: "50%", background: "var(--paper)", display: "grid", placeItems: "center" }}><VRing s={mob ? 20 : 26} /></span>
-        {netz.ziele.map((z, k) => (
-          <a key={z.t} ref={(el) => (schilder.current[k] = el)} href={"immobilien.html?bez=" + z.plz} tabIndex={-1} aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, display: "inline-flex", alignItems: "center", gap: 8, height: mob ? 30 : 36, padding: mob ? "0 12px 0 10px" : "0 16px 0 13px", borderRadius: 999, background: "var(--surface-raised)", boxShadow: "0 0 0 1px var(--hairline-dark), 0 10px 26px -12px rgba(11,10,9,0.3)", font: `500 ${mob ? 12.5 : 14.5}px ` + VG, color: "var(--ink)", textDecoration: "none", whiteSpace: "nowrap", opacity: 0, transition: "opacity 420ms ease" }}><span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--signal)" }}></span>{z.t}</a>
-        ))}
+    <div ref={feld} style={{ position: "absolute", inset: 0 }}>
+      <canvas ref={lw} role="img" aria-label={beschreibung} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}></canvas>
+      {ziele.map((z, k) => <span key={z.t} ref={(el) => (els.current[k] = el)} aria-hidden="true" className="u-label" style={form}><span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--signal)" }}></span>{z.t}</span>)}
+    </div>
+  );
+}
+/* Zarte Fassung als eigener Abschnitt: steht direkt vor den Zahlen ("Das UNIO-Versprechen") */
+function VorteileNetz({ id = "daten" }) {
+  const mob = vMob();
+  const [feld, sicht] = useSicht(0.15);
+  const baum = React.useMemo(() => vBaum({ saat: 9, aeste: 7, tiefe: 3, laenge: 0.4 }), []);
+  return (
+    <section id={id} data-screen-label="Daten" style={{ position: "relative", background: "var(--paper)", padding: mob ? "70px 0 100px" : "100px 0 150px", overflow: "hidden" }}>
+      <div ref={feld} style={{ position: "relative", height: mob ? "min(112vw, 62svh)" : "clamp(460px, 70svh, 880px)", maxWidth: 1690, margin: "0 auto" }}>
+        <VNetzBild baum={baum} texte={V_DATEN} an={sicht} linie={mob ? 1.1 : 1.5} punkt={mob ? 0.75 : 1} gross={mob ? 0.94 : 1} beschreibung="Ein Netz aus feinen Linien. An den Enden stehen Daten zu Objekten: Lage, Fläche, Baujahr, Ausstattung und Nachfrage" />
       </div>
-      <div style={{ padding: "0 6vw", marginTop: mob ? 26 : 34, textAlign: "center" }}>
-        <h2 style={{ margin: 0, font: `500 ${mob ? "clamp(34px, 9.4vw, 44px)" : "clamp(38px, 4.4vw, 80px)"}/1.03 ` + VG, letterSpacing: "-0.035em", color: "var(--ink)", textWrap: "balance" }}>Ganz Wien in einem Netz</h2>
-        <p className="u-label" style={{ margin: mob ? "18px 0 0" : "24px 0 0", fontSize: mob ? 10 : 11, color: "var(--ink)" }}>Objekte, Menschen, Anfragen</p>
-        <p style={{ margin: "14px auto 0", maxWidth: 500, font: `400 ${mob ? 16 : 18}px/1.55 ` + VG, color: "var(--text-muted)", textWrap: "balance" }}>Jede Anfrage sucht ihren Weg: zum passenden Objekt und zu dem Menschen, der es betreut.</p>
-        <div style={{ marginTop: 26, display: "flex", justifyContent: "center" }}><VBtn variant="signal" size="lg" knob onClick={() => location.assign("immobilien.html")}>Immobilie finden</VBtn></div>
+      <div style={{ padding: "0 6vw", marginTop: mob ? 24 : 30, textAlign: "center" }}>
+        <h2 style={{ margin: 0, font: `500 ${mob ? "clamp(34px, 9.4vw, 44px)" : "clamp(38px, 4.4vw, 80px)"}/1.03 ` + VG, letterSpacing: "-0.035em", color: "var(--ink)", textWrap: "balance" }}>Echte Deals durch echte Daten</h2>
+        <p className="u-label" style={{ margin: mob ? "18px 0 0" : "26px 0 0", fontSize: mob ? 10 : 11.5, color: "var(--ink)" }}>Lage, Fläche, Zustand, Nachfrage</p>
+        <p style={{ margin: "14px auto 0", maxWidth: 560, font: `400 ${mob ? 16 : 18}px/1.55 ` + VG, color: "var(--text-muted)", textWrap: "balance" }}>Jedes Objekt, jede Anfrage und jede Besichtigung schärft das Bild vom Markt. So wird aus Bauchgefühl ein realistischer Preis.</p>
+        <div style={{ marginTop: 28, display: "flex", justifyContent: "center" }}><VBtn variant="signal" size="lg" knob onClick={() => window.open(window.UNIO_BEWERTUNG_URL, "_blank", "noopener")}>Immobilie bewerten</VBtn></div>
       </div>
     </section>
+  );
+}
+/* Dichte Fassung als Bild in der Liste (Vorbild: "Organize Your Thoughts"). Nicht auf Schwarz, sondern auf Orange oder Beige */
+function VNetzDicht({ an, klein, fest = klein ? [["Zielgruppe", 0.72, 0.2], ["Preisband", 0.24, 0.42], ["Grundriss", 0.6, 0.8]] : [["Zielgruppe", 0.76, 0.18], ["Preisband", 0.2, 0.4], ["Grundriss", 0.56, 0.84]], orange = true }) {
+  const baum = React.useMemo(() => vBaum({ saat: 19, aeste: klein ? 24 : 42, tiefe: 4, laenge: 0.36 }), [klein]);
+  return (
+    <div style={{ position: "absolute", inset: 0, background: orange ? "var(--signal)" : "var(--paper-3)" }}>
+      <VNetzBild baum={baum} texte={[]} fest={fest} an={an} farbe={orange ? "255,255,255" : "11,10,9"} hell={orange ? [0.16, 0.92] : [0.08, 0.5]} linie={klein ? 0.8 : 1.05} punkt={klein ? 0.5 : 0.7} impuls={orange ? "255,255,255" : "11,10,9"} takt={0.5} gross={klein ? 2.1 : 1.62} wellenMax={9} tempo={0.05} beschreibung="Ein dichtes Netz aus Daten zum Markt"
+        schild={{ background: "var(--ink)", color: "var(--text-inverse)" }} />
+    </div>
   );
 }
 
@@ -543,33 +668,56 @@ function VorteileFragen() {
 
 /* ---------- Umschalter, nur in der Vorschau ---------- */
 const vLies = () => (location.search.match(/[?&]vorteile=([abcds])(&|$)/) || [])[1] || null;
-const V_WAHL = { a: VorteileListe, b: VorteileReihe, c: VorteileNetz, d: VorteileFragen };
+const V_WAHL = { a: VorteileListe, b: VorteileReihe, d: VorteileFragen };
+/* Leiste unten, nur in der Vorschau: sichtbar, solange einer der Abschnitte (ids) im Bild ist */
+function VLeiste({ ids, punkte, aktiv, waehle, unten = 12 }) {
+  const mob = vMob();
+  const [da, setDa] = React.useState(false);
+  React.useEffect(() => {
+    const on = () => setDa(ids.some((id) => { const s = document.getElementById(id); if (!s) return false; const r = s.getBoundingClientRect(); return r.top < innerHeight * 0.7 && r.bottom > innerHeight * 0.3; }));
+    on(); addEventListener("scroll", on, { passive: true }); addEventListener("resize", on); return () => { removeEventListener("scroll", on); removeEventListener("resize", on); };
+  }, [aktiv]);
+  return (
+    <div role="radiogroup" aria-label="Entwurf wählen" style={{ position: "fixed", left: "50%", bottom: mob ? unten : 12, transform: "translateX(-50%)", opacity: da ? 1 : 0, pointerEvents: da ? "auto" : "none", transition: "opacity 300ms ease", zIndex: 90, display: "flex", gap: 2, padding: 4, borderRadius: 14, background: "var(--surface-raised)", boxShadow: "0 0 0 1px var(--hairline-dark), 0 12px 34px rgba(11,10,9,0.22)" }}>
+      {punkte.map(([k, w]) => <button key={k} type="button" role="radio" aria-checked={aktiv === k} onClick={() => waehle(k)} style={{ height: 36, padding: mob ? "0 9px" : "0 14px", border: 0, borderRadius: 10, cursor: "pointer", font: `500 ${mob ? 12.5 : 13}px ` + VG, whiteSpace: "nowrap", background: aktiv === k ? "var(--ink)" : "transparent", color: aktiv === k ? "var(--paper)" : "var(--ink)" }}>{w}</button>)}
+    </div>
+  );
+}
+const vSpring = (id, dazu = 0) => { const s = document.getElementById(id); if (s) scrollTo({ top: s.getBoundingClientRect().top + scrollY + dazu }); };
+/* Der Link mit # springt erst, wenn die Bilder darueber ihren Platz haben */
+function vSprungNachLaden(ids) { React.useEffect(() => { const id = location.hash.slice(1); if (!ids.includes(id)) return; if ("scrollRestoration" in history) history.scrollRestoration = "manual"; const t = setTimeout(() => vSpring(id === "produkte" ? "v-wahl" : id), 500); return () => clearTimeout(t); }, []); }
+/* Startseite. Das Netz steht vor den Zahlen (homepage.jsx), hier folgen Liste, Reihe oder Fragen */
 function VorteileWahl({ heute }) {
   const mob = vMob();
   const [w, setW] = React.useState(vLies);
-  const [da, setDa] = React.useState(false);
-  React.useEffect(() => {
-    const on = () => { const s = document.getElementById("v-wahl"); if (!s) return; const r = s.getBoundingClientRect(); setDa(r.top < innerHeight * 0.7 && r.bottom > innerHeight * 0.3); };
-    on(); addEventListener("scroll", on, { passive: true }); addEventListener("resize", on); return () => { removeEventListener("scroll", on); removeEventListener("resize", on); };
-  }, [w]);
-  const springe = (k) => { const s = document.getElementById("v-wahl"); if (s) scrollTo({ top: s.getBoundingClientRect().top + scrollY + (k === "a" && !mob ? 30 : 0) }); };
+  vSprungNachLaden(["produkte", "daten"]);
   const wechsel = (k) => {
-    const u = new URLSearchParams(location.search); u.set("vorteile", k); const neu = location.pathname + "?" + u.toString() + "#produkte";
-    /* "Alle drei" ersetzt auch das System-Raster darunter, dafuer laedt die Seite neu */
-    if ((k === "s") !== (w === "s")) { location.href = neu; location.reload(); return; }
-    history.replaceState(null, "", neu); setW(k); requestAnimationFrame(() => requestAnimationFrame(() => springe(k)));
+    const mitNetz = (q) => q === "c" || q === "s", u = new URLSearchParams(location.search); u.set("vorteile", k);
+    const neu = location.pathname + "?" + u.toString() + (mitNetz(k) ? "#daten" : "#produkte");
+    /* Netz und "Alle drei" veraendern auch andere Abschnitte, dafuer laedt die Seite neu */
+    if (mitNetz(k) || mitNetz(w)) { if (k !== w) location.assign(neu); return; }
+    history.replaceState(null, "", neu); setW(k); requestAnimationFrame(() => requestAnimationFrame(() => vSpring("v-wahl", k === "a" && !mob ? 30 : 0)));
   };
-  /* Der Link mit #produkte springt erst, wenn die Bilder darueber ihren Platz haben */
-  React.useEffect(() => { if (location.hash !== "#produkte") return; if ("scrollRestoration" in history) history.scrollRestoration = "manual"; const t = setTimeout(() => springe(vLies()), 500); return () => clearTimeout(t); }, []);
   const Eins = V_WAHL[w];
   return (
     <React.Fragment>
       <style dangerouslySetInnerHTML={{ __html: V_STIL + "#v-wahl{--wahl:58px}" }} />
-      <div id="v-wahl">{w === "s" ? <React.Fragment><VorteileNetz id="netz" /><VorteileListe /><VorteileReihe id="vorteile" /></React.Fragment> : Eins ? <Eins /> : heute}</div>
-      <div role="radiogroup" aria-label="Entwurf wählen" style={{ position: "fixed", left: "50%", bottom: 12, transform: "translateX(-50%)", opacity: da ? 1 : 0, pointerEvents: da ? "auto" : "none", transition: "opacity 300ms ease", zIndex: 90, display: "flex", gap: 2, padding: 4, borderRadius: 14, background: "var(--surface-raised)", boxShadow: "0 0 0 1px var(--hairline-dark), 0 12px 34px rgba(11,10,9,0.22)" }}>
-        {[["a", "Liste"], ["b", "Reihe"], ["c", "Netz"], ["d", "Fragen"], ["s", mob ? "Alle" : "Alle drei"], ["x", "Heute"]].map(([k, t], n) => { const an = (w || "x") === k; return <button key={k} type="button" role="radio" aria-checked={an} onClick={() => wechsel(k)} style={{ height: 36, padding: mob ? "0 9px" : "0 14px", border: 0, borderRadius: 10, cursor: "pointer", font: `500 ${mob ? 12.5 : 13}px ` + VG, whiteSpace: "nowrap", background: an ? "var(--ink)" : "transparent", color: an ? "var(--paper)" : "var(--ink)" }}>{!mob && n < 4 ? k.toUpperCase() + " " : ""}{t}</button>; })}
-      </div>
+      <div id="v-wahl">{w === "s" ? <React.Fragment><VorteileListe /><VorteileReihe id="vorteile" /></React.Fragment> : Eins ? <Eins /> : heute}</div>
+      <VLeiste ids={["v-wahl", "daten"]} aktiv={w || "x"} waehle={wechsel} punkte={[["a", "Liste"], ["b", "Reihe"], ["c", "Netz"], ["d", "Fragen"], ["s", mob ? "Alle" : "Alle drei"], ["x", "Heute"]]} />
     </React.Fragment>
   );
 }
-Object.assign(window, { VorteileWahl, VorteileListe, VorteileReihe, VorteileNetz, VorteileFragen });
+/* Unterseiten: ?reihe=1 zeigt die Reihe, ?reihe=0 den heutigen Stand mit Umschalter, ohne Angabe bleibt alles wie es ist */
+const V_REIHE_AN = (/[?&]reihe=([01])/.exec(location.search) || [])[1];
+function ReiheProbe({ art, heute }) {
+  vSprungNachLaden(["reihe"]);
+  if (V_REIHE_AN === undefined) return heute || null;
+  return (
+    <React.Fragment>
+      <style dangerouslySetInnerHTML={{ __html: V_STIL }} />
+      {V_REIHE_AN === "1" ? <VorteileReihe id="reihe" art={art} /> : <div id="reihe">{heute}</div>}
+      <VLeiste ids={["reihe"]} unten={art === "bautraeger" ? 90 : 12} aktiv={V_REIHE_AN} waehle={(k) => { if (k !== V_REIHE_AN) { const u = new URLSearchParams(location.search); u.set("reihe", k); location.assign(location.pathname + "?" + u.toString() + "#reihe"); } }} punkte={[["1", "Reihe"], ["0", "Heute"]]} />
+    </React.Fragment>
+  );
+}
+Object.assign(window, { VorteileWahl, VorteileListe, VorteileReihe, VorteileNetz, VorteileFragen, ReiheProbe, REIHE_AN: V_REIHE_AN === "1" });

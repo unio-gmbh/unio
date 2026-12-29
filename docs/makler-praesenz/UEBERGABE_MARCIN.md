@@ -4,7 +4,7 @@ Für: Marcin, Von: Daniel (Ad Boutique), Laufendes Dokument
 
 | | |
 |---|---|
-| Stand dieses Dokuments | 29.12.2026, Version 35 (zusätzlich: Entwürfe für die Produktvorteile auf der Startseite, zur Abstimmung) |
+| Stand dieses Dokuments | 29.12.2026, Version 36 (zusätzlich: Netz neu im Bezug auf Daten, Reihe auf CIRCLE- und Bauträger-Seite, Analyse vonder.ai, alles zur Abstimmung) |
 | Verglichener Live-Stand | www.unio.at am 20.11.2026, Deployment `dpl_CjXtyb5bsAm9Vs9dmkvNDpfTyuJ7` |
 | Repo-Stand | Branch `claude/vibrant-edison-th7jx0`, aufbauend auf `bf80781` |
 | Plan dazu | [PLAN.md](PLAN.md) |
@@ -184,6 +184,23 @@ CIRCLE-Seite:
 - Links über sieben Spalten Überschrift, Absatz, Knöpfe und drei Aussagen als Zeile mit Haarlinien (kein Glas mehr).
 - Rechts über fünf Spalten eine Karte im Format 4:5, in der die Makler nacheinander als Film erscheinen (alle fünf Sekunden, weiche Überblendung), mit Name, Region und Zähler im Bild.
 
+### MP-45 Netz im Bezug auf Daten, Reihe auf Unterseiten (Version 36)
+
+Status: Entwürfe zur Abstimmung, **noch nicht umsetzen**. Auftrag Daniel vom 29.12.2026: Das Netz soll mehr wie das Original aussehen und im Bezug auf Daten stehen, die Reihe soll auf Unterseiten geprüft werden. Vollständige Auswertung der Vorlage: `ANALYSE_VONDER.md`.
+
+| Was | Vorschau | Umsetzung |
+|---|---|---|
+| Netz, zarte Fassung (`VorteileNetz`, `VNetzBild`, `vBaum`) | `/3?vorteile=c#daten` | Steht vor "Das UNIO-Versprechen" (den Zahlen), Überschrift "Echte Deals durch echte Daten". Baum im Raum: sieben Hauptäste, drei Ebenen, langsame Drehung, vorne dunkler. Schwarze Impulse teilen sich an jeder Gabel, am Ende erscheint ein Schild. Die Schilder sind echte Werte aus der Live-Suche, Stand 01.12.2026, dazu die Nachfrage. Die Fassung mit der Karte von Wien aus MP-44 ist entfallen |
+| Netz, dichte Fassung (`VNetzDicht`) | `/3?vorteile=a#produkte`, Bauträger, "Wissen, bevor du baust" | Weiß auf UNIO Orange, drei feste Schilder (Zielgruppe, Preisband, Grundriss), pendelt statt zu kreisen |
+| Reihe auf der CIRCLE-Seite | `/makler3?reihe=1#reihe` | "Weniger Büro. Mehr Begegnung." statt des System-Rasters. Die Karten zur Pipeline stehen dann vor der Objektanlage, damit nicht zwei festgehaltene Abschnitte aufeinander folgen |
+| Reihe auf der Bauträger-Seite | `/bautraeger3?reihe=1#reihe` | "Weniger Abstimmung. Mehr Abverkauf." statt "Was du davon hast.", nach den Ausgangslagen und direkt vor dem Formular |
+
+Neue Szenen: Kalender (Anfrage gleitet in den freien Termin), Formate (dasselbe Bild als Website, Anzeige, Story), Einheiten (frei, reserviert, verkauft), drei Ansprechpartner werden zu einem. Meldungen und Glasleiste aus MP-44 mit eigenen Texten.
+
+Technik: `vorteile-neu.jsx` wird jetzt auch auf der CIRCLE- und der Bauträger-Seite geladen (nur Variante 2 bis 4). `V_REIHEN` enthält Überschrift, Satz und Karten je Seite. Ohne `?reihe=` ändert sich nichts, `?reihe=0` zeigt den heutigen Stand mit Umschalter. `useCircleSchnitt` (Film mit den Gesichtern) ist von `hero-neu.jsx` nach `site-shared.jsx` gewandert, damit jede Seite ihn nutzen kann. Bei reduzierter Bewegung steht das Netz still, die Reihe wird zur normalen Reihe.
+
+Im Betrieb: Die Werte im Netz aus der Schnittstelle der Suche laden. Die Szene "Einheiten" ist ein Schaubild, keine echte Preisliste.
+
 ### MP-44 Produktvorteile auf der Startseite, Entwürfe nach vonder.ai (Version 35)
 
 Status: Entwürfe zur Abstimmung, **noch nicht umsetzen**. Auftrag Daniel vom 29.12.2026. Vorschau: `/3?vorteile=a#produkte` (Liste), `b` (Reihe), `c` (Netz), `d` (Fragen), `s` (Netz, Liste und Reihe zusammen). Unten ein Umschalter, auch zum heutigen Stand (`x`). Ohne die Angabe in der Adresse bleibt die Startseite, wie sie ist. Variante 1 unverändert.
@@ -196,7 +213,7 @@ Quelle der Bewegungen: Die Seite weist automatisierte Browser mit einer Sicherhe
 |---|---|---|
 | A Liste (`VorteileListe`) | "What you will love" | Links Überschrift, Zielgruppe (Interessenten, Makler, Bauträger) und vier Vorteile an einer senkrechten Linie. Beim offenen Punkt füllt sie sich in 7,5 Sekunden, dann kommt der nächste. Daneben Vorschaubilder, rechts ein großes Bild. Darauf ein Glasfeld, in dem die Auswahl von Feld zu Feld gleitet (Lage, Fläche, Zustand, Vergleich), oder kleine Schilder. Klick oder Knopf hält den Wechsel an, die Höhe bleibt immer gleich |
 | B Reihe (`VorteileReihe`) | "Less phone. More presence." | "Weniger Aufwand. Mehr Zuhause." bleibt stehen, fünf Karten (4:3) ziehen beim Scrollen quer durch, mit leichter Trägheit. Jede Karte ist eine kleine Szene: Glasleiste mit Frage und Antwort Wort für Wort, Foto, Text und Grundriss fügen sich zum Exposé, eine Rolle mit Meldungen, der Film mit den Gesichtern und Namen. Handy: Reihe zum Wischen |
-| C Netz (`VorteileNetz`) | "A living map of your mind" | "Ganz Wien in einem Netz": Ein Netz wächst beim Scrollen aus der Mitte Wiens. Die Enden liegen auf den echten Lagen von 16 Objekten der Live-Suche (je Bezirk eines, Stand 01.12.2026). Orange Impulse laufen nach außen, am Ende erscheint das Schild des Objekts und führt in die Suche dieses Bezirks |
+| C Netz (`VorteileNetz`) | "A living map of your mind" | Ersetzt durch die Fassung in MP-45 |
 | D Fragen (`VorteileFragen`) | "A day with VONDER" | Vier Fragen über bildschirmfüllenden Bildern (Was ist meine Immobilie wert? Wer kümmert sich darum? Wo finde ich alles? Wie weit sind wir?), ein Punkt wandert dabei um einen Ring, die Form aus dem UNIO Zeichen |
 
 Bewusst anders als das Vorbild: keine schwarze Karte (die Meldungen stehen auf Beige), Rundungen, Schriften und Raster von UNIO, Orange als einziger Akzent. Keine erfundenen Zahlen. Echten Personen werden keine Sätze in den Mund gelegt, Fragen und Antworten in den Glasleisten sind Beispiele ohne Namen.
@@ -1047,3 +1064,4 @@ Diese Vorschau-Seite ist nicht www.unio.at. Auf der Plattform ändert sich dadur
 | 04.12.2026 | 33 | Explore mit Galerie und Feed (MP-42): Galerie als endloses Bildermosaik wie die Explore-Seite von Instagram, Tippen öffnet den Feed beim Objekt. Umschalter Galerie, Feed an derselben Stelle wie Liste, Karte. Adresse `?ansicht=explore` Galerie, `?ansicht=feed` Feed. [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md) nachgezogen (4.0, 4.5a, Befund 15). |
 | 04.12.2026 | 34 | Galerie näher an Instagram (MP-43): fast ohne Abstand, unregelmäßig mit hohen und großen Kacheln, dicht gepackt, Handy immer drei Spalten, Bildfolge in hohen Kacheln, Symbole, Werte beim Überfahren in der Mitte. Feed Version 2 mit Beiträgen zur Abstimmung (`?feed=2`). [UMSETZUNG_MARCIN.md](UMSETZUNG_MARCIN.md) nachgezogen (4.5a, 4.5b). |
 | 29.12.2026 | 35 | Entwürfe für die Produktvorteile auf der Startseite nach vonder.ai (MP-44): Liste, Reihe, Netz, Fragen und alle drei zusammen, nur über `?vorteile=` sichtbar. Zur Abstimmung, noch nicht umsetzen. |
+| 29.12.2026 | 36 | Netz neu gebaut und vor die Zahlen gesetzt, dichte Fassung bei NOVA. Reihe als Entwurf auf CIRCLE- und Bauträger-Seite (`?reihe=1`). Analyse von vonder.ai in `ANALYSE_VONDER.md` (MP-45). Zur Abstimmung, noch nicht umsetzen. |
